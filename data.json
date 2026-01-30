@@ -1,0 +1,32 @@
+{
+  "actors_photo": [
+    {
+      "q": "Кто на фото?",
+      "image": "./images/actors/gosling.jpg",
+      "options": ["Ryan Gosling", "Jake Gyllenhaal", "Brad Pitt", "Tom Hardy"],
+      "correct": 0
+    }
+  ],
+  "actors_films": [
+    {
+      "q": "Кто снимался в этих фильмах: Drive, La La Land, Blade Runner 2049?",
+      "options": ["Ryan Gosling", "Leonardo DiCaprio", "Christian Bale", "Matt Damon"],
+      "correct": 0
+    }
+  ],
+  "directors": [
+    {
+      "q": "Кто этот режиссёр?",
+      "image": "./images/directors/hitchcock.jpg",
+      "options": ["Alfred Hitchcock", "Christopher Nolan", "Stanley Kubrick", "Ridley Scott"],
+      "correct": 0
+    }
+  ],
+  "directors_films": [
+    {
+      "q": "Кто снял фильмы: Inception, Interstellar, Dunkirk?",
+      "options": ["Christopher Nolan", "Denis Villeneuve", "David Fincher", "James Cameron"],
+      "correct": 0
+    }
+  ]
+}

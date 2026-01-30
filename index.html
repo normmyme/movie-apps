@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Movie Quiz</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <meta name="theme-color" content="#3f75ff" />
+</head>
+
+<body>
+  <!-- AUTH -->
+  <section id="authScreen" class="auth2">
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button id="tabLogin" class="tab active" type="button">Login</button>
+      <button id="tabRegister" class="tab" type="button">Register</button>
+    </div>
+
+    <!-- LOGIN -->
+    <form id="loginForm" class="auth-form">
+      <h1>Welcome back</h1>
+
+      <label class="field">
+        <span>Username</span>
+        <div class="input">
+          <input id="loginUsername" type="text" placeholder="Username" required />
+          <i class="bx bxs-user"></i>
+        </div>
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <div class="input">
+          <input id="loginPassword" type="password" placeholder="Password" required />
+          <i class="bx bxs-lock-alt"></i>
+        </div>
+      </label>
+
+      <button class="btn2" type="submit">Login</button>
+
+      <div class="users">
+        <div class="users-head">
+          <h3>Users</h3>
+          <button id="resetAllBtn" type="button" class="btn2 danger">Reset ALL</button>
+        </div>
+        <div id="userList" class="user-list"></div>
+      </div>
+    </form>
+
+    <!-- REGISTER -->
+    <form id="registerForm" class="auth-form hidden">
+      <h1>Create account</h1>
+
+      <label class="field">
+        <span>Username</span>
+        <div class="input">
+          <input id="regUsername" type="text" placeholder="Username" required />
+          <i class="bx bxs-user"></i>
+        </div>
+      </label>
+
+      <label class="field">
+        <span>Birth date</span>
+        <div class="input">
+          <input id="regBirth" type="date" required />
+          <i class="bx bxs-cake"></i>
+        </div>
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <div class="input">
+          <input id="regPassword" type="password" placeholder="Password" required />
+          <i class="bx bxs-lock-alt"></i>
+        </div>
+      </label>
+
+      <button class="btn2" type="submit">Register</button>
+      <p class="hint">Local on this device only.</p>
+    </form>
+  </div>
+</section>
+
+
+  <!-- HOME (левый экран на рефе) -->
+  <section id="homeScreen" class="screen hidden">
+    <div class="phone">
+      <header class="topbar">
+        <div>
+          <h2 class="title">Let’s Play</h2>
+          <p class="sub">Be the first!</p>
+        </div>
+        <div class="top-icons">
+          <button id="openProfile" class="icon-btn" type="button"><i class="bx bxs-heart"></i></button>
+          <button id="logoutBtn" class="icon-btn" type="button"><i class="bx bxs-user"></i></button>
+        </div>
+      </header>
+
+      <div class="cards" id="levelCards"></div>
+    </div>
+  </section>
+
+  <!-- LEVEL (центр на рефе) -->
+  <section id="levelScreen" class="screen hidden">
+    <div class="phone blue">
+      <header class="level-top">
+        <button id="backToHome" class="icon-x" type="button"><i class="bx bx-x"></i></button>
+      </header>
+
+      <div class="level-hero">
+        <div class="hero-illus" id="levelIllus">🎈</div>
+      </div>
+
+      <div class="level-text">
+        <div class="pill" id="levelPill">level 1</div>
+        <h2 id="levelTitle">Continuing</h2>
+        <p id="levelDesc">Short description</p>
+      </div>
+
+      <button id="startGame" class="big-btn" type="button">Game</button>
+    </div>
+  </section>
+
+  <!-- QUIZ (правый экран на рефе) -->
+  <section id="quizScreen" class="screen hidden">
+    <div class="phone blue">
+      <header class="quiz-top">
+        <button id="quitQuiz" class="icon-x" type="button"><i class="bx bx-x"></i></button>
+
+        <div class="quiz-progress">
+          <div class="circle" id="timerCircle">15</div>
+        </div>
+
+        <div class="hearts">
+          <i class="bx bxs-heart"></i><span id="livesLabel">3</span>
+        </div>
+      </header>
+
+      <div class="quiz-body">
+        <p class="qmeta" id="qMeta">question 1 of 10</p>
+        <h2 class="qtext" id="questionText">Question</h2>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="toast hidden" id="toast"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE (минимально) -->
+  <div id="profileModal" class="modal hidden">
+    <div class="modal-card">
+      <h3 id="profileName">Profile</h3>
+      <p class="small">Best streak: <b id="bestStreak">0</b></p>
+
+      <label class="file">
+        <input id="avatarInput" type="file" accept="image/*">
+        Change avatar
+      </label>
+
+      <input id="nicknameInput" class="text" placeholder="Nickname">
+
+      <div class="row">
+        <button id="saveProfile" class="btn" type="button">Save</button>
+        <button id="closeProfile" class="btn ghost" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
