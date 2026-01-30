@@ -119,56 +119,84 @@
         <h2 id="levelTitle">Continuing</h2>
         <p id="levelDesc">Short description</p>
       </div>
-
+<div class="mode-selector">
+  <p>Level:</p>
+  <div class="mode-btns">
+    <button id="modeEasy" class="mode-btn active" onclick="setMode('easy')">Easy</button>
+    <button id="modeHard" class="mode-btn" onclick="setMode('hard')">Hard</button>
+  </div>
+</div>
       <button id="startGame" class="big-btn" type="button">Game</button>
     </div>
   </section>
 
   <!-- QUIZ (правый экран на рефе) -->
   <section id="quizScreen" class="screen hidden">
-    <div class="phone blue">
-      <header class="quiz-top">
-        <button id="quitQuiz" class="icon-x" type="button"><i class="bx bx-x"></i></button>
+  <div class="phone blue">
+    <header class="quiz-top">
+      <button id="quitQuiz" class="icon-x" type="button"><i class="bx bx-x"></i></button>
 
-        <div class="quiz-progress">
-          <div class="circle" id="timerCircle">15</div>
-        </div>
-
-        <div class="hearts">
-          <i class="bx bxs-heart"></i><span id="livesLabel">3</span>
-        </div>
-      </header>
-
-      <div class="quiz-body">
-        <p class="qmeta" id="qMeta">question 1 of 10</p>
-        <h2 class="qtext" id="questionText">Question</h2>
-
-        <div class="answers" id="answers"></div>
-
-        <div class="toast hidden" id="toast"></div>
+      <div class="quiz-progress">
+        <div class="circle" id="timerCircle">15</div>
       </div>
-    </div>
-  </section>
 
-  <!-- PROFILE (минимально) -->
-  <div id="profileModal" class="modal hidden">
-    <div class="modal-card">
-      <h3 id="profileName">Profile</h3>
-      <p class="small">Best streak: <b id="bestStreak">0</b></p>
-
-      <label class="file">
-        <input id="avatarInput" type="file" accept="image/*">
-        Change avatar
-      </label>
-
-      <input id="nicknameInput" class="text" placeholder="Nickname">
-
-      <div class="row">
-        <button id="saveProfile" class="btn" type="button">Save</button>
-        <button id="closeProfile" class="btn ghost" type="button">Close</button>
+      <div class="hearts">
+        <i class="bx bxs-heart"></i><span id="livesLabel">3</span>
       </div>
+    </header>
+
+    <div class="quiz-body">
+      <div id="questionImageContainer" class="hidden">
+        <img id="questionImage" src="" alt="Question Image">
+      </div>
+      <p class="qmeta" id="qMeta">question 1 of 10</p>
+      <h2 class="qtext" id="questionText">Question</h2>
+
+      <div class="answers" id="answers"></div>
+
+      <div id="inputAnswerBlock" class="manual-wrap hidden">
+        <div class="input"><input id="manualAnswer" type="text" placeholder="Введите имя..."></div>
+        <button id="submitManual" class="btn2">Ответить</button>
+      </div>
+
+      <div class="toast hidden" id="toast"></div>
     </div>
   </div>
+</section>
+
+  <!-- PROFILE (минимально) -->
+ <div id="profileOverlay" class="overlay hidden"></div>
+<aside id="profileSidePanel" class="side-panel">
+  <div class="panel-content">
+    <div class="panel-header">
+      <h2>My Profile</h2>
+      <button id="closeProfile" class="icon-btn close-panel"><i class="bx bx-x"></i></button>
+    </div>
+
+    <div class="profile-main">
+      <div class="avatar-wrapper">
+        <img id="profileAvatar" src="https://via.placeholder.com/100" alt="Avatar">
+        <label class="change-avatar">
+          <i class="bx bxs-camera"></i>
+          <input id="avatarInput" type="file" accept="image/*">
+        </label>
+      </div>
+      
+      <h3 id="displayNickname">Guest</h3>
+      <p class="best-streak">Best Streak: <span id="displayBestStreak">0</span></p>
+    </div>
+
+    <div class="profile-settings">
+      <label class="field">
+        <span>Edit Nickname</span>
+        <div class="input">
+          <input id="nicknameInput" type="text" placeholder="Your name...">
+        </div>
+      </label>
+      <button id="saveProfile" class="btn2">Save Changes</button>
+    </div>
+  </div>
+</aside>
 
   <script src="app.js"></script>
 </body>

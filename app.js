@@ -1,43 +1,55 @@
-// ===== PWA SW register =====
+// ==========================================
+// 1. PWA SERVICE WORKER & CONFIG
+// ==========================================
+
+
+
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js");
+  navigator.serviceWorker.register("./sw.js").catch(err => console.log("SW Fail", err));
 }
 
-// ===== CONFIG =====
-const STORE_KEY = "movieQuizState_v2_refUI";
+const STORE_KEY = "movieQuizState_v3_final";
 const MAX_USERS = 3;
-
-// Quiz behavior (like ref)
 const QUIZ_QUESTIONS_PER_RUN = 10;
 const QUIZ_TIME_SEC = 15;
 const QUIZ_LIVES = 3;
-
-// categories expected in data.json
+let quizMode = 'easy'; // 'easy' or 'hard'
+// Категории (должны совпадать с ключами в data.json)
 const LEVELS = [
-  { id: "actors_photo", pill: "level 1", name: "Actors by photo", icon: "🎭", grad: "linear-gradient(90deg,#ff5a7a,#ff9a5a)", desc: "Guess actors by photo. Keep a streak to bank points." },
+  { id: "actors_photo", pill: "level 1", name: "Actors by photo", icon: "🎭", grad: "linear-gradient(90deg,#ff5a7a,#ff9a5a)", desc: "Guess actors by photo." },
   { id: "actors_films", pill: "level 2", name: "Actors by films", icon: "🍿", grad: "linear-gradient(90deg,#2f7dff,#37c6ff)", desc: "Guess the actor from film titles." },
   { id: "directors", pill: "level 3", name: "Directors", icon: "🎬", grad: "linear-gradient(90deg,#8b5cff,#ff88d8)", desc: "Guess the director by name/photo." },
   { id: "directors_films", pill: "level 4", name: "Directors by films", icon: "📽️", grad: "linear-gradient(90deg,#23c58b,#8be8c9)", desc: "Guess the director from filmography." },
-  { id: "random", pill: "level 5", name: "Random", icon: "🎲", grad: "linear-gradient(90deg,#ffb703,#fb8500)", desc: "Mixed questions from all modes." },
+  { id: "random", pill: "level 5", name: "Random", icon: "🎲", grad: "linear-gradient(90deg,#ffb703,#fb8500)", desc: "Mixed questions from all categories." },
 ];
 
-// ===== DOM =====
+// ==========================================
+// 2. DOM ELEMENTS
+// ==========================================
+// Экраны
 const authScreen = document.getElementById("authScreen");
 const homeScreen = document.getElementById("homeScreen");
 const levelScreen = document.getElementById("levelScreen");
 const quizScreen = document.getElementById("quizScreen");
-const profileModal = document.getElementById("profileModal");
+const modeEasyBtn = document.getElementById("modeEasy");
+const modeHardBtn = document.getElementById("modeHard");
+const inputAnswerBlock = document.getElementById("inputAnswerBlock");
+const manualAnswerInput = document.getElementById("manualAnswer");
+const submitManualBtn = document.getElementById("submitManual");
 
-const authContainer = document.querySelector("#authScreen.container");
-document.querySelector(".register-btn")?.addEventListener("click", () => authContainer.classList.add("active"));
-document.querySelector(".login-btn")?.addEventListener("click", () => authContainer.classList.remove("active"));
+// Профиль (Боковая панель)
+const profilePanel = document.getElementById("profileSidePanel");
+const profileOverlay = document.getElementById("profileOverlay");
 
-// ===== UTIL =====
+// ==========================================
+// 3. UTILITIES
+// ==========================================
 function weakHash(s) {
   let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
   return String(h);
 }
+
 function toast(msg) {
   const el = document.getElementById("toast");
   if (!el) return;
@@ -45,61 +57,63 @@ function toast(msg) {
   el.classList.remove("hidden");
   setTimeout(() => el.classList.add("hidden"), 1200);
 }
+
 function showOnly(screen) {
+  // Скрываем все основные экраны
   [authScreen, homeScreen, levelScreen, quizScreen].forEach(s => s?.classList.add("hidden"));
+  
+  // Показываем нужный
   screen?.classList.remove("hidden");
-  profileModal?.classList.add("hidden");
+  
+  // При смене экрана всегда закрываем профиль, если он открыт
+  if (profilePanel) profilePanel.classList.remove("active");
+  if (profileOverlay) profileOverlay.classList.add("hidden");
 }
 
-// ===== STATE =====
-function defaultState() {
-  return {
-    currentUserId: null,
-    users: [],
-    // user scoring/stats can expand later
-  };
-}
+// ==========================================
+// 4. STATE MANAGEMENT
+// ==========================================
 function loadState() {
   const raw = localStorage.getItem(STORE_KEY);
-  if (raw) return JSON.parse(raw);
-  const init = defaultState();
-  localStorage.setItem(STORE_KEY, JSON.stringify(init));
-  return init;
+  return raw ? JSON.parse(raw) : { currentUserId: null, users: [] };
 }
+
 function saveState(state) {
   localStorage.setItem(STORE_KEY, JSON.stringify(state));
 }
+
 function currentUser(state) {
   return state.users.find(u => u.id === state.currentUserId) || null;
 }
+
 function ensureUserFields(u) {
-  u.nickname ??= "";
-  u.avatarDataUrl ??= "";
-  u.bestStreak ??= 0;
-}
-function computeBestStreak(u) {
-  // for now we track one bestStreak across all runs
-  return u.bestStreak || 0;
+  if (!u.nickname) u.nickname = "";
+  if (!u.avatarDataUrl) u.avatarDataUrl = "";
+  if (!u.bestStreak) u.bestStreak = 0;
 }
 
-// ===== AUTH =====
+// ==========================================
+// 5. AUTH LOGIC
+// ==========================================
 function registerUser(username, birth, password) {
   const state = loadState();
-  username = (username || "").trim();
-  birth = (birth || "").trim();
-  password = (password || "").trim();
-
-  if (!username) throw new Error("Username is empty");
-  if (!birth) throw new Error("Birth date is required");
-  if (password.length < 4) throw new Error("Password must be at least 4 chars");
-  if (state.users.length >= MAX_USERS) throw new Error(`Max users: ${MAX_USERS}`);
-
-  if (state.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-    throw new Error("Username already exists");
-  }
+  username = (username || "").trim().toLowerCase();
+  
+  if (!username || password.length < 4) throw new Error("Username empty or password too short (<4)");
+  if (state.users.length >= MAX_USERS) throw new Error("Max users reached on this device");
+  if (state.users.some(u => u.username === username)) throw new Error("User already exists");
 
   const id = "u_" + Math.random().toString(16).slice(2, 10);
-  const user = { id, username, birth, passHash: weakHash(password), nickname: "", avatarDataUrl: "", bestStreak: 0 };
+  const user = { 
+    id, 
+    username, 
+    birth, 
+    passHash: weakHash(password), 
+    nickname: "", 
+    avatarDataUrl: "", 
+    bestStreak: 0 
+  };
+  
   state.users.push(user);
   state.currentUserId = id;
   saveState(state);
@@ -107,54 +121,305 @@ function registerUser(username, birth, password) {
 
 function loginUser(username, password) {
   const state = loadState();
-  username = (username || "").trim();
-  password = (password || "").trim();
-
-  const u = state.users.find(x => x.username === username && x.passHash === weakHash(password));
+  const u = state.users.find(x => x.username === username.toLowerCase() && x.passHash === weakHash(password));
   if (!u) return false;
-
+  
   state.currentUserId = u.id;
   saveState(state);
   return true;
 }
 
-function logout() {
-  const state = loadState();
-  state.currentUserId = null;
-  saveState(state);
-}
-
-// ===== USERS LIST (auth screen) =====
 function renderAuthList() {
   const state = loadState();
   const list = document.getElementById("userList");
   if (!list) return;
-
-  list.innerHTML = "";
-  if (!state.users.length) {
-    list.innerHTML = `<div class="userItem"><span>No users yet</span><span>—</span></div>`;
-    return;
-  }
-
+  
+  list.innerHTML = state.users.length ? "" : "<p style='opacity:0.6; text-align:center;'>No users yet</p>";
+  
   state.users.forEach(u => {
     const div = document.createElement("div");
     div.className = "userItem";
-    div.innerHTML = `<span>${u.username}</span><span>${u.birth}</span>`;
+    div.style.display = "flex";
+    div.style.justifyContent = "space-between";
+    div.style.padding = "8px 0";
+    div.style.borderBottom = "1px solid rgba(0,0,0,0.05)";
+    div.innerHTML = `<span><b>${u.username}</b></span> <span style="font-size:0.9em; opacity:0.7;">${u.birth}</span>`;
     list.appendChild(div);
   });
 }
 
-// ===== HOME =====
-function renderHome() {
+// ==========================================
+// 6. QUIZ ENGINE
+// ==========================================
+let quiz = { 
+  catId: null, 
+  pool: [], 
+  qIndex: 0, 
+  total: QUIZ_QUESTIONS_PER_RUN, 
+  lives: QUIZ_LIVES, 
+  timeLeft: QUIZ_TIME_SEC, 
+  timer: null, 
+  streak: 0 
+};
+let currentQ = null;
+let DB = null;
+
+async function loadDB() {
+  try {
+    const res = await fetch("./data.json");
+    DB = await res.json();
+  } catch (e) { 
+    console.error("DB error", e); 
+    alert("Error loading data.json");
+  }
+}
+
+function startQuiz(catId) {
+  quiz.catId = catId;
+  
+  // Берем вопросы из выбранной категории
+  let questions = (catId === "random") ? 
+    Object.values(DB).flat() : (DB[catId] || []);
+
+  // ПЕРЕМЕШИВАЕМ ВОПРОСЫ, чтобы каждый раз был разный порядок
+  quiz.pool = [...questions].sort(() => Math.random() - 0.5);
+  
+  quiz.qIndex = 0;
+  quiz.lives = QUIZ_LIVES;
+  quiz.streak = 0;
+
+  if (!quiz.pool.length) return alert("Category is empty!");
+  showOnly(quizScreen);
+  nextQuizQuestion();
+}
+
+function nextQuizQuestion() {
+  // Проверка на конец игры
+  if (quiz.qIndex >= Math.min(quiz.total, quiz.pool.length) || quiz.lives <= 0) {
+    return finishQuiz();
+  }
+
+  // Берем следующий вопрос
+  currentQ = quiz.pool[quiz.qIndex]; // Т.к. мы их уже перемешали в начале
+  
+  // Обновляем UI
+  document.getElementById("livesLabel").textContent = quiz.lives;
+  document.getElementById("qMeta").textContent = `Question ${quiz.qIndex + 1} of ${quiz.total}`;
+  document.getElementById("questionText").textContent = currentQ.q;
+
+  // --- ЛОГИКА КАРТИНОК ---
+  const imgCont = document.getElementById("questionImageContainer");
+  const imgEl = document.getElementById("questionImage");
+  
+  if (currentQ.image && imgEl) {
+    imgEl.src = currentQ.image;
+    if (imgCont) imgCont.classList.remove("hidden");
+  } else {
+    if (imgCont) imgCont.classList.add("hidden");
+  }
+  // -----------------------
+
+  // Генерируем кнопки ответов
+ // --- ЛОГИКА ОТОБРАЖЕНИЯ ОТВЕТОВ ---
+  const answersDiv = document.getElementById("answers");
+  const inputBlock = document.getElementById("inputAnswerBlock");
+
+  if (quizMode === 'easy') {
+    // 1. Если режим "Простой" — показываем кнопки
+    inputBlock.classList.add("hidden");
+    answersDiv.classList.remove("hidden");
+    answersDiv.innerHTML = ""; // Очищаем старые кнопки
+
+    currentQ.options.forEach((opt, idx) => {
+      const b = document.createElement("button");
+      b.className = "ans";
+      b.textContent = opt;
+      b.onclick = () => handleAnswer(idx); // Проверяем по индексу
+      answersDiv.appendChild(b);
+    });
+  } else {
+    // 2. Если режим "Продвинутый" — показываем поле ввода
+    answersDiv.classList.add("hidden");
+    inputBlock.classList.remove("hidden");
+    
+    const inp = document.getElementById("manualAnswer");
+    inp.value = ""; // Сбрасываем текст от прошлого вопроса
+    inp.focus();    // Сразу ставим курсор, чтобы игрок мог печатать
+
+    // Настраиваем кнопку "ОТВЕТИТЬ"
+    document.getElementById("submitManual").onclick = () => {
+      const userText = inp.value.trim().toLowerCase();
+      const correctText = currentQ.options[currentQ.correct].toLowerCase();
+      
+      // Сравниваем текст. Если совпал — передаем индекс правильного ответа, если нет — -1
+      if (userText === correctText) {
+        handleAnswer(currentQ.correct);
+      } else {
+        handleAnswer(-1); 
+      }
+    };
+  }
+ // Вот тут закрывается функция nextQuizQuestion
+
+  setTimer(); // Запускаем таймер для каждого вопроса
+}
+
+function setTimer() {
+  quiz.timeLeft = QUIZ_TIME_SEC;
+  const circle = document.getElementById("timerCircle");
+  if(circle) circle.textContent = quiz.timeLeft;
+  
+  clearInterval(quiz.timer);
+  quiz.timer = setInterval(() => {
+    quiz.timeLeft--;
+    if(circle) circle.textContent = quiz.timeLeft;
+    
+    if (quiz.timeLeft <= 0) {
+      handleAnswer(null); // Время вышло
+    }
+  }, 1000);
+}
+
+function handleAnswer(chosen) {
+  clearInterval(quiz.timer);
+  const isCorrect = (chosen === currentQ.correct);
+  
+  if (isCorrect) {
+    quiz.streak++;
+    toast("✅ Correct!");
+  } else {
+    quiz.streak = 0;
+    quiz.lives--;
+    toast(chosen === null ? "⏱ Timeout" : "❌ Wrong");
+  }
+
+  // Сохраняем рекорд сразу, если побили его
+  const state = loadState();
+  const u = currentUser(state);
+  if (u) {
+    ensureUserFields(u);
+    if (quiz.streak > u.bestStreak) {
+      u.bestStreak = quiz.streak;
+      saveState(state);
+    }
+  }
+
+  // Задержка перед следующим вопросом
+  setTimeout(() => {
+    quiz.qIndex++;
+    nextQuizQuestion();
+  }, 1000);
+}
+
+function finishQuiz() {
+  clearInterval(quiz.timer);
+  alert(`Game Over!\nCurrent Streak: ${quiz.streak}`);
+  render();
+}
+
+// ==========================================
+// 7. PROFILE SIDE PANEL LOGIC
+// ==========================================
+function openProfile() {
+  const state = loadState();
+  const u = currentUser(state);
+  if (!u) return; // Не открываем, если не залогинен
+  ensureUserFields(u);
+
+  // 1. Заполняем данными
+  const dispNick = document.getElementById("displayNickname");
+  const dispStreak = document.getElementById("displayBestStreak");
+  const inpNick = document.getElementById("nicknameInput");
+  const imgAvatar = document.getElementById("profileAvatar");
+
+  if(dispNick) dispNick.textContent = u.nickname || u.username;
+  if(dispStreak) dispStreak.textContent = u.bestStreak;
+  if(inpNick) inpNick.value = u.nickname || "";
+  
+  if (u.avatarDataUrl && imgAvatar) {
+    imgAvatar.src = u.avatarDataUrl;
+  } else if (imgAvatar) {
+    imgAvatar.src = "https://via.placeholder.com/100?text=User";
+  }
+
+  // 2. Анимация открытия
+  if (profileOverlay) profileOverlay.classList.remove("hidden");
+  // Небольшая задержка, чтобы CSS transition сработал
+  setTimeout(() => {
+    if (profilePanel) profilePanel.classList.add("active");
+  }, 10);
+}
+
+function closeProfile() {
+  if (profilePanel) profilePanel.classList.remove("active");
+  // Ждем окончания анимации (0.4s в CSS) перед скрытием фона
+  setTimeout(() => {
+    if (profileOverlay) profileOverlay.classList.add("hidden");
+  }, 400);
+}
+
+function saveProfile() {
   const state = loadState();
   const u = currentUser(state);
   if (!u) return;
 
-  ensureUserFields(u);
+  const inp = document.getElementById("nicknameInput");
+  if (inp) {
+    u.nickname = inp.value.trim();
+  }
+  
+  saveState(state);
+  toast("Profile Saved!");
+  closeProfile();
+  
+  // Обновляем главный экран (если там отображается имя)
+  render(); 
+}
 
+function onAvatarPicked(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const result = e.target.result;
+    
+    // Обновляем картинку сразу в UI
+    const imgAvatar = document.getElementById("profileAvatar");
+    if (imgAvatar) imgAvatar.src = result;
+
+    // Сохраняем в State
+    const state = loadState();
+    const u = currentUser(state);
+    if (u) {
+      u.avatarDataUrl = result;
+      saveState(state);
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+// ==========================================
+// 8. RENDER & NAVIGATION
+// ==========================================
+function renderHome() {
+  const state = loadState();
+  const u = currentUser(state);
+  
+  // Приветствие на главном экране
+  const welcome = document.getElementById("homeWelcome");
+  if (welcome && u) {
+    welcome.textContent = `Hi, ${u.nickname || u.username}!`;
+  }
+  
+  // Аватар на главном экране (кнопка открытия профиля)
+  const homeAvatar = document.querySelector("#openProfile img"); // Если там img
+  if (homeAvatar && u && u.avatarDataUrl) {
+    homeAvatar.src = u.avatarDataUrl;
+  }
+
+  // Рендер карточек уровней
   const cards = document.getElementById("levelCards");
   cards.innerHTML = "";
-
+  
   LEVELS.forEach(lv => {
     const el = document.createElement("div");
     el.className = "level-card";
@@ -166,331 +431,132 @@ function renderHome() {
       </div>
       <div class="level-icon">${lv.icon}</div>
     `;
-    el.addEventListener("click", () => openLevel(lv.id));
+    
+    el.onclick = () => {
+        selectedLevel = lv;
+        // Заполняем экран "Start Level"
+        document.getElementById("levelIllus").textContent = lv.icon;
+        document.getElementById("levelPill").textContent = lv.pill;
+        document.getElementById("levelTitle").textContent = lv.name;
+        document.getElementById("levelDesc").textContent = lv.desc;
+        
+        showOnly(levelScreen);
+    };
+    
     cards.appendChild(el);
   });
 }
 
-let selectedLevel = null;
-
-function openLevel(levelId) {
-  selectedLevel = LEVELS.find(x => x.id === levelId) || LEVELS[0];
-
-  document.getElementById("levelIllus").textContent = selectedLevel.icon;
-  document.getElementById("levelPill").textContent = selectedLevel.pill;
-  document.getElementById("levelTitle").textContent = selectedLevel.name;
-  document.getElementById("levelDesc").textContent = selectedLevel.desc;
-
-  showOnly(levelScreen);
-}
-
-// ===== QUIZ DATA =====
-let DB = null;
-async function loadDB() {
-  const res = await fetch("./data.json");
-  DB = await res.json();
-}
-
-function poolForCategory(catId) {
-  if (!DB) return [];
-  if (catId === "random") {
-    const all = [];
-    ["actors_photo","actors_films","directors","directors_films"].forEach(c => {
-      (DB[c] || []).forEach(q => all.push({ ...q, __cat: c }));
-    });
-    return all;
-  }
-  return (DB[catId] || []).map(q => ({ ...q, __cat: catId }));
-}
-
-function pickQuestion(pool) {
-  if (!pool.length) return null;
-  return pool[Math.floor(Math.random() * pool.length)];
-}
-
-// ===== QUIZ ENGINE =====
-let quiz = {
-  catId: null,
-  pool: [],
-  qIndex: 0,
-  total: QUIZ_QUESTIONS_PER_RUN,
-  lives: QUIZ_LIVES,
-  timeLeft: QUIZ_TIME_SEC,
-  timer: null,
-  streak: 0
-};
-
-function startQuiz(catId) {
-  quiz.catId = catId;
-  quiz.pool = poolForCategory(catId);
-  quiz.qIndex = 0;
-  quiz.lives = QUIZ_LIVES;
-  quiz.streak = 0;
-
-  if (!quiz.pool.length) {
-    alert("No questions in this category. Add them to data.json");
-    showOnly(homeScreen);
-    return;
-  }
-
-  showOnly(quizScreen);
-  nextQuizQuestion();
-}
-
-function setTimer(sec) {
-  quiz.timeLeft = sec;
-  const circle = document.getElementById("timerCircle");
-  circle.textContent = String(quiz.timeLeft);
-
-  clearInterval(quiz.timer);
-  quiz.timer = setInterval(() => {
-    quiz.timeLeft -= 1;
-    circle.textContent = String(quiz.timeLeft);
-    if (quiz.timeLeft <= 0) {
-      clearInterval(quiz.timer);
-      handleAnswer(null); // timeout = wrong
-    }
-  }, 1000);
-}
-
-function renderQuizTop() {
-  document.getElementById("livesLabel").textContent = String(quiz.lives);
-  document.getElementById("qMeta").textContent = `question ${quiz.qIndex + 1} of ${quiz.total}`;
-}
-
-let currentQ = null;
-
-function nextQuizQuestion() {
-  if (quiz.qIndex >= quiz.total) return finishQuiz();
-
-  currentQ = pickQuestion(quiz.pool);
-  if (!currentQ) return finishQuiz();
-
-  renderQuizTop();
-  setTimer(QUIZ_TIME_SEC);
-
-  document.getElementById("questionText").textContent = currentQ.q || "Question";
-
-  const answers = document.getElementById("answers");
-  answers.innerHTML = "";
-
-  (currentQ.options || []).forEach((opt, idx) => {
-    const b = document.createElement("button");
-    b.className = "ans";
-    b.textContent = opt;
-    b.addEventListener("click", () => handleAnswer(idx));
-    answers.appendChild(b);
-  });
-}
-
-function handleAnswer(chosenIdx) {
-  clearInterval(quiz.timer);
-
-  const correctIdx = currentQ?.correct;
-  const isCorrect = chosenIdx === correctIdx;
-
-  // lock buttons + color
-  const buttons = Array.from(document.querySelectorAll(".ans"));
-  buttons.forEach((b, idx) => {
-    b.disabled = true;
-    if (idx === correctIdx) b.classList.add("correct");
-    if (chosenIdx === idx && !isCorrect) b.classList.add("wrong");
-  });
-
-  if (isCorrect) {
-    quiz.streak += 1;
-    toast("✅ Correct");
-  } else {
-    quiz.streak = 0;
-    quiz.lives -= 1;
-    document.getElementById("livesLabel").textContent = String(quiz.lives);
-    toast(chosenIdx === null ? "⏱ Time is up" : "❌ Wrong");
-  }
-
-  // update best streak
-  const state = loadState();
-  const u = currentUser(state);
-  if (u) {
-    ensureUserFields(u);
-    if (quiz.streak > u.bestStreak) u.bestStreak = quiz.streak;
-    saveState(state);
-  }
-
-  setTimeout(() => {
-    if (quiz.lives <= 0) return finishQuiz(true);
-    quiz.qIndex += 1;
-    nextQuizQuestion();
-  }, 650);
-}
-
-function finishQuiz(lost = false) {
-  clearInterval(quiz.timer);
-
-  const state = loadState();
-  const u = currentUser(state);
-  const best = u ? computeBestStreak(u) : 0;
-
-  alert(
-    lost
-      ? `Game over.\nBest streak: ${best}`
-      : `Finished!\nBest streak: ${best}`
-  );
-
-  showOnly(homeScreen);
-  renderHome();
-}
-
-// ===== PROFILE =====
-function openProfile() {
-  const state = loadState();
-  const u = currentUser(state);
-  if (!u) return;
-
-  ensureUserFields(u);
-
-  document.getElementById("profileName").textContent = u.nickname ? u.nickname : u.username;
-  document.getElementById("bestStreak").textContent = String(computeBestStreak(u));
-  document.getElementById("nicknameInput").value = u.nickname || "";
-  profileModal.classList.remove("hidden");
-}
-
-function closeProfile() {
-  profileModal.classList.add("hidden");
-}
-
-function saveProfile() {
-  const state = loadState();
-  const u = currentUser(state);
-  if (!u) return;
-
-  const nick = document.getElementById("nicknameInput").value.trim();
-  if (nick) u.nickname = nick;
-
-  saveState(state);
-  closeProfile();
-  renderHome();
-}
-
-function onAvatarPicked(file) {
-  const reader = new FileReader();
-  reader.onload = () => {
-    const state = loadState();
-    const u = currentUser(state);
-    if (!u) return;
-
-    u.avatarDataUrl = reader.result;
-    saveState(state);
-  };
-  reader.readAsDataURL(file);
-}
-
-// ===== RENDER ROUTER =====
 function render() {
   const state = loadState();
-  const u = currentUser(state);
-
-  if (!u) {
+  if (!currentUser(state)) {
     showOnly(authScreen);
     renderAuthList();
-    return;
-  }
-
-  showOnly(homeScreen);
-  renderHome();
-}
-
-// ===== EVENTS =====
-function wireEvents() {
-  // register
-  document.getElementById("registerForm")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    try {
-      registerUser(
-        document.getElementById("regUsername").value,
-        document.getElementById("regBirth").value,
-        document.getElementById("regPassword").value
-      );
-      render();
-    } catch (err) {
-      alert(err.message);
-    }
-  });
-
-  // login
-  document.getElementById("loginForm")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const ok = loginUser(
-      document.getElementById("loginUsername").value,
-      document.getElementById("loginPassword").value
-    );
-    if (!ok) return alert("Wrong username or password");
-    render();
-  });
-
-  // logout (иконка user на home)
-  document.getElementById("logoutBtn")?.addEventListener("click", () => {
-    logout();
-    render();
-  });
-
-  // reset all
-  document.getElementById("resetAllBtn")?.addEventListener("click", () => {
-    if (!confirm("Reset ALL users and data?")) return;
-    localStorage.removeItem(STORE_KEY);
-    render();
-  });
-
-  // level screen nav
-  document.getElementById("backToHome")?.addEventListener("click", () => {
+  } else {
     showOnly(homeScreen);
     renderHome();
+  }
+}
+
+// ==========================================
+// 9. EVENT WIRING (LISTENERS)
+// ==========================================
+function wireEvents() {
+  // --- Auth Forms ---
+  document.getElementById("loginForm")?.addEventListener("submit", e => {
+    e.preventDefault();
+    const u = document.getElementById("loginUsername").value;
+    const p = document.getElementById("loginPassword").value;
+    if (loginUser(u, p)) render();
+    else alert("Wrong username or password");
+  });
+
+  document.getElementById("registerForm")?.addEventListener("submit", e => {
+    e.preventDefault();
+    const u = document.getElementById("regUsername").value;
+    const b = document.getElementById("regBirth").value;
+    const p = document.getElementById("regPassword").value;
+    try {
+      registerUser(u, b, p);
+      render();
+    } catch (err) { alert(err.message); }
+  });
+
+  // --- Auth Tabs (Login/Register) ---
+  const tLogin = document.getElementById("tabLogin");
+  const tReg = document.getElementById("tabRegister");
+  const fLogin = document.getElementById("loginForm");
+  const fReg = document.getElementById("registerForm");
+
+  if (tLogin && tReg && fLogin && fReg) {
+    tLogin.onclick = () => {
+      tLogin.classList.add("active");
+      tReg.classList.remove("active");
+      fLogin.classList.remove("hidden");
+      fReg.classList.add("hidden");
+    };
+    tReg.onclick = () => {
+      tReg.classList.add("active");
+      tLogin.classList.remove("active");
+      fReg.classList.remove("hidden");
+      fLogin.classList.add("hidden");
+    };
+  }
+
+  // --- Main Buttons ---
+  document.getElementById("logoutBtn")?.addEventListener("click", () => {
+    const s = loadState();
+    s.currentUserId = null;
+    saveState(s);
+    render();
   });
 
   document.getElementById("startGame")?.addEventListener("click", () => {
-    startQuiz(selectedLevel?.id || "random");
+    startQuiz(selectedLevel?.id);
   });
 
-  // quit quiz
+  document.getElementById("backToHome")?.addEventListener("click", () => {
+    render();
+  });
+
   document.getElementById("quitQuiz")?.addEventListener("click", () => {
-    if (!confirm("Quit game?")) return;
-    showOnly(homeScreen);
-    renderHome();
+    if (confirm("Quit this game?")) render();
   });
 
-  // profile
+  // --- Mode Buttons ---
+  document.getElementById("modeEasy")?.addEventListener("click", () => setMode('easy'));
+  document.getElementById("modeHard")?.addEventListener("click", () => setMode('hard'));
+
+  // --- Profile Events ---
   document.getElementById("openProfile")?.addEventListener("click", openProfile);
   document.getElementById("closeProfile")?.addEventListener("click", closeProfile);
+  if (profileOverlay) profileOverlay.addEventListener("click", closeProfile);
+  
   document.getElementById("saveProfile")?.addEventListener("click", saveProfile);
 
-  document.getElementById("avatarInput")?.addEventListener("change", (e) => {
-    const f = e.target.files?.[0];
-    if (f) onAvatarPicked(f);
-  });
+  const avatarInp = document.getElementById("avatarInput");
+  if (avatarInp) {
+    avatarInp.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) {
+        onAvatarPicked(e.target.files[0]);
+      }
+    });
+  }
 }
 
-// ===== INIT =====
-(async function init() {
-  wireEvents();
-  // Tabs (Login/Register)
-const tabLogin = document.getElementById("tabLogin");
-const tabRegister = document.getElementById("tabRegister");
-const loginFormEl = document.getElementById("loginForm");
-const registerFormEl = document.getElementById("registerForm");
+// ==========================================
+// 10. INITIALIZATION
+// ==========================================
+let selectedLevel = null;
 
-tabLogin?.addEventListener("click", () => {
-  tabLogin.classList.add("active");
-  tabRegister.classList.remove("active");
-  loginFormEl.classList.remove("hidden");
-  registerFormEl.classList.add("hidden");
-});
-
-tabRegister?.addEventListener("click", () => {
-  tabRegister.classList.add("active");
-  tabLogin.classList.remove("active");
-  registerFormEl.classList.remove("hidden");
-  loginFormEl.classList.add("hidden");
-});
-
-  await loadDB();
-  render();
+(async () => {
+  await loadDB(); // Ждем загрузки JSON
+  wireEvents();   // Навешиваем обработчики
+  render();       // Рисуем текущий экран
 })();
+function setMode(mode) {
+  quizMode = mode;
+  // Меняем визуальный стиль кнопок
+  document.getElementById("modeEasy").classList.toggle("active", mode === 'easy');
+  document.getElementById("modeHard").classList.toggle("active", mode === 'hard');
+}

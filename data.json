@@ -1,32 +1,65 @@
 {
   "actors_photo": [
     {
-      "q": "Кто на фото?",
+      "q": "Who is in this photo?",
       "image": "./images/actors/gosling.jpg",
       "options": ["Ryan Gosling", "Jake Gyllenhaal", "Brad Pitt", "Tom Hardy"],
       "correct": 0
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/dicaprio.jpg",
+      "options": ["Tom Cruise", "Leonardo DiCaprio", "Cillian Murphy", "Johnny Depp"],
+      "correct": 1
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/rdj.jpg",
+      "options": ["Chris Evans", "Mark Ruffalo", "Robert Downey Jr.", "Chris Pratt"],
+      "correct": 2
     }
   ],
   "actors_films": [
     {
-      "q": "Кто снимался в этих фильмах: Drive, La La Land, Blade Runner 2049?",
+      "q": "Who starred in: Drive, La La Land, Blade Runner 2049?",
       "options": ["Ryan Gosling", "Leonardo DiCaprio", "Christian Bale", "Matt Damon"],
       "correct": 0
+    },
+    {
+      "q": "Who starred in: Pirates of the Caribbean and Edward Scissorhands?",
+      "options": ["Will Smith", "Johnny Depp", "Brad Pitt", "Keanu Reeves"],
+      "correct": 1
+    },
+    {
+      "q": "Which actress starred in: Poor Things and La La Land?",
+      "options": ["Margot Robbie", "Emma Stone", "Zendaya", "Scarlett Johansson"],
+      "correct": 1
     }
   ],
   "directors": [
     {
-      "q": "Кто этот режиссёр?",
+      "q": "Who is this famous director?",
       "image": "./images/directors/hitchcock.jpg",
       "options": ["Alfred Hitchcock", "Christopher Nolan", "Stanley Kubrick", "Ridley Scott"],
       "correct": 0
+    },
+    {
+      "q": "Who directed 'Pulp Fiction'?",
+      "image": "./images/directors/tarantino.jpg",
+      "options": ["Steven Spielberg", "Quentin Tarantino", "Martin Scorsese", "James Cameron"],
+      "correct": 1
     }
   ],
   "directors_films": [
     {
-      "q": "Кто снял фильмы: Inception, Interstellar, Dunkirk?",
+      "q": "Who directed: Inception, Interstellar, Dunkirk?",
       "options": ["Christopher Nolan", "Denis Villeneuve", "David Fincher", "James Cameron"],
       "correct": 0
+    },
+    {
+      "q": "Who directed: Jaws, Jurassic Park, Schindler's List?",
+      "options": ["Tim Burton", "Steven Spielberg", "Wes Anderson", "George Lucas"],
+      "correct": 1
     }
   ]
 }
