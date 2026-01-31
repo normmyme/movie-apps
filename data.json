@@ -15,19 +15,19 @@
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Sadie Sink.png",
-      "options": ["Tom Hardy", "Christian Bale", "Sadie Sink", "Cillian Murphy"],
-      "correct": 2
+      "options": ["Millie Bobby Brown", "Sadie Sink", "Elle Fanning", "Maisie Williams"],
+      "correct": 1
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Elle Fanning.png",
-      "options": ["Robert Downey Jr.", "Chris Evans", "Chris Hemsworth", "Elle Fanning"],
-      "correct": 3
+      "options": ["Millie Bobby Brown", "Sadie Sink", "Elle Fanning", "Maisie Williams"],
+      "correct": 2
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Finn Wolfhard.png",
-      "options": ["Finn Wolfhard", "Johnny Depp", "Orlando Bloom", "Keira Knightley"],
+      "options": ["Finn Wolfhard", "Joe Keery", "Macaulay Culkin", "Jack Black"],
       "correct": 0
     },
     {
@@ -45,14 +45,14 @@
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Hande Ercel.png",
-      "options": ["Tom Cruise", "Keanu Reeves", "Harrison Ford", "Hande Ercel"],
-      "correct": 3
+      "options": ["Millie Bobby Brown", "Sadie Sink", "Hande Ercel", "Zoe Saldana"],
+      "correct": 2
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Maisie Williams.png",
-      "options": ["Maisie Williams", "Ryan Reynolds", "Hugh Jackman", "Jake Gyllenhaal"],
-      "correct": 0
+      "options": ["Millie Bobby Brown", "Maisie Williams", "Sadie Sink", "Elle Fanning"],
+      "correct": 1
     },
     {
       "q": "Who is in this photo?",
@@ -69,19 +69,19 @@
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Salma Hayek.png",
-      "options": ["Dwayne Johnson", "Vin Diesel", "Jason Statham", "Salma Hayek"],
-      "correct": 3
+      "options": ["Scarlett Johansson", "Zoe Saldana", "Salma Hayek", "Natalie Portman"],
+      "correct": 2
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Jack Black.png",
-      "options": ["Jack Black", "George Clooney", "Julia Roberts", "Sandra Bullock"],
+      "options": ["Jack Black", "Mark Wahlberg", "Henry Cavill", "Joe Keery"],
       "correct": 0
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Macaulay Culkin.png",
-      "options": ["Anne Hathaway", "Macaulay Culkin", "Emily Blunt", "Meryl Streep"],
+      "options": ["Finn Wolfhard", "Macaulay Culkin", "Joe Keery", "Jack Black"],
       "correct": 1
     },
     {
@@ -93,44 +93,44 @@
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Amanda Seyfried.png",
-      "options": ["Morgan Freeman", "Michael Caine", "Liam Neeson", "Amanda Seyfried"],
-      "correct": 3
+      "options": ["Emma Stone", "Amanda Seyfried", "Margot Robbie", "Jennifer Lawrence"],
+      "correct": 1
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Emma Myers.png",
-      "options": ["Emma Myers", "Daniel Radcliffe", "Emma Watson", "Rupert Grint"],
+      "options": ["Emma Myers", "Millie Bobby Brown", "Sadie Sink", "Elle Fanning"],
       "correct": 0
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Bill Skarsgard.png",
-      "options": ["Tom Holland", "Bill Skarsgard", "Zendaya", "Timothée Chalamet"],
-      "correct": 1
+      "options": ["Bill Skarsgard", "Finn Wolfhard", "Joe Keery", "Macaulay Culkin"],
+      "correct": 0
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Rosamund Pike.png",
-      "options": ["Chris Pratt", "Zoe Saldana", "Rosamund Pike", "Dave Bautista"],
-      "correct": 2
+      "options": ["Scarlett Johansson", "Rosamund Pike", "Zoe Saldana", "Natalie Portman"],
+      "correct": 1
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Jensen Ackles.png",
-      "options": ["Robert Pattinson", "Kristen Stewart", "Taylor Lautner", "Jensen Ackles"],
-      "correct": 3
+      "options": ["Jensen Ackles", "Mark Wahlberg", "Henry Cavill", "Joe Keery"],
+      "correct": 0
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Rachel McAdams.png",
-      "options": ["Rachel McAdams", "Jim Carrey", "Adam Sandler", "Ben Stiller"],
+      "options": ["Rachel McAdams", "Emma Stone", "Margot Robbie", "Jennifer Lawrence"],
       "correct": 0
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Cillian Murphy.png",
-      "options": ["Cameron Diaz", "Cillian Murphy", "Drew Barrymore", "Lucy Liu"],
-      "correct": 1
+      "options": ["Cillian Murphy", "Tom Hardy", "Christian Bale", "Heath Ledger"],
+      "correct": 0
     },
     {
       "q": "Who is in this photo?",
@@ -153,7 +153,7 @@
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Halle Berry.png",
-      "options": ["Jason Momoa", "Halle Berry", "Henry Cavill", "Ben Affleck"],
+      "options": ["Scarlett Johansson", "Halle Berry", "Zoe Saldana", "Natalie Portman"],
       "correct": 1
     },
     {
@@ -165,20 +165,20 @@
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Chris Evans.png",
-      "options": ["Ryan Gosling", "Emma Stone", "Steve Carell", "Chris Evans"],
-      "correct": 3
+      "options": ["Chris Evans", "Robert Downey Jr.", "Chris Hemsworth", "Mark Ruffalo"],
+      "correct": 0
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Liam Neeson.png",
-      "options": ["Liam Neeson", "Chadwick Boseman", "Michael B. Jordan", "Lupita Nyong'o"],
+      "options": ["Liam Neeson", "Denzel Washington", "Will Smith", "Samuel L. Jackson"],
       "correct": 0
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Dylan O'Brien.png",
-      "options": ["Cate Blanchett", "Dylan O'Brien", "Tilda Swinton", "Julianne Moore"],
-      "correct": 1
+      "options": ["Dylan O'Brien", "Finn Wolfhard", "Joe Keery", "Macaulay Culkin"],
+      "correct": 0
     },
     {
       "q": "Who is in this photo?",
@@ -189,8 +189,8 @@
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/32.jpg",
-      "options": ["Kate Winslet", "Leonardo DiCaprio", "Billy Zane", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!"],
-      "correct": 3
+      "options": ["Leonardo DiCaprio", "Brad Pitt", "Matt Damon", "Ben Affleck"],
+      "correct": 0
     },
     {
       "q": "Who is in this photo?",
@@ -207,8 +207,8 @@
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Sylvester Stallone.png",
-      "options": ["Halle Berry", "Zoe Kravitz", "Sylvester Stallone", "Michelle Pfeiffer"],
-      "correct": 2
+      "options": ["Sylvester Stallone", "Arnold Schwarzenegger", "Bruce Willis", "Robert DeNiro"],
+      "correct": 0
     },
     {
       "q": "Who is in this photo?",
@@ -219,7 +219,7 @@
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Jodie Foster.png",
-      "options": ["Jodie Foster", "Millie Bobby Brown", "Finn Wolfhard", "Winona Ryder"],
+      "options": ["Jodie Foster", "Winona Ryder", "Salma Hayek", "Amanda Seyfried"],
       "correct": 0
     },
     {
@@ -231,50 +231,50 @@
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Dakota Johnson.png",
-      "options": ["Cillian Murphy", "Emily Blunt", "Dakota Johnson", "Florence Pugh"],
-      "correct": 2
+      "options": ["Dakota Johnson", "Emma Stone", "Margot Robbie", "Jennifer Lawrence"],
+      "correct": 0
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Jessica Chastain.png",
-      "options": ["Austin Butler", "Tom Hanks", "Elvis Presley", "Jessica Chastain"],
-      "correct": 3
+      "options": ["Jessica Chastain", "Scarlett Johansson", "Zoe Saldana", "Natalie Portman"],
+      "correct": 0
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Jessica Alba.png",
-      "options": ["Jessica Alba", "Pedro Pascal", "Bella Ramsey", "Nick Offerman"],
+      "options": ["Jessica Alba", "Emma Stone", "Margot Robbie", "Jennifer Lawrence"],
       "correct": 0
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Emilia Clarke.png",
-      "options": ["Ana de Armas", "Emilia Clarke", "Chris Evans", "Jamie Lee Curtis"],
-      "correct": 1
+      "options": ["Emilia Clarke", "Maisie Williams", "Sadie Sink", "Elle Fanning"],
+      "correct": 0
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Nicole Kidman.png",
-      "options": ["Paul Rudd", "Evangeline Lilly", "Nicole Kidman", "Michael Douglas"],
-      "correct": 2
+      "options": ["Nicole Kidman", "Emma Stone", "Margot Robbie", "Jennifer Lawrence"],
+      "correct": 0
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Kate Winslet.png",
-      "options": ["Jeremy Renner", "Hailee Steinfeld", "Florence Pugh", "Kate Winslet"],
-      "correct": 3
+      "options": ["Kate Winslet", "Emma Stone", "Margot Robbie", "Jennifer Lawrence"],
+      "correct": 0
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Bryan Cranston.png",
-      "options": ["Bryan Cranston", "Oscar Isaac", "Ethan Hawke", "May Calamawy"],
+      "options": ["Bryan Cranston", "Mark Wahlberg", "Henry Cavill", "Joe Keery"],
       "correct": 0
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Anthony Hopkins.png",
-      "options": ["Ewan McGregor", "Anthony Hopkins", "Hayden Christensen", "Natalie Portman"],
-      "correct": 1
+      "options": ["Anthony Hopkins", "Denzel Washington", "Will Smith", "Samuel L. Jackson"],
+      "correct": 0
     },
     {
       "q": "Who is in this photo?",
@@ -285,37 +285,172 @@
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Edward Norton.png",
-      "options": ["Andrew Garfield", "Emma Stone", "Jamie Foxx", "Edward Norton"],
+      "options": ["Andrew Garfield", "Tobey Maguire", "Jamie Foxx", "Edward Norton"],
       "correct": 3
     },
     {
       "q": "Who is in this photo?",
       "image": "./images/actors/Sophie Turner.png",
-      "options": ["Chris Evans", "Mark Ruffalo", "Sophie Turner", "Chris Pratt"],
+      "options": ["Scarlett Johansson", "Zoe Saldana", "Sophie Turner", "Natalie Portman"],
       "correct": 2
     }
   ],
   "actors_films": [
     {
-      "q": "Who starred in: Drive, La La Land, Blade Runner 2049?",
-      "options": ["Ryan Gosling", "Leonardo DiCaprio", "Christian Bale", "Matt Damon"],
+      "q": "Actors: Leonardo DiCaprio, Kate Winslet, Billy Zane",
+      "options": ["Titanic", "Inception", "The Revenant", "The Wolf of Wall Street"],
       "correct": 0
     },
     {
-      "q": "Who starred in: Pirates of the Caribbean and Edward Scissorhands?",
-      "options": ["Will Smith", "Johnny Depp", "Brad Pitt", "Keanu Reeves"],
-      "correct": 1
+      "q": "Actors: Ryan Gosling, Emma Stone, Rosemarie DeWitt",
+      "options": ["La La Land", "Drive", "Blade Runner 2049", "The Notebook"],
+      "correct": 0
     },
     {
-      "q": "Which actress starred in: Poor Things and La La Land?",
-      "options": ["Margot Robbie", "Emma Stone", "Zendaya", "Scarlett Johansson"],
-      "correct": 1
+      "q": "Actors: Christian Bale, Michael Caine, Anne Hathaway",
+      "options": ["The Dark Knight", "Batman Begins", "The Prestige", "Inception"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Margot Robbie, Ryan Gosling, America Ferrera",
+      "options": ["I, Tonya", "The Wolf of Wall Street", "Birdman", "La La Land"],
+      "correct": 3
+    },
+    {
+      "q": "Actors: Johnny Depp, Geoffrey Rush, Orlando Bloom",
+      "options": ["Pirates of the Caribbean", "Edward Scissorhands", "Sweeney Todd", "Alice in Wonderland"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Tom Hanks, Robin Wright, Gary Sinise",
+      "options": ["Forrest Gump", "Cast Away", "Saving Private Ryan", "Big"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Meryl Streep, Anne Hathaway, Emily Blunt",
+      "options": ["The Devil Wears Prada", "Mamma Mia!", "Into the Woods", "The Iron Lady"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Denzel Washington, Chris Pratt, Ethan Hawke",
+      "options": ["The Magnificent Seven", "Training Day", "Equalizer", "Flight"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Scarlett Johansson, Chris Evans, Samuel L. Jackson",
+      "options": ["Avengers: Endgame", "Captain America: The First Avenger", "Iron Man", "Black Widow"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Will Smith, Margot Robbie, Jared Leto",
+      "options": ["Suicide Squad", "Men in Black", "I Am Legend", "Independence Day"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Emma Watson, Daniel Radcliffe, Rupert Grint",
+      "options": ["Harry Potter and the Sorcerer's Stone", "Fantastic Beasts", "Beauty and the Beast", "Little Women"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Brad Pitt, Edward Norton, Helena Bonham Carter",
+      "options": ["Fight Club", "Se7en", "The Curious Case of Benjamin Button", "Inglourious Basterds"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Jennifer Lawrence, Josh Hutcherson, Liam Hemsworth",
+      "options": ["The Hunger Games", "X-Men: First Class", "Winter's Bone", "American Hustle"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss",
+      "options": ["The Matrix", "John Wick", "Point Break", "Speed"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Natalie Portman, Hugh Jackman, Anne Hathaway",
+      "options": ["Les Misérables", "Black Swan", "The Prestige", "V for Vendetta"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Robert Downey Jr., Chris Hemsworth, Mark Ruffalo",
+      "options": ["Avengers: Infinity War", "Iron Man", "Thor", "Captain America"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Charlize Theron, Tom Hardy, Nicholas Hoult",
+      "options": ["Mad Max: Fury Road", "Atomic Blonde", "Monster", "Prometheus"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Chris Pratt, Zoe Saldana, Dave Bautista",
+      "options": ["Guardians of the Galaxy", "Jurassic World", "Avengers: Endgame", "The Lego Movie"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Saoirse Ronan, Timothée Chalamet, Zendaya",
+      "options": ["Little Women", "Lady Bird", "Dune", "Euphoria"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Ryan Reynolds, Hugh Jackman, Emma Corrin",
+      "options": ["The Greatest Showman", "Deadpool", "X-Men: Dark Phoenix", "Free Guy"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Tom Cruise, Val Kilmer, Kelly McGillis",
+      "options": ["Top Gun", "Mission: Impossible", "Rain Man", "Jerry Maguire"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Bruce Willis, Alan Rickman, Bonnie Bedelia",
+      "options": ["Die Hard", "Pulp Fiction", "The Fifth Element", "Armageddon"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Sigourney Weaver, Tom Skerritt, John Hurt",
+      "options": ["Alien", "Aliens", "Avatar", "Ghostbusters"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Mel Gibson, Sophie Marceau, Patrick McGoohan",
+      "options": ["Braveheart", "Lethal Weapon", "The Patriot", "Mad Max"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Bill Murray, Dan Aykroyd, Sigourney Weaver",
+      "options": ["Ghostbusters", "Groundhog Day", "Lost in Translation", "Caddyshack"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Uma Thurman, John Travolta, Samuel L. Jackson",
+      "options": ["Pulp Fiction", "Kill Bill", "Grease", "Jackie Brown"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Michael J. Fox, Christopher Lloyd, Lea Thompson",
+      "options": ["Back to the Future", "Teen Wolf", "The Frighteners", "Doc Hollywood"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Robin Williams, Matt Damon, Ben Affleck",
+      "options": ["Good Will Hunting", "Dead Poets Society", "Mrs. Doubtfire", "Jumanji"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Jamie Lee Curtis, Arnold Schwarzenegger, Tom Arnold",
+      "options": ["True Lies", "Halloween", "Trading Places", "A Fish Called Wanda"],
+      "correct": 0
+    },
+    {
+      "q": "Actors: Whoopi Goldberg, Demi Moore, Patrick Swayze",
+      "options": ["Ghost", "Sister Act", "Dirty Dancing", "The Color Purple"],
+      "correct": 0
     }
   ],
   "directors": [
     {
       "q": "Who is this famous director?",
-      "image": "./images/directors/hitchcock.jpg",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Alfred_Hitchcock_NYWTS.jpg",
       "options": ["Alfred Hitchcock", "Christopher Nolan", "Stanley Kubrick", "Ridley Scott"],
       "correct": 0
     },
@@ -324,6 +459,36 @@
       "image": "./images/directors/tarantino.jpg",
       "options": ["Steven Spielberg", "Quentin Tarantino", "Martin Scorsese", "James Cameron"],
       "correct": 1
+    },
+    {
+      "q": "Who is this famous director?",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Christopher_Nolan_Cannes_2018.jpg",
+      "options": ["Christopher Nolan", "Steven Spielberg", "James Cameron", "Martin Scorsese"],
+      "correct": 0
+    },
+    {
+      "q": "Who is this famous director?",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Steven_Spielberg_by_Gage_Skidmore.jpg",
+      "options": ["Steven Spielberg", "Quentin Tarantino", "Stanley Kubrick", "Ridley Scott"],
+      "correct": 0
+    },
+    {
+      "q": "Who is this famous director?",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9e/James_Cameron_by_Gage_Skidmore_3.jpg",
+      "options": ["James Cameron", "Steven Spielberg", "Christopher Nolan", "Peter Jackson"],
+      "correct": 0
+    },
+    {
+      "q": "Who is this famous director?",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Martin_Scorsese_Berlinale_2010_%28cropped%29.jpg",
+      "options": ["Martin Scorsese", "Quentin Tarantino", "Francis Ford Coppola", "Stanley Kubrick"],
+      "correct": 0
+    },
+    {
+      "q": "Who is this famous director?",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Quentin_Tarantino_by_Gage_Skidmore.jpg",
+      "options": ["Quentin Tarantino", "Steven Spielberg", "James Cameron", "Ridley Scott"],
+      "correct": 0
     }
   ],
   "directors_films": [
@@ -336,6 +501,111 @@
       "q": "Who directed: Jaws, Jurassic Park, Schindler's List?",
       "options": ["Tim Burton", "Steven Spielberg", "Wes Anderson", "George Lucas"],
       "correct": 1
+    },
+    {
+      "q": "Who directed: The Godfather, Goodfellas, Taxi Driver?",
+      "options": ["Martin Scorsese", "Francis Ford Coppola", "Brian De Palma", "Oliver Stone"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: Avatar, Titanic, Terminator 2?",
+      "options": ["James Cameron", "Ridley Scott", "Steven Spielberg", "George Lucas"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: The Shawshank Redemption, The Green Mile, Forrest Gump?",
+      "options": ["Frank Darabont", "Ron Howard", "Robert Zemeckis", "M. Night Shyamalan"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: Fight Club, Se7en, Gone Girl?",
+      "options": ["David Fincher", "Christopher Nolan", "Quentin Tarantino", "Martin Scorsese"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: The Lord of the Rings trilogy, The Hobbit?",
+      "options": ["Peter Jackson", "James Cameron", "Ridley Scott", "George Lucas"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: Star Wars original trilogy, Indiana Jones?",
+      "options": ["George Lucas", "Steven Spielberg", "James Cameron", "Ridley Scott"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: Blade Runner, Gladiator, Black Hawk Down?",
+      "options": ["Ridley Scott", "James Cameron", "Christopher Nolan", "David Fincher"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: Pirates of the Caribbean, Alice in Wonderland, Edward Scissorhands?",
+      "options": ["Tim Burton", "Steven Spielberg", "Wes Anderson", "Quentin Tarantino"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: Mad Max: Fury Road, Happy Feet, Babe?",
+      "options": ["George Miller", "James Cameron", "Ridley Scott", "Peter Jackson"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: Guardians of the Galaxy, Ant-Man, Captain America: The Winter Soldier?",
+      "options": ["Joss Whedon", "Christopher Nolan", "James Gunn", "Taika Waititi"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: The Grand Budapest Hotel, Moonrise Kingdom, Isle of Dogs?",
+      "options": ["Wes Anderson", "Tim Burton", "David Fincher", "Christopher Nolan"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: Pan's Labyrinth, The Shape of Water, Pacific Rim?",
+      "options": ["Guillermo del Toro", "Alfonso Cuarón", "Alejandro G. Iñárritu", "Peter Jackson"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: Oldboy, The Handmaiden, Lady Vengeance?",
+      "options": ["Park Chan-wook", "Bong Joon-ho", "Ang Lee", "Takashi Miike"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: Spirited Away, My Neighbor Totoro, Princess Mononoke?",
+      "options": ["Hayao Miyazaki", "Isao Takahata", "Mamoru Hosoda", "Makoto Shinkai"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: Parasite, Snowpiercer, The Host?",
+      "options": ["Bong Joon-ho", "Park Chan-wook", "Kim Jee-woon", "Hirokazu Kore-eda"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: Amélie, Delicatessen, The City of Lost Children?",
+      "options": ["Jean-Pierre Jeunet", "Luc Besson", "François Ozon", "Michel Gondry"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: Slumdog Millionaire, 28 Days Later, Trainspotting?",
+      "options": ["Danny Boyle", "Guy Ritchie", "Richard Curtis", "Ken Loach"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: The Revenant, Birdman, Babel?",
+      "options": ["Alejandro G. Iñárritu", "Alfonso Cuarón", "Guillermo del Toro", "Pedro Almodóvar"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: Gravity, Children of Men, Roma?",
+      "options": ["Alfonso Cuarón", "Alejandro G. Iñárritu", "Guillermo del Toro", "Pedro Almodóvar"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: The Sixth Sense, Unbreakable, Split?",
+      "options": ["M. Night Shyamalan", "James Wan", "David Fincher", "Christopher Nolan"],
+      "correct": 0
+    },
+    {
+      "q": "Who directed: The Pianist, Rosemary's Baby, Chinatown?",
+      "options": ["Roman Polanski", "Stanley Kubrick", "Francis Ford Coppola", "Martin Scorsese"],
+      "correct": 0
     }
   ]
 }

@@ -125,7 +125,7 @@ body{
   border-radius:42px;
   box-shadow:0 20px 60px rgba(0,0,0,.18);
   padding:22px;
-  padding-bottom: 80px;
+  padding-bottom: 120px;
   position:relative;
   overflow:hidden;
 }
@@ -341,8 +341,8 @@ body{
 .level-text h2{ margin:10px 0 6px; font-size:34px; }
 .level-text p{ margin:0; opacity:.85; }
 .big-btn{
-  position:absolute;
-  left:22px; right:22px; bottom:22px;
+  width: 100%;
+  margin-top: 10px;
   border:none;
   height:56px;
   border-radius:18px;
@@ -1411,11 +1411,11 @@ body{
 /* ===== BOTTOM NAVIGATION ===== */
 .bottom-nav {
   position: fixed;
-  bottom: 20px;
+  bottom: 40px;
   left: 50%;
   transform: translateX(-50%);
   width: 390px;
-  height: 70px;
+  height: 60px;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(0, 0, 0, 0.1);
@@ -1429,10 +1429,10 @@ body{
 }
 
 .nav-btn {
-  width: 55px;
-  height: 55px;
+  width: 50px;
+  height: 50px;
   border: none;
-  border-radius: 15px;
+  border-radius: 12px;
   background: transparent;
   color: #666;
   cursor: pointer;
@@ -1440,7 +1440,7 @@ body{
   align-items: center;
   justify-content: center;
   transition: all 0.3s ease;
-  font-size: 22px;
+  font-size: 20px;
 }
 
 .nav-btn:hover {
@@ -1457,6 +1457,23 @@ body{
 .nav-btn.active {
   background: rgba(63, 117, 255, 0.2);
   color: #3f75ff;
+}
+
+/* ===== SUBTLE LIGHTEN HOVER FOR LEVEL BUTTONS ===== */
+
+.mode-btn:hover {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.mode-btn.active:hover {
+  background: rgba(238, 243, 255, 0.95);
+  box-shadow: 0 0 10px rgba(63, 117, 255, 0.2);
+}
+
+.big-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 15px rgba(47, 125, 255, 0.4);
 }
 
 
