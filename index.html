@@ -96,6 +96,7 @@
         <div class="top-icons">
           <button id="openProfile" class="icon-btn" type="button"><i class="bx bxs-heart"></i></button>
           <button id="logoutBtn" class="icon-btn" type="button"><i class="bx bxs-user"></i></button>
+          <button id="openLeaderboardHome" class="icon-btn" type="button"><i class="bx bx-trophy"></i></button>
         </div>
       </header>
 
@@ -140,9 +141,12 @@
         <div class="circle" id="timerCircle">15</div>
       </div>
 
-      <div class="hearts">
-        <i class="bx bxs-heart"></i><span id="livesLabel">3</span>
-      </div>
+      <div class="top-actions">
+
+  <div class="hearts">
+    <i class="bx bxs-heart"></i><span id="livesLabel">3</span>
+  </div>
+</div>
     </header>
 
     <div class="quiz-body">
@@ -163,7 +167,33 @@
     </div>
   </div>
 </section>
+<section id="leaderboardScreen" class="screen hidden">
+  <div class="phone blue">
+    <header class="lb-top">
+      <button id="backFromLeaderboard" class="icon-x" type="button">
+        <i class="bx bx-arrow-back"></i>
+      </button>
+      <div class="lb-title">Leaderboard</div>
+      <div style="width:40px"></div>
+    </header>
 
+    <div class="lb-tabs">
+      <button id="lbWeekly" class="lb-tab active" type="button">Weekly</button>
+      <button id="lbAllTime" class="lb-tab" type="button">All Time</button>
+    </div>
+
+    <div class="lb-card">
+      <div class="lb-rank">#4</div>
+      <div class="lb-card-text">
+        You are doing better than<br/>
+        <b>60%</b> of other players!
+      </div>
+    </div>
+
+    <div class="lb-podium" id="lbPodium"></div>
+    <div class="lb-list" id="lbList"></div>
+  </div>
+</section>
   <!-- PROFILE (минимально) -->
  <div id="profileOverlay" class="overlay hidden"></div>
 <aside id="profileSidePanel" class="side-panel">

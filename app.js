@@ -20,6 +20,19 @@ let quizQuestions = [];      // Список вопросов
 let currentQ = {};           // Текущий вопрос
 let score = 0;               // Текущий счет
 
+function showScreen(screenId) {
+  document.querySelectorAll(".screen").forEach(s =>
+    s.classList.add("hidden")
+  );
+  document.getElementById(screenId)?.classList.remove("hidden");
+}
+
+// 4️⃣ ниже — навешивание событий
+document.getElementById("openLeaderboardHome")?.addEventListener("click", () => {
+  buildLeaderboard("all");        // если функция у тебя уже добавлена
+  showOnly(leaderboardScreen);    // или showScreen("leaderboardScreen"), если хочешь
+});
+
 // Категории (должны совпадать с ключами в data.json)
 const LEVELS = [
   { id: "actors_photo", pill: "level 1", name: "Actors by photo", icon: "🎭", grad: "linear-gradient(90deg,#ff5a7a,#ff9a5a)", desc: "Guess actors by photo." },
@@ -45,6 +58,7 @@ const modeHardBtn = document.getElementById("modeHard");
 const inputAnswerBlock = document.getElementById("inputAnswerBlock");
 const manualAnswerInput = document.getElementById("manualAnswer");
 const submitManualBtn = document.getElementById("submitManual");
+const leaderboardScreen = document.getElementById("leaderboardScreen");
 
 // Профиль (Боковая панель)
 const profilePanel = document.getElementById("profileSidePanel");
@@ -69,8 +83,11 @@ function toast(msg) {
 
 function showOnly(screen) {
   // Скрываем все основные экраны
-  [authScreen, homeScreen, levelScreen, quizScreen].forEach(s => s?.classList.add("hidden"));
+  [authScreen, homeScreen, levelScreen, quizScreen, leaderboardScreen].forEach(s => s?.classList.add("hidden"));
   
+  document.getElementById("backFromLeaderboard")?.addEventListener("click", () => {
+  showOnly(homeScreen);
+});
   // Показываем нужный
   screen?.classList.remove("hidden");
   
@@ -203,6 +220,7 @@ function startQuiz() {
 }
 
 function nextQuizQuestion() {
+  quiz.locked = false;
   if (quiz.qIndex >= quiz.pool.length || quiz.lives <= 0) {
     return finishQuiz();
   }
@@ -251,7 +269,7 @@ if (currentQ.image && imgEl) {
       const b = document.createElement("button");
       b.className = "ans";
       b.textContent = opt;
-      b.onclick = () => handleAnswer(idx);
+      b.onclick = () => handleAnswer(idx, b);
       answersDiv.appendChild(b);
     });
   } else {
@@ -286,31 +304,60 @@ function setTimer() {
   }, 1000);
 }
 
-function handleAnswer(selectedIndex) {
-  clearInterval(quiz.timer); // Останавливаем таймер сразу
+function handleAnswer(selectedIndex, clickedBtn = null) {
+  if (quiz.locked) return;
+  quiz.locked = true;
 
-  // selectedIndex может быть null (таймер) или -1 (hard mode)
-  const isCorrect = (selectedIndex === currentQ.correct);
+  clearInterval(quiz.timer);
+
+  const buttons = Array.from(document.querySelectorAll("#answers .ans"));
+  const correctIndex = currentQ.correct;
+
+  // если нажали кнопку — маленький "tap" эффект
+  if (clickedBtn) clickedBtn.classList.add("picked");
+
+  // блокируем все кнопки
+  buttons.forEach(b => b.disabled = true);
+
+  // подсветка правильного
+  if (buttons[correctIndex]) buttons[correctIndex].classList.add("correct");
+
+  // если ответ неверный (или время вышло / null)
+  if (selectedIndex !== correctIndex) {
+    if (clickedBtn) clickedBtn.classList.add("wrong");
+    buttons.forEach((b, i) => {
+      if (i !== correctIndex) b.classList.add("dim");
+    });
+  } else {
+    // правильный — остальные чуть приглушим
+    buttons.forEach((b, i) => {
+      if (i !== correctIndex) b.classList.add("dim");
+    });
+  }
+
+  const isCorrect = (selectedIndex === correctIndex);
 
   if (isCorrect) {
     score++;
-    quiz.streak++;          // ✅ увеличиваем серию
+    quiz.streak = (quiz.streak || 0) + 1;
   } else {
+    quiz.streak = 0;
     quiz.lives--;
-    quiz.streak = 0;        // ✅ сбрасываем серию при ошибке/таймауте
     if (navigator.vibrate) navigator.vibrate(200);
 
     if (quiz.lives <= 0) {
-      finishQuiz();
+      setTimeout(() => finishQuiz(), 650);
       return;
     }
   }
 
   quiz.qIndex++;
-  setTimeout(() => nextQuizQuestion(), 500);
+
+  // даём анимации проиграться
+  setTimeout(() => {
+    nextQuizQuestion();
+  }, 650);
 }
-
-
 
 function finishQuiz() {
   clearInterval(quiz.timer);

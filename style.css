@@ -276,7 +276,62 @@ body{
 }
 .ans.correct{ background:#b7f4d0; }
 .ans.wrong{ background:#ffd1d1; }
+/* Answer animations */
+.ans{
+  position:relative;
+  transform: translateZ(0);
+  transition: transform .12s ease, box-shadow .18s ease, filter .18s ease, background-color .18s ease;
+  box-shadow: 0 10px 20px rgba(0,0,0,.12);
+}
 
+.ans:hover{ transform: translateY(-1px); }
+
+.ans:active{
+  transform: scale(.98);
+  box-shadow: 0 6px 14px rgba(0,0,0,.12);
+}
+
+/* when player tapped */
+.ans.picked{
+  transform: scale(.985);
+  filter: brightness(.98);
+}
+
+/* show correct/wrong with pop */
+.ans.correct{
+  animation: popCorrect .32s ease-out;
+}
+
+.ans.wrong{
+  animation: shakeWrong .35s ease-in-out;
+}
+
+/* dim others after pick */
+.ans.dim{
+  opacity:.55;
+  transform: scale(.99);
+  box-shadow: none;
+}
+
+/* optional: disable pointer */
+.ans:disabled{
+  cursor: default;
+}
+
+@keyframes popCorrect{
+  0%   { transform: scale(.98); }
+  60%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shakeWrong{
+  0%{ transform: translateX(0); }
+  20%{ transform: translateX(-6px); }
+  40%{ transform: translateX(6px); }
+  60%{ transform: translateX(-4px); }
+  80%{ transform: translateX(4px); }
+  100%{ transform: translateX(0); }
+}
 .toast{
   margin-top:14px;
   background:rgba(255,255,255,.16);
@@ -742,4 +797,151 @@ body{
 .submit-btn:active {
   transform: scale(0.96);
   background: #2e59ff;
+}
+/* --- Top actions in quiz header --- */
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.leader-btn{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:0;
+  padding:10px 12px;
+  border-radius:14px;
+  background:rgba(255,255,255,0.14);
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  backdrop-filter: blur(8px);
+}
+.leader-btn i{ font-size:18px; }
+
+/* --- Leaderboard screen --- */
+#leaderboardScreen .phone.blue{
+  /* если у тебя уже есть .phone.blue — ок, это только доп-стили */
+  padding-bottom:18px;
+}
+
+.lb-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 14px 6px;
+}
+.lb-title{
+  color:#fff;
+  font-size:22px;
+  font-weight:800;
+}
+
+.lb-tabs{
+  margin:10px 14px 14px;
+  background:rgba(255,255,255,0.12);
+  border-radius:18px;
+  padding:6px;
+  display:flex;
+  gap:6px;
+}
+.lb-tab{
+  flex:1;
+  border:0;
+  padding:10px 12px;
+  border-radius:14px;
+  background:transparent;
+  color:rgba(255,255,255,0.75);
+  font-weight:700;
+  cursor:pointer;
+}
+.lb-tab.active{
+  background:rgba(255,255,255,0.18);
+  color:#fff;
+}
+
+.lb-card{
+  margin:0 14px 14px;
+  border-radius:20px;
+  padding:14px;
+  background:rgba(255,165,90,0.95);
+  color:#fff;
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.lb-rank{
+  background:rgba(255,255,255,0.25);
+  border-radius:14px;
+  padding:10px 12px;
+  font-weight:900;
+}
+.lb-card-text{ line-height:1.1; }
+
+/* Podium top-3 */
+.lb-podium{
+  margin:10px 14px 14px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:10px;
+  align-items:end;
+}
+.podium-item{
+  border-radius:18px;
+  padding:12px;
+  background:rgba(255,255,255,0.12);
+  color:#fff;
+  text-align:center;
+}
+.podium-place{
+  font-size:36px;
+  font-weight:900;
+  line-height:1;
+  margin-top:10px;
+}
+.podium-name{
+  font-weight:800;
+  margin-top:10px;
+}
+.podium-score{
+  opacity:0.9;
+  font-weight:700;
+  margin-top:6px;
+  font-size:12px;
+}
+
+/* List */
+.lb-list{
+  margin:0 14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.lb-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border-radius:16px;
+  padding:12px 12px;
+  background:rgba(255,255,255,0.10);
+  color:#fff;
+}
+.lb-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.lb-pos{
+  width:26px;
+  opacity:0.9;
+  font-weight:800;
+}
+.lb-username{
+  font-weight:800;
+}
+.lb-right{
+  font-weight:900;
+  opacity:0.95;
 }
