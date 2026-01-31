@@ -1066,3 +1066,230 @@ body{
     opacity: 0;
   }
 }
+/* =========================
+   LEADERBOARD (iOS-like)
+   ========================= */
+
+:root{
+  --lb-bg: #6a63ff;        /* основной фиолетовый */
+  --lb-bg-2: #5a50f3;      /* темнее */
+  --lb-tab: rgba(255,255,255,.18);
+  --lb-tab-active: rgba(255,255,255,.26);
+  --lb-white: #ffffff;
+  --lb-muted: rgba(255,255,255,.75);
+  --lb-orange: #ff9b63;    /* оранжевый баннер */
+  --lb-card: rgba(255,255,255,.14);
+  --lb-stroke: rgba(255,255,255,.18);
+  --lb-shadow: 0 16px 45px rgba(0,0,0,.18);
+}
+
+.phone.lb{
+  background: radial-gradient(1200px 700px at 50% -15%, rgba(255,255,255,.25), rgba(255,255,255,0) 45%),
+              linear-gradient(180deg, var(--lb-bg) 0%, var(--lb-bg-2) 100%);
+  border-radius: 26px;
+  padding-bottom: 18px;
+  box-shadow: var(--lb-shadow);
+  overflow: hidden;
+}
+
+/* Top bar */
+.lb-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 14px 14px 8px;
+  color: var(--lb-white);
+}
+
+.lb-back{
+  width:40px;
+  height:40px;
+  border:0;
+  border-radius: 14px;
+  background: rgba(255,255,255,.14);
+  color: var(--lb-white);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+
+.lb-title{
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: .2px;
+}
+
+.lb-top-spacer{ width:40px; }
+
+/* Tabs */
+.lb-tabs{
+  margin: 6px 14px 14px;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 18px;
+  padding: 6px;
+  display:flex;
+  gap: 6px;
+}
+
+.lb-tab{
+  flex:1;
+  border:0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: transparent;
+  color: rgba(255,255,255,.75);
+  font-weight: 800;
+  cursor:pointer;
+}
+
+.lb-tab.active{
+  background: var(--lb-tab-active);
+  color: var(--lb-white);
+}
+
+/* Rank card (#4 ...) */
+.lb-rankcard{
+  margin: 0 14px 14px;
+  background: var(--lb-orange);
+  border-radius: 22px;
+  padding: 14px 14px;
+  display:flex;
+  gap: 12px;
+  align-items:center;
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(0,0,0,.16);
+}
+
+.lb-rankchip{
+  background: rgba(255,255,255,.28);
+  border-radius: 16px;
+  padding: 10px 12px;
+  font-weight: 900;
+  min-width: 44px;
+  text-align:center;
+}
+
+.lb-ranktext{
+  line-height: 1.12;
+  font-weight: 700;
+}
+.lb-ranktext b{ font-weight: 900; }
+
+/* Podium (2-1-3) */
+.lb-podium{
+  margin: 6px 14px 14px;
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  align-items:end;
+}
+
+.podium{
+  position:relative;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 20px;
+  padding: 10px 10px 12px;
+  color: var(--lb-white);
+  text-align:center;
+  overflow:hidden;
+}
+
+.podium::before{
+  content:"";
+  position:absolute;
+  inset:-40% -30%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.25), rgba(255,255,255,0) 60%);
+  pointer-events:none;
+}
+
+.podium-avatar{
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  margin: 2px auto 8px;
+  border: 3px solid rgba(255,255,255,.35);
+  object-fit: cover;
+  background: rgba(255,255,255,.15);
+}
+
+.podium-name{
+  font-weight: 900;
+  font-size: 12px;
+  opacity: .95;
+}
+
+.podium-score{
+  margin-top: 6px;
+  font-weight: 900;
+  font-size: 12px;
+  opacity: .92;
+}
+
+.podium-place{
+  margin-top: 10px;
+  font-size: 44px;
+  font-weight: 1000;
+  line-height: .9;
+  opacity: .96;
+}
+
+/* Heights like screenshot: middle highest */
+.podium.p2{ transform: translateY(10px); }
+.podium.p1{ transform: translateY(0px);  }
+.podium.p3{ transform: translateY(16px); }
+
+/* List */
+.lb-list{
+  margin: 0 14px;
+  display:flex;
+  flex-direction:column;
+  gap: 10px;
+}
+
+.lb-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 12px 12px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.10);
+  color: var(--lb-white);
+}
+
+.lb-left{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+}
+
+.lb-pos{
+  width: 22px;
+  font-weight: 900;
+  opacity: .9;
+}
+
+.lb-mini{
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.16);
+  border: 2px solid rgba(255,255,255,.28);
+  object-fit: cover;
+}
+
+.lb-user{
+  font-weight: 900;
+}
+
+.lb-right{
+  font-weight: 1000;
+  opacity: .95;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce){
+  .podium.p2,.podium.p1,.podium.p3{ transform:none; }
+}

@@ -28,10 +28,7 @@ function showScreen(screenId) {
 }
 
 // 4️⃣ ниже — навешивание событий
-document.getElementById("openLeaderboardHome")?.addEventListener("click", () => {
-  buildLeaderboard("all");        // если функция у тебя уже добавлена
-  showOnly(leaderboardScreen);    // или showScreen("leaderboardScreen"), если хочешь
-});
+
 
 // Категории (должны совпадать с ключами в data.json)
 const LEVELS = [
@@ -81,21 +78,57 @@ function toast(msg) {
   setTimeout(() => el.classList.add("hidden"), 1200);
 }
 
-function showOnly(screen) {
-  // Скрываем все основные экраны
-  [authScreen, homeScreen, levelScreen, quizScreen, leaderboardScreen].forEach(s => s?.classList.add("hidden"));
-  
-  document.getElementById("backFromLeaderboard")?.addEventListener("click", () => {
-  showOnly(homeScreen);
-});
-  // Показываем нужный
+function showOnly(screen){
+  [authScreen, homeScreen, levelScreen, quizScreen, leaderboardScreen]
+    .forEach(s => s?.classList.add("hidden"));
   screen?.classList.remove("hidden");
-  
-  // При смене экрана всегда закрываем профиль, если он открыт
-  if (profilePanel) profilePanel.classList.remove("active");
-  if (profileOverlay) profileOverlay.classList.add("hidden");
 }
 
+/* =========================
+   LEADERBOARD RENDER
+   ========================= */
+function buildLeaderboard(mode) {
+  const state = loadState();
+  const users = (state?.users || []).map(u => ({
+    username: u.username || "Player",
+    bestStreak: Number(u.bestStreak || 0),
+    avatar: u.avatarDataUrl || ""
+  }));
+
+  const sorted = users.sort((a,b) => b.bestStreak - a.bestStreak);
+
+  const top3 = sorted.slice(0,3);
+  const podiumOrder = [top3[1], top3[0], top3[2]]; // 2–1–3
+
+  const podium = document.getElementById("lbPodium");
+  const list = document.getElementById("lbList");
+  if (!podium || !list) return;
+
+  podium.innerHTML = podiumOrder.map((u, idx) => {
+    const place = idx === 1 ? 1 : (idx === 0 ? 2 : 3);
+    const cls = place === 1 ? "p1" : (place === 2 ? "p2" : "p3");
+    return `
+      <div class="podium ${cls}">
+        <img class="podium-avatar" src="${u?.avatar || ""}" onerror="this.style.display='none'">
+        <div class="podium-name">${u?.username || "—"}</div>
+        <div class="podium-score">${u?.bestStreak || 0} QP</div>
+        <div class="podium-place">${place}</div>
+      </div>
+    `;
+  }).join("");
+
+  list.innerHTML = sorted.slice(0,20).map((u, i) => `
+    <div class="lb-row">
+      <div class="lb-left">
+        <div class="lb-pos">${i+1}</div>
+        <div class="lb-user">${u.username}</div>
+      </div>
+      <div class="lb-right">${u.bestStreak} QP</div>
+    </div>
+  `).join("");
+}
+
+  
 // ==========================================
 // 4. STATE MANAGEMENT
 // ==========================================
@@ -530,7 +563,10 @@ function wireEvents() {
     if (loginUser(u, p)) render();
     else alert("Wrong username or password");
   });
-
+document.getElementById("openLeaderboardHome")?.addEventListener("click", () => {
+  buildLeaderboard("all");        // если функция у тебя уже добавлена
+  showOnly(leaderboardScreen);    // или showScreen("leaderboardScreen"), если хочешь
+});
   document.getElementById("registerForm")?.addEventListener("submit", e => {
     e.preventDefault();
     const u = document.getElementById("regUsername").value;
@@ -580,6 +616,10 @@ function wireEvents() {
 
   document.getElementById("backToHome")?.addEventListener("click", () => {
     render();
+  });
+
+  document.getElementById("backFromLeaderboard")?.addEventListener("click", () => {
+    showOnly(homeScreen);
   });
 
   document.getElementById("quitQuiz")?.addEventListener("click", () => {
