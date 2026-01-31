@@ -248,6 +248,7 @@ function startQuiz() {
 
   // Перемешиваем вопросы
   quiz.pool = [...categoryData].sort(() => 0.5 - Math.random());
+  quiz.pool = quiz.pool.slice(0, QUIZ_QUESTIONS_PER_RUN);
   
   nextQuizQuestion();
 }
@@ -616,6 +617,10 @@ document.getElementById("openLeaderboardHome")?.addEventListener("click", () => 
   });
 
   document.getElementById("backToHome")?.addEventListener("click", () => {
+    render();
+  });
+
+  document.getElementById("goHome")?.addEventListener("click", () => {
     render();
   });
 

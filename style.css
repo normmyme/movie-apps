@@ -142,16 +142,32 @@ body{
 }
 .title{ margin:0; font-size:34px; color:#ff4d6d; }
 .sub{ margin:4px 0 0; opacity:.7; }
-.top-icons{ display:flex; gap:10px; }
-.icon-btn{
-  width:38px; height:38px;
-  border:none;
-  border-radius:12px;
-  background:#f3f6ff;
-  cursor:pointer;
-  display:flex; align-items:center; justify-content:center;
+/* ===== Compact top icons ===== */
+.top-icons{
+  display: flex;
+  align-items: center;
+  gap: 8px; /* меньше расстояние */
 }
-.icon-btn i{ font-size:18px; color:#3f75ff; }
+
+.top-icons .icon-btn{
+  width: 36px;          /* БЫЛО 44 */
+  height: 36px;
+  border-radius: 12px; /* аккуратнее */
+  background: rgba(90, 80, 243, 0.12);
+  display: grid;
+  place-items: center;
+
+  transition:
+    transform .18s cubic-bezier(.2,.9,.2,1),
+    box-shadow .2s cubic-bezier(.2,.9,.2,1),
+    background .2s ease;
+}
+
+.top-icons .icon-btn i{
+  font-size: 17px; /* БЫЛО 20 */
+  color: #5a50f3;
+}
+
 
 /* Cards list like levels */
 .cards{ margin-top:18px; display:flex; flex-direction:column; gap:14px; }
@@ -1293,72 +1309,103 @@ body{
 @media (prefers-reduced-motion: reduce){
   .podium.p2,.podium.p1,.podium.p3{ transform:none; }
 }
-/* ===== Icon buttons: jump only on hover/tap ===== */
 
-.top-icons .icon-btn{
-  position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: rgba(90, 80, 243, 0.12);
-  display: grid;
-  place-items: center;
 
-  /* УБРАТЬ автопрыжки */
-  animation: none !important;
 
-  transition:
-    transform .18s cubic-bezier(.2,.9,.2,1),
-    box-shadow .25s cubic-bezier(.2,.9,.2,1),
-    background .25s ease;
-}
-
-.top-icons .icon-btn i{
-  font-size: 20px;
-  color: #5a50f3;
-  transition: transform .18s cubic-bezier(.2,.9,.2,1);
-}
-
-/* ✅ Прыжок ТОЛЬКО при наведении */
-.top-icons .icon-btn:hover{
-  background: rgba(90, 80, 243, 0.18);
-  box-shadow: 0 10px 24px rgba(90,80,243,.25);
-  animation: iconJump .45s cubic-bezier(.2,.9,.2,1) both;
-}
-
-.top-icons .icon-btn:hover i{
-  animation: iconPop .45s cubic-bezier(.2,.9,.2,1) both;
-}
 
 /* ✅ При клике/тапе — короткий “удар” */
 .top-icons .icon-btn:active{
   transform: scale(0.92);
 }
 
-@keyframes iconJump{
-  0%   { transform: translateY(0) scale(1); }
-  45%  { transform: translateY(-8px) scale(1.06); }
-  70%  { transform: translateY(0) scale(0.98); }
-  100% { transform: translateY(-2px) scale(1.02); }
+.home-btn{
+  width: 40px;
+  height: 40px;
+  background: rgba(90, 80, 243, 0.25);
+  box-shadow: 0 2px 8px rgba(90, 80, 243, 0.3);
 }
 
-@keyframes iconPop{
-  0%   { transform: scale(1); }
-  45%  { transform: scale(1.12); }
-  100% { transform: scale(1.05); }
+.home-btn i{
+  font-size: 18px;
+  color: #4c44ff;
+  font-weight: bold;
+}
+/* ===== TOP ICON BUTTONS (WORKING) ===== */
+
+.top-icons{
+  display:flex;
+  align-items:center;
+  gap:6px;
 }
 
-/* На тач-устройствах hover почти нет — это ок */
-@media (prefers-reduced-motion: reduce){
-  .top-icons .icon-btn:hover,
-  .top-icons .icon-btn:hover i{
-    animation: none !important;
-  }
+.top-icons .icon-btn{
+  width:34px;
+  height:34px;
+  border:none;
+  border-radius:12px;
+  background: rgba(90,80,243,.14);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+
+  transition:
+    transform .18s cubic-bezier(.2,.9,.2,1),
+    box-shadow .18s cubic-bezier(.2,.9,.2,1),
+    background .18s ease;
 }
-.top-icons .icon-btn.tap-jump{
-  animation: iconJump .45s cubic-bezier(.2,.9,.2,1) both;
+
+/* Close button in profile panel */
+.close-panel {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 14px;
+  background: rgba(63, 117, 255, 0.1);
+  color: #3f75ff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
 }
-.top-icons .icon-btn.tap-jump i{
-  animation: iconPop .45s cubic-bezier(.2,.9,.2,1) both;
+
+.close-panel:hover {
+  background: rgba(63, 117, 255, 0.2);
 }
+
+.top-icons .icon-btn i{
+  font-size:18px;
+  color:#5a50f3;
+}
+
+/* ✅ hover jump */
+.top-icons .icon-btn:hover{
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 10px 22px rgba(90,80,243,.28);
+  background: rgba(90,80,243,.22);
+}
+
+/* ✅ tap feedback */
+.top-icons .icon-btn:active{
+  transform: scale(.92);
+}
+
+/* HOME — выделяем */
+.home-btn{
+  background: rgba(90,80,243,.26);
+}
+
+.home-btn i{
+  color:#4c44ff;
+  font-size:20px;
+}
+.top-icons { 
+  position: relative;
+  z-index: 50;
+}
+.icon-btn {
+  pointer-events: auto;
+}
+
+
 
