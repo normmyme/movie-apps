@@ -13,7 +13,13 @@ const MAX_USERS = 3;
 const QUIZ_QUESTIONS_PER_RUN = 10;
 const QUIZ_TIME_SEC = 15;
 const QUIZ_LIVES = 3;
-let quizMode = 'easy'; // 'easy' or 'hard'
+
+let quizMode = 'easy';       // Режим игры
+let currentCategory = '';    // Текущая тема
+let quizQuestions = [];      // Список вопросов
+let currentQ = {};           // Текущий вопрос
+let score = 0;               // Текущий счет
+
 // Категории (должны совпадать с ключами в data.json)
 const LEVELS = [
   { id: "actors_photo", pill: "level 1", name: "Actors by photo", icon: "🎭", grad: "linear-gradient(90deg,#ff5a7a,#ff9a5a)", desc: "Guess actors by photo." },
@@ -23,6 +29,9 @@ const LEVELS = [
   { id: "random", pill: "level 5", name: "Random", icon: "🎲", grad: "linear-gradient(90deg,#ffb703,#fb8500)", desc: "Mixed questions from all categories." },
 ];
 
+
+// --- НОВЫЕ ПЕРЕМЕННЫЕ ДЛЯ РЕЖИМА ВЫЖИВАНИЯ ---
+score = 0;                // Счет игрока
 // ==========================================
 // 2. DOM ELEMENTS
 // ==========================================
@@ -161,7 +170,7 @@ let quiz = {
   timer: null, 
   streak: 0 
 };
-let currentQ = null;
+currentQ = null;
 let DB = null;
 
 async function loadDB() {
@@ -174,94 +183,91 @@ async function loadDB() {
   }
 }
 
-function startQuiz(catId) {
-  quiz.catId = catId;
-  
-  // Берем вопросы из выбранной категории
-  let questions = (catId === "random") ? 
-    Object.values(DB).flat() : (DB[catId] || []);
+function startQuiz() {
+  showOnly(quizScreen);
 
-  // ПЕРЕМЕШИВАЕМ ВОПРОСЫ, чтобы каждый раз был разный порядок
-  quiz.pool = [...questions].sort(() => Math.random() - 0.5);
-  
-  quiz.qIndex = 0;
-  quiz.lives = QUIZ_LIVES;
+  // СБРОС СОСТОЯНИЯ
+  quiz.lives = QUIZ_LIVES; // Устанавливаем 3 жизни [cite: 8, 14]
+  score = 0;               // Обнуляем очки
+  quiz.qIndex = 0;         // Начинаем с первого вопроса
   quiz.streak = 0;
 
-  if (!quiz.pool.length) return alert("Category is empty!");
-  showOnly(quizScreen);
+
+  const categoryData = DB[currentCategory];
+  if (!categoryData) return render();
+
+  // Перемешиваем вопросы
+  quiz.pool = [...categoryData].sort(() => 0.5 - Math.random());
+  
   nextQuizQuestion();
 }
 
 function nextQuizQuestion() {
-  // Проверка на конец игры
-  if (quiz.qIndex >= Math.min(quiz.total, quiz.pool.length) || quiz.lives <= 0) {
+  if (quiz.qIndex >= quiz.pool.length || quiz.lives <= 0) {
     return finishQuiz();
   }
 
-  // Берем следующий вопрос
-  currentQ = quiz.pool[quiz.qIndex]; // Т.к. мы их уже перемешали в начале
+  currentQ = quiz.pool[quiz.qIndex];
+  const qMeta = document.getElementById("qMeta");
+if (qMeta) {
+  const hearts = "❤️".repeat(quiz.lives);
+  qMeta.innerText = `Score: ${score} | Streak: ${quiz.streak} | ${hearts}`;
+}
+
   
-  // Обновляем UI
-  document.getElementById("livesLabel").textContent = quiz.lives;
-  document.getElementById("qMeta").textContent = `Question ${quiz.qIndex + 1} of ${quiz.total}`;
+  // --- ОБНОВЛЯЕМ ВЕРХНЮЮ ПАНЕЛЬ ---
+  const hearts = "❤️".repeat(quiz.lives);
+  const livesLabel = document.getElementById("livesLabel");
+if (livesLabel) livesLabel.textContent = String(quiz.lives);
+
+  
+  // Скрываем старую надпись "Question X of 10" если она в другом элементе
+  // Или просто убедись, что qMeta — это тот самый ID, который на скриншоте внизу.
+
   document.getElementById("questionText").textContent = currentQ.q;
 
-  // --- ЛОГИКА КАРТИНОК ---
   const imgCont = document.getElementById("questionImageContainer");
-  const imgEl = document.getElementById("questionImage");
-  
-  if (currentQ.image && imgEl) {
-    imgEl.src = currentQ.image;
-    if (imgCont) imgCont.classList.remove("hidden");
-  } else {
-    if (imgCont) imgCont.classList.add("hidden");
-  }
-  // -----------------------
+const imgEl = document.getElementById("questionImage");
 
-  // Генерируем кнопки ответов
- // --- ЛОГИКА ОТОБРАЖЕНИЯ ОТВЕТОВ ---
+if (currentQ.image && imgEl) {
+  imgEl.src = currentQ.image;
+  imgCont?.classList.remove("hidden");
+} else {
+  if (imgEl) imgEl.src = "";
+  imgCont?.classList.add("hidden");
+}
+
+
+  // --- ЛОГИКА ОТВЕТОВ (Easy/Hard) ---
   const answersDiv = document.getElementById("answers");
   const inputBlock = document.getElementById("inputAnswerBlock");
 
   if (quizMode === 'easy') {
-    // 1. Если режим "Простой" — показываем кнопки
     inputBlock.classList.add("hidden");
     answersDiv.classList.remove("hidden");
-    answersDiv.innerHTML = ""; // Очищаем старые кнопки
+    answersDiv.innerHTML = "";
 
     currentQ.options.forEach((opt, idx) => {
       const b = document.createElement("button");
       b.className = "ans";
       b.textContent = opt;
-      b.onclick = () => handleAnswer(idx); // Проверяем по индексу
+      b.onclick = () => handleAnswer(idx);
       answersDiv.appendChild(b);
     });
   } else {
-    // 2. Если режим "Продвинутый" — показываем поле ввода
     answersDiv.classList.add("hidden");
     inputBlock.classList.remove("hidden");
-    
-    const inp = document.getElementById("manualAnswer");
-    inp.value = ""; // Сбрасываем текст от прошлого вопроса
-    inp.focus();    // Сразу ставим курсор, чтобы игрок мог печатать
+    manualAnswerInput.value = "";
+    manualAnswerInput.focus();
 
-    // Настраиваем кнопку "ОТВЕТИТЬ"
-    document.getElementById("submitManual").onclick = () => {
-      const userText = inp.value.trim().toLowerCase();
+    submitManualBtn.onclick = () => {
+      const userText = manualAnswerInput.value.trim().toLowerCase();
       const correctText = currentQ.options[currentQ.correct].toLowerCase();
-      
-      // Сравниваем текст. Если совпал — передаем индекс правильного ответа, если нет — -1
-      if (userText === correctText) {
-        handleAnswer(currentQ.correct);
-      } else {
-        handleAnswer(-1); 
-      }
+      handleAnswer(userText === correctText ? currentQ.correct : -1);
     };
   }
- // Вот тут закрывается функция nextQuizQuestion
 
-  setTimer(); // Запускаем таймер для каждого вопроса
+  setTimer();
 }
 
 function setTimer() {
@@ -280,20 +286,35 @@ function setTimer() {
   }, 1000);
 }
 
-function handleAnswer(chosen) {
-  clearInterval(quiz.timer);
-  const isCorrect = (chosen === currentQ.correct);
-  
+function handleAnswer(selectedIndex) {
+  clearInterval(quiz.timer); // Останавливаем таймер сразу
+
+  // selectedIndex может быть null (таймер) или -1 (hard mode)
+  const isCorrect = (selectedIndex === currentQ.correct);
+
   if (isCorrect) {
-    quiz.streak++;
-    toast("✅ Correct!");
+    score++;
+    quiz.streak++;          // ✅ увеличиваем серию
   } else {
-    quiz.streak = 0;
     quiz.lives--;
-    toast(chosen === null ? "⏱ Timeout" : "❌ Wrong");
+    quiz.streak = 0;        // ✅ сбрасываем серию при ошибке/таймауте
+    if (navigator.vibrate) navigator.vibrate(200);
+
+    if (quiz.lives <= 0) {
+      finishQuiz();
+      return;
+    }
   }
 
-  // Сохраняем рекорд сразу, если побили его
+  quiz.qIndex++;
+  setTimeout(() => nextQuizQuestion(), 500);
+}
+
+
+
+function finishQuiz() {
+  clearInterval(quiz.timer);
+
   const state = loadState();
   const u = currentUser(state);
   if (u) {
@@ -304,18 +325,10 @@ function handleAnswer(chosen) {
     }
   }
 
-  // Задержка перед следующим вопросом
-  setTimeout(() => {
-    quiz.qIndex++;
-    nextQuizQuestion();
-  }, 1000);
-}
-
-function finishQuiz() {
-  clearInterval(quiz.timer);
   alert(`Game Over!\nCurrent Streak: ${quiz.streak}`);
   render();
 }
+
 
 // ==========================================
 // 7. PROFILE SIDE PANEL LOGIC
@@ -512,7 +525,10 @@ function wireEvents() {
   });
 
   document.getElementById("startGame")?.addEventListener("click", () => {
-    startQuiz(selectedLevel?.id);
+    if (selectedLevel) {
+      currentCategory = selectedLevel.id;
+      startQuiz();
+    }
   });
 
   document.getElementById("backToHome")?.addEventListener("click", () => {

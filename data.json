@@ -2,15 +2,291 @@
   "actors_photo": [
     {
       "q": "Who is in this photo?",
-      "image": "./images/actors/gosling.jpg",
-      "options": ["Ryan Gosling", "Jake Gyllenhaal", "Brad Pitt", "Tom Hardy"],
+      "image": "./images/actors/1.jpg",
+      "options": ["!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Brad Pitt", "Matt Damon", "Ben Affleck"],
       "correct": 0
     },
     {
       "q": "Who is in this photo?",
-      "image": "./images/actors/dicaprio.jpg",
-      "options": ["Tom Cruise", "Leonardo DiCaprio", "Cillian Murphy", "Johnny Depp"],
+      "image": "./images/actors/2.jpg",
+      "options": ["Emma Stone", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Jennifer Lawrence", "Margot Robbie"],
       "correct": 1
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/3.jpg",
+      "options": ["Tom Hardy", "Christian Bale", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Cillian Murphy"],
+      "correct": 2
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/4.jpg",
+      "options": ["Robert Downey Jr.", "Chris Evans", "Chris Hemsworth", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!"],
+      "correct": 3
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/5.jpg",
+      "options": ["!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Johnny Depp", "Orlando Bloom", "Keira Knightley"],
+      "correct": 0
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/6.jpg",
+      "options": ["Angelina Jolie", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Charlize Theron", "Gal Gadot"],
+      "correct": 1
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/7.jpg",
+      "options": ["Will Smith", "Denzel Washington", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Samuel L. Jackson"],
+      "correct": 2
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/8.jpg",
+      "options": ["Tom Cruise", "Keanu Reeves", "Harrison Ford", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!"],
+      "correct": 3
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/9.jpg",
+      "options": ["!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Ryan Reynolds", "Hugh Jackman", "Jake Gyllenhaal"],
+      "correct": 0
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/10.jpg",
+      "options": ["Scarlett Johansson", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Natalie Portman", "Mila Kunis"],
+      "correct": 1
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/11.jpg",
+      "options": ["Matthew McConaughey", "Woody Harrelson", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Jared Leto"],
+      "correct": 2
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/12.jpg",
+      "options": ["Dwayne Johnson", "Vin Diesel", "Jason Statham", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!"],
+      "correct": 3
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/13.jpg",
+      "options": ["!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "George Clooney", "Julia Roberts", "Sandra Bullock"],
+      "correct": 0
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/14.jpg",
+      "options": ["Anne Hathaway", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Emily Blunt", "Meryl Streep"],
+      "correct": 1
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/15.jpg",
+      "options": ["Joaquin Phoenix", "Heath Ledger", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Jack Nicholson"],
+      "correct": 2
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/16.jpg",
+      "options": ["Morgan Freeman", "Michael Caine", "Liam Neeson", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!"],
+      "correct": 3
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/17.jpg",
+      "options": ["!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Daniel Radcliffe", "Emma Watson", "Rupert Grint"],
+      "correct": 0
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/18.jpg",
+      "options": ["Tom Holland", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Zendaya", "Timothée Chalamet"],
+      "correct": 1
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/19.jpg",
+      "options": ["Chris Pratt", "Zoe Saldana", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Dave Bautista"],
+      "correct": 2
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/20.jpg",
+      "options": ["Robert Pattinson", "Kristen Stewart", "Taylor Lautner", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!"],
+      "correct": 3
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/21.jpg",
+      "options": ["!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Jim Carrey", "Adam Sandler", "Ben Stiller"],
+      "correct": 0
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/22.jpg",
+      "options": ["Cameron Diaz", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Drew Barrymore", "Lucy Liu"],
+      "correct": 1
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/23.jpg",
+      "options": ["Mark Wahlberg", "Matt Damon", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Leonardo DiCaprio"],
+      "correct": 2
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/24.jpg",
+      "options": ["Benedict Cumberbatch", "Martin Freeman", "Andrew Scott", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!"],
+      "correct": 3
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/25.jpg",
+      "options": ["!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Sylvester Stallone", "Arnold Schwarzenegger", "Bruce Willis"],
+      "correct": 0
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/26.jpg",
+      "options": ["Jason Momoa", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Henry Cavill", "Ben Affleck"],
+      "correct": 1
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/27.jpg",
+      "options": ["Brie Larson", "Elizabeth Olsen", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Scarlett Johansson"],
+      "correct": 2
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/28.jpg",
+      "options": ["Ryan Gosling", "Emma Stone", "Steve Carell", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!"],
+      "correct": 3
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/29.jpg",
+      "options": ["!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Chadwick Boseman", "Michael B. Jordan", "Lupita Nyong'o"],
+      "correct": 0
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/30.jpg",
+      "options": ["Cate Blanchett", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Tilda Swinton", "Julianne Moore"],
+      "correct": 1
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/31.jpg",
+      "options": ["Idris Elba", "Tom Hiddleston", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Chris Hemsworth"],
+      "correct": 2
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/32.jpg",
+      "options": ["Kate Winslet", "Leonardo DiCaprio", "Billy Zane", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!"],
+      "correct": 3
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/33.jpg",
+      "options": ["!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Nicole Kidman", "Reese Witherspoon", "Shailene Woodley"],
+      "correct": 0
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/34.jpg",
+      "options": ["Daniel Craig", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Pierce Brosnan", "Sean Connery"],
+      "correct": 1
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/35.jpg",
+      "options": ["Halle Berry", "Zoe Kravitz", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Michelle Pfeiffer"],
+      "correct": 2
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/36.jpg",
+      "options": ["Eddie Redmayne", "Jude Law", "Colin Farrell", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!"],
+      "correct": 3
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/37.jpg",
+      "options": ["!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Millie Bobby Brown", "Finn Wolfhard", "Winona Ryder"],
+      "correct": 0
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/38.jpg",
+      "options": ["Jenna Ortega", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Christina Ricci", "Catherine Zeta-Jones"],
+      "correct": 1
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/39.jpg",
+      "options": ["Cillian Murphy", "Emily Blunt", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Florence Pugh"],
+      "correct": 2
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/40.jpg",
+      "options": ["Austin Butler", "Tom Hanks", "Elvis Presley", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!"],
+      "correct": 3
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/41.jpg",
+      "options": ["!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Pedro Pascal", "Bella Ramsey", "Nick Offerman"],
+      "correct": 0
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/42.jpg",
+      "options": ["Ana de Armas", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Chris Evans", "Jamie Lee Curtis"],
+      "correct": 1
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/43.jpg",
+      "options": ["Paul Rudd", "Evangeline Lilly", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Michael Douglas"],
+      "correct": 2
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/44.jpg",
+      "options": ["Jeremy Renner", "Hailee Steinfeld", "Florence Pugh", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!"],
+      "correct": 3
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/45.jpg",
+      "options": ["!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Oscar Isaac", "Ethan Hawke", "May Calamawy"],
+      "correct": 0
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/46.jpg",
+      "options": ["Ewan McGregor", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "Hayden Christensen", "Natalie Portman"],
+      "correct": 1
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/47.jpg",
+      "options": ["Willem Dafoe", "Tobey Maguire", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!", "James Franco"],
+      "correct": 2
+    },
+    {
+      "q": "Who is in this photo?",
+      "image": "./images/actors/48.jpg",
+      "options": ["Andrew Garfield", "Emma Stone", "Jamie Foxx", "!!! ВПИШИ ПРАВИЛЬНОГО ЗДЕСЬ !!!"],
+      "correct": 3
     },
     {
       "q": "Who is in this photo?",
