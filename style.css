@@ -188,6 +188,99 @@ body{
   font-size:42px;
   opacity:.95;
 }
+/* ===== Fancy hover for category cards ===== */
+.level-card{
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+  transition:
+    transform .55s cubic-bezier(.2,.9,.2,1),
+    box-shadow .55s cubic-bezier(.2,.9,.2,1),
+    filter .55s cubic-bezier(.2,.9,.2,1);
+  will-change: transform;
+}
+
+/* мягкий "блик" */
+.level-card::before{
+  content:"";
+  position:absolute;
+  inset:-40%;
+  background: radial-gradient(closest-side,
+    rgba(255,255,255,.28),
+    rgba(255,255,255,0) 65%);
+  transform: translateX(-30%) translateY(30%) rotate(12deg);
+  opacity: 0;
+  transition:
+    opacity .55s cubic-bezier(.2,.9,.2,1),
+    transform .75s cubic-bezier(.2,.9,.2,1);
+  pointer-events:none;
+}
+
+/* лёгкий "shine sweep" */
+.level-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(115deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,.22) 45%,
+    rgba(255,255,255,0) 65%);
+  transform: translateX(-120%);
+  opacity: 0;
+  transition:
+    transform .9s cubic-bezier(.2,.9,.2,1),
+    opacity .35s ease;
+  pointer-events:none;
+}
+
+/* hover / focus */
+.level-card:hover,
+.level-card:focus-visible{
+  transform: translateY(-6px) scale(1.01);
+  filter: saturate(1.05) contrast(1.02);
+  box-shadow: 0 18px 45px rgba(0,0,0,.18);
+}
+
+.level-card:hover::before,
+.level-card:focus-visible::before{
+  opacity: 1;
+  transform: translateX(10%) translateY(-10%) rotate(12deg);
+}
+
+.level-card:hover::after,
+.level-card:focus-visible::after{
+  opacity: 1;
+  transform: translateX(120%);
+}
+
+/* чуть "оживает" иконка справа */
+.level-card .level-icon{
+  transition: transform .55s cubic-bezier(.2,.9,.2,1), filter .55s ease;
+  will-change: transform;
+}
+.level-card:hover .level-icon,
+.level-card:focus-visible .level-icon{
+  transform: translateY(-2px) scale(1.08) rotate(-3deg);
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,.20));
+}
+
+/* текст чуть сдвигается для "глубины" */
+.level-card .level-left{
+  transition: transform .55s cubic-bezier(.2,.9,.2,1);
+}
+.level-card:hover .level-left,
+.level-card:focus-visible .level-left{
+  transform: translateX(2px);
+}
+
+/* уважение к настройке "reduce motion" */
+@media (prefers-reduced-motion: reduce){
+  .level-card, .level-card::before, .level-card::after,
+  .level-card .level-icon, .level-card .level-left{
+    transition: none !important;
+    animation: none !important;
+  }
+}
 
 /* LEVEL SCREEN */
 .level-top{
@@ -944,4 +1037,32 @@ body{
 .lb-right{
   font-weight:900;
   opacity:0.95;
+}
+/* ===== Press animation ===== */
+.level-card{
+  position: relative;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.level-card:active{
+  transform: scale(0.97);
+  transition: transform .12s ease;
+}
+
+/* Ripple */
+.level-card .ripple{
+  position:absolute;
+  border-radius:50%;
+  transform: scale(0);
+  animation: ripple .55s ease-out;
+  background: rgba(255,255,255,.45);
+  pointer-events:none;
+}
+
+@keyframes ripple{
+  to{
+    transform: scale(3);
+    opacity: 0;
+  }
 }
