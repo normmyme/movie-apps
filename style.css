@@ -1293,3 +1293,72 @@ body{
 @media (prefers-reduced-motion: reduce){
   .podium.p2,.podium.p1,.podium.p3{ transform:none; }
 }
+/* ===== Icon buttons: jump only on hover/tap ===== */
+
+.top-icons .icon-btn{
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(90, 80, 243, 0.12);
+  display: grid;
+  place-items: center;
+
+  /* УБРАТЬ автопрыжки */
+  animation: none !important;
+
+  transition:
+    transform .18s cubic-bezier(.2,.9,.2,1),
+    box-shadow .25s cubic-bezier(.2,.9,.2,1),
+    background .25s ease;
+}
+
+.top-icons .icon-btn i{
+  font-size: 20px;
+  color: #5a50f3;
+  transition: transform .18s cubic-bezier(.2,.9,.2,1);
+}
+
+/* ✅ Прыжок ТОЛЬКО при наведении */
+.top-icons .icon-btn:hover{
+  background: rgba(90, 80, 243, 0.18);
+  box-shadow: 0 10px 24px rgba(90,80,243,.25);
+  animation: iconJump .45s cubic-bezier(.2,.9,.2,1) both;
+}
+
+.top-icons .icon-btn:hover i{
+  animation: iconPop .45s cubic-bezier(.2,.9,.2,1) both;
+}
+
+/* ✅ При клике/тапе — короткий “удар” */
+.top-icons .icon-btn:active{
+  transform: scale(0.92);
+}
+
+@keyframes iconJump{
+  0%   { transform: translateY(0) scale(1); }
+  45%  { transform: translateY(-8px) scale(1.06); }
+  70%  { transform: translateY(0) scale(0.98); }
+  100% { transform: translateY(-2px) scale(1.02); }
+}
+
+@keyframes iconPop{
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.12); }
+  100% { transform: scale(1.05); }
+}
+
+/* На тач-устройствах hover почти нет — это ок */
+@media (prefers-reduced-motion: reduce){
+  .top-icons .icon-btn:hover,
+  .top-icons .icon-btn:hover i{
+    animation: none !important;
+  }
+}
+.top-icons .icon-btn.tap-jump{
+  animation: iconJump .45s cubic-bezier(.2,.9,.2,1) both;
+}
+.top-icons .icon-btn.tap-jump i{
+  animation: iconPop .45s cubic-bezier(.2,.9,.2,1) both;
+}
+

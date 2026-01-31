@@ -682,4 +682,14 @@ document.addEventListener("click", (e) => {
   card.appendChild(ripple);
   ripple.addEventListener("animationend", () => ripple.remove());
 });
+// Tap animation for top icons
+document.querySelectorAll(".top-icons .icon-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    btn.classList.remove("tap-jump");
+    // перезапуск анимации
+    void btn.offsetWidth;
+    btn.classList.add("tap-jump");
+    setTimeout(() => btn.classList.remove("tap-jump"), 450);
+  });
+});
 
