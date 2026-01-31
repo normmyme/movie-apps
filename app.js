@@ -241,7 +241,7 @@ function startQuiz() {
   score = 0;               // Обнуляем очки
   quiz.qIndex = 0;         // Начинаем с первого вопроса
   quiz.streak = 0;
-
+  quiz.maxStreak = 0;
 
   const categoryData = DB[currentCategory];
   if (!categoryData) return render();
@@ -264,17 +264,13 @@ if (qMeta) {
   const hearts = "❤️".repeat(quiz.lives);
   qMeta.innerText = `Score: ${score} | Streak: ${quiz.streak} | ${hearts}`;
 }
-
-  
   // --- ОБНОВЛЯЕМ ВЕРХНЮЮ ПАНЕЛЬ ---
   const hearts = "❤️".repeat(quiz.lives);
   const livesLabel = document.getElementById("livesLabel");
 if (livesLabel) livesLabel.textContent = String(quiz.lives);
 
-  
   // Скрываем старую надпись "Question X of 10" если она в другом элементе
   // Или просто убедись, что qMeta — это тот самый ID, который на скриншоте внизу.
-
   document.getElementById("questionText").textContent = currentQ.q;
 
   const imgCont = document.getElementById("questionImageContainer");
@@ -373,6 +369,7 @@ function handleAnswer(selectedIndex, clickedBtn = null) {
   if (isCorrect) {
     score++;
     quiz.streak = (quiz.streak || 0) + 1;
+    quiz.maxStreak = Math.max(quiz.maxStreak || 0, quiz.streak);
   } else {
     quiz.streak = 0;
     quiz.lives--;
@@ -395,17 +392,21 @@ function handleAnswer(selectedIndex, clickedBtn = null) {
 function finishQuiz() {
   clearInterval(quiz.timer);
 
+  // ✅ roundBest должен существовать всегда
+  const roundBest = Math.max(quiz.maxStreak || 0, quiz.streak || 0);
+
   const state = loadState();
   const u = currentUser(state);
+
   if (u) {
     ensureUserFields(u);
-    if (quiz.streak > u.bestStreak) {
-      u.bestStreak = quiz.streak;
+    if (roundBest > u.bestStreak) {
+      u.bestStreak = roundBest;
       saveState(state);
     }
   }
 
-  alert(`Game Over!\nCurrent Streak: ${quiz.streak}`);
+  alert(`Game Over!\nBest streak this round: ${roundBest}\nCurrent streak: ${quiz.streak}`);
   render();
 }
 
