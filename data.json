@@ -445,8 +445,68 @@
       "q": "Actors: Whoopi Goldberg, Demi Moore, Patrick Swayze",
       "options": ["Ghost", "Sister Act", "Dirty Dancing", "The Color Purple"],
       "correct": 0
-    }
-  ],
+    },
+    {
+      "q": "Movies: Jumanji: Welcome to the Jungle, Skyscraper, Black Adam, Fast & Furious 6–10",
+      "options": ["Vin Diesel", "Dwayne Johnson", "Jason Statham", "Kevin Hart"],
+      "correct": 1
+    },
+    {
+      "q": "Movies: Barbie, Babylon, Once Upon a Time in Hollywood, Birds of Prey",
+      "options": ["Margot Robbie", "Emma Stone", "Emilia Clarke", "Sydney Sweeney"],
+      "correct": 1
+    },
+    {
+    "q": "Movies: Barbie, Babylon, Once Upon a Time in Hollywood, Birds of Prey",
+    "options": ["Emilia Clarke", "Emma Stone", "Sydney Sweeney", "Margot Robbie"],
+    "correct": 3
+   },
+  {
+    "q": "Movies: Dune: Part Two, Wonka, A Complete Unknown, Marty Supreme",
+    "options": ["Tom Holland", "Harry Styles", "Timothée Chalamet", "Austin Butler"],
+    "correct": 2
+  },
+  {
+    "q": "Movies: Deadpool & Wolverine, The Proposal, Free Guy, Red Notice",
+    "options": ["Chris Pratt", "Tom Holland", "Hugh Jackman", "Ryan Reynolds"],
+    "correct": 3
+  },
+  {
+    "q": "Movies: Oppenheimer, Inception, Dunkirk, Peaky Blinders",
+    "options": ["Robert Downey Jr.", "Tom Hardy", "Cillian Murphy", "Matt Damon"],
+    "correct": 2
+  },
+  {
+    "q": "Movies: Avengers: Endgame, Black Widow, Jojo Rabbit, Marriage Story",
+    "options": ["Elizabeth Olsen", "Brie Larson", "Florence Pugh", "Scarlett Johansson"],
+    "correct": 3
+  },
+  {
+    "q": "Movies: Mission: Impossible – Dead Reckoning, Top Gun: Maverick, Edge of Tomorrow",
+    "options": ["Tom Cruise", "Chris Hemsworth", "Ryan Gosling", "Brad Pitt"],
+    "correct": 0
+  },
+  {
+    "q": "Movies: Furiosa: A Mad Max Saga, The Queen's Gambit, The Menu, Split",
+    "options": ["Emma Stone", "Anya Taylor-Joy", "Florence Pugh", "Zendaya"],
+    "correct": 1
+  },
+  {
+    "q": "Movies: Guardians of the Galaxy, Jurassic World, The Super Mario Bros. Movie, The Lego Movie",
+    "options": ["Chris Pratt", "Mark Ruffalo", "Chris Hemsworth", "Tom Holland"],
+    "correct": 0
+  },
+  {
+    "q": "Movies: Challengers, Dune: Part Two, Spider-Man: No Way Home, The Drama",
+    "options": ["Sydney Sweeney", "Florence Pugh", "Zendaya", "Anya Taylor-Joy"],
+    "correct": 2
+  },
+  {
+    "q": "Movies: Knives Out, Glass Onion, Don't Look Up, The Gray Man",
+    "options": ["Ryan Gosling", "Adam Driver", "Daniel Craig", "Chris Evans"],
+    "correct": 3
+  }
+],
   "directors": [
     {
       "q": "Who is this famous director?",
