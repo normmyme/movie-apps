@@ -2,9 +2,25 @@
 document.querySelectorAll(".nav-item").forEach(btn => {
   btn.addEventListener("click", () => {
     // active state
-    document.querySelectorAll(".nav-item")
-      .forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".nav-item").forEach(b => {
+      b.classList.remove("active");
+      // Удаляем nav-bubble у всех
+      const bubble = b.querySelector('.nav-bubble');
+      if (bubble) {
+        const icon = bubble.querySelector('i');
+        if (icon) b.appendChild(icon);
+        bubble.remove();
+      }
+    });
     btn.classList.add("active");
+    // Добавляем nav-bubble только к активной
+    const icon = btn.querySelector('i');
+    if (icon) {
+      const bubble = document.createElement('span');
+      bubble.className = 'nav-bubble';
+      bubble.appendChild(icon);
+      btn.appendChild(bubble);
+    }
 
     const to = btn.dataset.nav;
 
