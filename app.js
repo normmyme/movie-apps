@@ -12,6 +12,10 @@ const STORE_KEY = "movieQuizState_v3_final";
 const MAX_USERS = 3;
 const QUIZ_QUESTIONS_PER_RUN = 10;
 const QUIZ_TIME_SEC = 15;
+
+function getTimeForCategory() {
+  return currentCategory === "random" ? 20 : QUIZ_TIME_SEC;
+}
 const QUIZ_LIVES = 3;
 
 let quizMode = 'easy';       // Режим игры
@@ -381,7 +385,7 @@ if (currentQ.image && imgEl) {
 }
 
 function setTimer() {
-  quiz.timeLeft = QUIZ_TIME_SEC;
+  quiz.timeLeft = getTimeForCategory();
   const circle = document.getElementById("timerCircle");
   if(circle) circle.textContent = quiz.timeLeft;
   
