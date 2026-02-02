@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* ===== MODERN BOTTOM NAVIGATION ===== */
 .modern-nav {
   position: fixed;
@@ -267,6 +268,8 @@
   background: #f0f2ff;
   border: 2px solid #fff;
 }
+=======
+>>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
 *{ box-sizing:border-box; }

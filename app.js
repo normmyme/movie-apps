@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // Render Home Avatar (user avatar in top right of Home screen)
 function renderHomeAvatar() {
   const img = document.getElementById("homeAvatarImg");
@@ -24,6 +25,8 @@ function renderHomeAvatar() {
   // клик → профиль
   btn.onclick = openProfile;
 }
+=======
+>>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
 // ==========================================
 // 1. PWA SERVICE WORKER & CONFIG
 // ==========================================
@@ -105,13 +108,17 @@ function toast(msg) {
 }
 
 function showOnly(screen){
+<<<<<<< HEAD
 
+=======
+>>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
   [authScreen, homeScreen, levelScreen, quizScreen, leaderboardScreen]
     .forEach(s => s?.classList.add("hidden"));
   screen?.classList.remove("hidden");
 }
 
 /* =========================
+<<<<<<< HEAD
    ACHIEVEMENTS RENDER
    ========================= */
 const ACHIEVEMENTS = [
@@ -213,6 +220,47 @@ function buildAchievements() {
           <div class="ach-pct">${r.pct}%</div>
         </div>
       </div>
+=======
+   LEADERBOARD RENDER
+   ========================= */
+function buildLeaderboard(mode) {
+  const state = loadState();
+  const users = (state?.users || []).map(u => ({
+    username: u.username || "Player",
+    bestStreak: Number(u.bestStreak || 0),
+    avatar: u.avatarDataUrl || ""
+  }));
+
+  const sorted = users.sort((a,b) => b.bestStreak - a.bestStreak);
+
+  const top3 = sorted.slice(0,3);
+  const podiumOrder = [top3[1], top3[0], top3[2]]; // 2–1–3
+
+  const podium = document.getElementById("lbPodium");
+  const list = document.getElementById("lbList");
+  if (!podium || !list) return;
+
+  podium.innerHTML = podiumOrder.map((u, idx) => {
+    const place = idx === 1 ? 1 : (idx === 0 ? 2 : 3);
+    const cls = place === 1 ? "p1" : (place === 2 ? "p2" : "p3");
+    return `
+      <div class="podium ${cls}">
+        <img class="podium-avatar" src="${u?.avatar || ""}" onerror="this.style.display='none'">
+        <div class="podium-name">${u?.username || "—"}</div>
+        <div class="podium-score">${u?.bestStreak || 0} QP</div>
+        <div class="podium-place">${place}</div>
+      </div>
+    `;
+  }).join("");
+
+  list.innerHTML = sorted.slice(0,20).map((u, i) => `
+    <div class="lb-row">
+      <div class="lb-left">
+        <div class="lb-pos">${i+1}</div>
+        <div class="lb-user">${u.username}</div>
+      </div>
+      <div class="lb-right">${u.bestStreak} QP</div>
+>>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
     </div>
   `).join("");
 }
@@ -238,7 +286,10 @@ function ensureUserFields(u) {
   if (!u.nickname) u.nickname = "";
   if (!u.avatarDataUrl) u.avatarDataUrl = "";
   if (!u.bestStreak) u.bestStreak = 0;
+<<<<<<< HEAD
   if (!u.gamesPlayed) u.gamesPlayed = 0;
+=======
+>>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
 }
 
 // ==========================================
@@ -344,6 +395,7 @@ function startQuiz() {
 }
 
 function nextQuizQuestion() {
+<<<<<<< HEAD
     // Сброс 50/50
     window.fiftyUsed = false;
     const fiftyBtn = document.getElementById("fiftyFiftyBtn");
@@ -366,6 +418,8 @@ function nextQuizQuestion() {
         });
       };
     }
+=======
+>>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
   quiz.locked = false;
   if (quiz.qIndex >= quiz.pool.length || quiz.lives <= 0) {
     return finishQuiz();
@@ -375,7 +429,11 @@ function nextQuizQuestion() {
   const qMeta = document.getElementById("qMeta");
 if (qMeta) {
   const hearts = "❤️".repeat(quiz.lives);
+<<<<<<< HEAD
   qMeta.innerText = '';
+=======
+  qMeta.innerText = `Score: ${score} | Streak: ${quiz.streak} | ${hearts}`;
+>>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
 }
   // --- ОБНОВЛЯЕМ ВЕРХНЮЮ ПАНЕЛЬ ---
   const hearts = "❤️".repeat(quiz.lives);
@@ -513,12 +571,19 @@ function finishQuiz() {
 
   if (u) {
     ensureUserFields(u);
+<<<<<<< HEAD
     // NEW: счетчик сыгранных игр
     u.gamesPlayed += 1;
     if (roundBest > u.bestStreak) {
       u.bestStreak = roundBest;
     }
     saveState(state);
+=======
+    if (roundBest > u.bestStreak) {
+      u.bestStreak = roundBest;
+      saveState(state);
+    }
+>>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
   }
 
   alert(`Game Over!\nBest streak this round: ${roundBest}\nCurrent streak: ${quiz.streak}`);
@@ -664,7 +729,10 @@ function render() {
   } else {
     showOnly(homeScreen);
     renderHome();
+<<<<<<< HEAD
     renderHomeAvatar();
+=======
+>>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
   }
 }
 
@@ -681,8 +749,13 @@ function wireEvents() {
     else alert("Wrong username or password");
   });
 document.getElementById("openLeaderboardHome")?.addEventListener("click", () => {
+<<<<<<< HEAD
   buildAchievements();
   showOnly(leaderboardScreen);
+=======
+  buildLeaderboard("all");        // если функция у тебя уже добавлена
+  showOnly(leaderboardScreen);    // или showScreen("leaderboardScreen"), если хочешь
+>>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
 });
   document.getElementById("registerForm")?.addEventListener("submit", e => {
     e.preventDefault();

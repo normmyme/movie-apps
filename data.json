@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
     "random": [
     {
       "q": "Что на самом деле представляет из себя легендарный зеленый код из «Матрицы»?",
@@ -107,6 +108,8 @@
       "correct": 1
     }
   ],
+=======
+>>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
   "actors_photo": [
     {
       "q": "Who is in this photo?",
@@ -774,6 +777,7 @@
       "q": "Who directed: The Pianist, Rosemary's Baby, Chinatown?",
       "options": ["Roman Polanski", "Stanley Kubrick", "Francis Ford Coppola", "Martin Scorsese"],
       "correct": 0
+<<<<<<< HEAD
     },
     {
       "q": "Who directed: Pulp Fiction, Kill Bill, Django Unchained?",
@@ -824,6 +828,8 @@
       "q": "Who directed: The Truman Show, Dead Poets Society, Master and Commander?",
       "options": ["Peter Weir", "Ron Howard", "Peter Jackson", "Robert Zemeckis"],
       "correct": 0
+=======
+>>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
     }
   ]
 }
