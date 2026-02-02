@@ -81,7 +81,7 @@
   backdrop-filter: blur(10px);
   transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
 }
-.ach-item:hover{
+.ach-item.unlocked:hover {
   transform: translateY(-2px);
   background:rgba(255,255,255,0.15);
   box-shadow: 0 10px 22px rgba(0,0,0,.18);
