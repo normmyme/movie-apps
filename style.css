@@ -1,3 +1,37 @@
+/* indicator sits under icons */
+.nav-glass{
+  position: fixed;
+  overflow: visible;
+}
+
+/* the fluid bubble */
+.nav-indicator{
+  position:absolute;
+  top: 50%;
+  left: 0;
+  width: 52px;
+  height: 52px;
+  transform: translate3d(0,-50%,0);
+  border-radius: 55% 45% 52% 48% / 60% 45% 55% 40%;
+  background: rgba(255,255,255,0.98);
+  box-shadow:
+    0 12px 26px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(255,255,255,.75);
+  z-index: 0; /* under buttons */
+  pointer-events:none;
+  transition: border-radius .32s cubic-bezier(.7,1.7,.6,1), transform .38s cubic-bezier(.7,1.7,.6,1);
+}
+
+/* buttons above indicator */
+.nav-item{
+  position: relative;
+  z-index: 1;
+}
+
+/* when dragging: make bubble a bit “watery” */
+.nav-glass.dragging .nav-indicator{
+  border-radius: 60% 40% 60% 40% / 55% 50% 55% 45%;
+}
 
 /* hint buttons group */
 .hint-actions{

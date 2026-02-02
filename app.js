@@ -1,3 +1,148 @@
+// ===== Fluid draggable bottom nav =====
+(function initFluidNav(){
+  const nav = document.getElementById("navGlass") || document.querySelector(".nav-glass");
+  const indicator = document.getElementById("navIndicator");
+  const items = nav ? Array.from(nav.querySelectorAll(".nav-item")) : [];
+  if (!nav || !indicator || items.length === 0) return;
+
+  let isDown = false;
+  let targetX = 0;  // where bubble should go
+  let currentX = 0; // animated position
+  let vel = 0;      // spring velocity
+  let activeIndex = 0;
+
+  function itemCenterX(el){
+    const navRect = nav.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    return (r.left + r.width/2) - navRect.left; // local X
+  }
+
+  function setActive(idx, commit=false){
+    activeIndex = idx;
+    items.forEach((b,i)=> b.classList.toggle("active", i===idx));
+    targetX = itemCenterX(items[idx]) - indicator.offsetWidth/2;
+
+    if (commit) {
+      const to = items[idx].dataset.nav;
+      runNavAction(to);
+    }
+  }
+
+  function nearestIndexFromClientX(clientX){
+    const navRect = nav.getBoundingClientRect();
+    const localX = clientX - navRect.left;
+    let bestI = 0, bestD = Infinity;
+    for (let i=0;i<items.length;i++){
+      const c = itemCenterX(items[i]);
+      const d = Math.abs(c - localX);
+      if (d < bestD){ bestD = d; bestI = i; }
+    }
+    return bestI;
+  }
+
+  // nice “spring” animation (like iOS)
+  function tick(){
+    // spring constants (more fluid)
+    const k = 0.11;      // stiffness (less = smoother)
+    const damping = 0.82; // damping (more = smoother)
+
+    const dx = targetX - currentX;
+    vel = vel * damping + dx * k;
+    currentX += vel;
+
+    // Усиленный эффект "капли": асимметричное растяжение по направлению движения
+    const maxStretch = 32;
+    const stretch = Math.max(-maxStretch, Math.min(vel*2.2, maxStretch));
+    // Базовые значения border-radius
+    const base = [55,45,52,48,60,45,55,40];
+    // Если движется вправо — тянем правую часть, влево — левую
+    const dynamic = [
+      base[0] - stretch*0.7, // top-left
+      base[1] + stretch*0.2, // top-right
+      base[2] + stretch*1.1, // bottom-right
+      base[3] - stretch*0.6, // bottom-left
+      base[4] - stretch*0.5, // top-left (vertical)
+      base[5] + stretch*0.7, // top-right (vertical)
+      base[6] + stretch*0.9, // bottom-right (vertical)
+      base[7] - stretch*0.3  // bottom-left (vertical)
+    ];
+    indicator.style.borderRadius = `${dynamic[0]}% ${dynamic[1]}% ${dynamic[2]}% ${dynamic[3]}% / ${dynamic[4]}% ${dynamic[5]}% ${dynamic[6]}% ${dynamic[7]}%`;
+
+    indicator.style.transform = `translate3d(${currentX}px, -50%, 0)`;
+
+    requestAnimationFrame(tick);
+  }
+
+  // init position to currently active item
+  activeIndex = Math.max(0, items.findIndex(x => x.classList.contains("active")));
+  if (activeIndex < 0) activeIndex = 0;
+  targetX = itemCenterX(items[activeIndex]) - indicator.offsetWidth/2;
+  currentX = targetX;
+  indicator.style.transform = `translate3d(${currentX}px, -50%, 0)`;
+
+  requestAnimationFrame(tick);
+
+  // Pointer drag
+  nav.addEventListener("pointerdown", (e) => {
+    isDown = true;
+    nav.classList.add("dragging");
+    nav.setPointerCapture?.(e.pointerId);
+
+    const idx = nearestIndexFromClientX(e.clientX);
+    setActive(idx, false);
+  });
+
+  nav.addEventListener("pointermove", (e) => {
+    if (!isDown) return;
+    const idx = nearestIndexFromClientX(e.clientX);
+    if (idx !== activeIndex) setActive(idx, false);
+
+    // also let the bubble follow finger a bit (more fluid)
+    const navRect = nav.getBoundingClientRect();
+    const localX = e.clientX - navRect.left;
+    const follow = localX - indicator.offsetWidth/2;
+    // blend: 70% snap-to-item, 30% finger-follow
+    targetX = targetX*0.7 + follow*0.3;
+  });
+
+  function endDrag(e){
+    if (!isDown) return;
+    isDown = false;
+    nav.classList.remove("dragging");
+
+    // snap + commit action
+    setActive(activeIndex, true);
+  }
+
+  nav.addEventListener("pointerup", endDrag);
+  nav.addEventListener("pointercancel", endDrag);
+
+  // Click still works
+  items.forEach((btn, idx) => {
+    btn.addEventListener("click", () => setActive(idx, true));
+  });
+
+  function runNavAction(to){
+    switch (to) {
+      case "home":
+        render?.();
+        break;
+      case "achievements":
+        buildAchievements?.();
+        showOnly?.(leaderboardScreen);
+        break;
+      case "profile":
+        openProfile?.();
+        break;
+      case "logout":
+        if (confirm("Log out?")) {
+          localStorage.removeItem(STORE_KEY);
+          location.reload();
+        }
+        break;
+    }
+  }
+})();
 // ===== Fact Modal Logic =====
 function resetFactUI() {
   // пока ничего не делаем, но удобно иметь хук на будущее
