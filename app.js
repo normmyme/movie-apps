@@ -55,7 +55,7 @@ const modeHardBtn = document.getElementById("modeHard");
 const inputAnswerBlock = document.getElementById("inputAnswerBlock");
 const manualAnswerInput = document.getElementById("manualAnswer");
 const submitManualBtn = document.getElementById("submitManual");
-const leaderboardScreen = document.getElementById("leaderboardScreen");
+const achievementsScreen = document.getElementById("leaderboardScreen");
 
 // Профиль (Боковая панель)
 const profilePanel = document.getElementById("profileSidePanel");
@@ -87,43 +87,104 @@ function showOnly(screen){
 /* =========================
    LEADERBOARD RENDER
    ========================= */
-function buildLeaderboard(mode) {
+
+
+/* =========================
+   ACHIEVEMENTS RENDER
+   ========================= */
+const ACHIEVEMENTS = [
+  {
+    id: "first_game",
+    name: "Play your first game",
+    desc: "Finish any quiz run once.",
+    icon: "bxs-flag-alt",
+    get: (u) => ({
+      current: Math.min(u.gamesPlayed, 1),
+      target: 1
+    })
+  },
+  {
+    id: "streak_5",
+    name: "Answer 5 in a row",
+    desc: "Reach a 5 correct answers streak.",
+    icon: "bxs-bolt-circle",
+    get: (u) => ({
+      current: Math.min(u.bestStreak, 5),
+      target: 5
+    })
+  },
+  {
+    id: "streak_10",
+    name: "Answer 10 in a row",
+    desc: "Reach a 10 correct answers streak.",
+    icon: "bxs-trophy",
+    get: (u) => ({
+      current: Math.min(u.bestStreak, 10),
+      target: 10
+    })
+  },
+  {
+    id: "streak_15",
+    name: "Answer 15 in a row",
+    desc: "Reach a 15 correct answers streak.",
+    icon: "bxs-crown",
+    get: (u) => ({
+      current: Math.min(u.bestStreak, 15),
+      target: 15
+    })
+  }
+  // Add more achievements as needed
+];
+
+function buildAchievements() {
   const state = loadState();
-  const users = (state?.users || []).map(u => ({
-    username: u.username || "Player",
-    bestStreak: Number(u.bestStreak || 0),
-    avatar: u.avatarDataUrl || ""
-  }));
+  const u = currentUser(state);
+  if (!u) return;
 
-  const sorted = users.sort((a,b) => b.bestStreak - a.bestStreak);
+  ensureUserFields(u);
 
-  const top3 = sorted.slice(0,3);
-  const podiumOrder = [top3[1], top3[0], top3[2]]; // 2–1–3
+  const listEl = document.getElementById("achList");
+  const unlockedEl = document.getElementById("achUnlocked");
+  const totalEl = document.getElementById("achTotal");
+  if (!listEl || !unlockedEl || !totalEl) return;
 
-  const podium = document.getElementById("lbPodium");
-  const list = document.getElementById("lbList");
-  if (!podium || !list) return;
+  const rows = ACHIEVEMENTS.map(a => {
+    const p = a.get(u);
+    const target = Math.max(1, Number(p.target || 1));
+    const current = Math.max(0, Number(p.current || 0));
+    const pct = Math.round(Math.min(1, current / target) * 100);
+    const unlocked = current >= target;
 
-  podium.innerHTML = podiumOrder.map((u, idx) => {
-    const place = idx === 1 ? 1 : (idx === 0 ? 2 : 3);
-    const cls = place === 1 ? "p1" : (place === 2 ? "p2" : "p3");
-    return `
-      <div class="podium ${cls}">
-        <img class="podium-avatar" src="${u?.avatar || ""}" onerror="this.style.display='none'">
-        <div class="podium-name">${u?.username || "—"}</div>
-        <div class="podium-score">${u?.bestStreak || 0} QP</div>
-        <div class="podium-place">${place}</div>
+    return {
+      ...a,
+      current,
+      target,
+      pct,
+      unlocked
+    };
+  });
+
+  const unlockedCount = rows.filter(r => r.unlocked).length;
+  unlockedEl.textContent = String(unlockedCount);
+  totalEl.textContent = String(rows.length);
+
+  listEl.innerHTML = rows.map(r => `
+    <div class="ach-item ${r.unlocked ? "unlocked" : "locked"}">
+      <div class="ach-ico">
+        <i class="bx ${r.unlocked ? r.icon : "bx-lock-alt"}"></i>
       </div>
-    `;
-  }).join("");
 
-  list.innerHTML = sorted.slice(0,20).map((u, i) => `
-    <div class="lb-row">
-      <div class="lb-left">
-        <div class="lb-pos">${i+1}</div>
-        <div class="lb-user">${u.username}</div>
+      <div class="ach-main">
+        <div class="ach-name">${r.name}</div>
+        <div class="ach-desc">${r.desc}</div>
+
+        <div class="ach-progress">
+          <div class="ach-bar">
+            <div class="ach-fill" style="width:${r.pct}%"></div>
+          </div>
+          <div class="ach-pct">${r.pct}%</div>
+        </div>
       </div>
-      <div class="lb-right">${u.bestStreak} QP</div>
     </div>
   `).join("");
 }
@@ -149,6 +210,7 @@ function ensureUserFields(u) {
   if (!u.nickname) u.nickname = "";
   if (!u.avatarDataUrl) u.avatarDataUrl = "";
   if (!u.bestStreak) u.bestStreak = 0;
+  if (!u.gamesPlayed) u.gamesPlayed = 0;
 }
 
 // ==========================================
@@ -401,10 +463,12 @@ function finishQuiz() {
 
   if (u) {
     ensureUserFields(u);
+    // NEW: счетчик сыгранных игр
+    u.gamesPlayed += 1;
     if (roundBest > u.bestStreak) {
       u.bestStreak = roundBest;
-      saveState(state);
     }
+    saveState(state);
   }
 
   alert(`Game Over!\nBest streak this round: ${roundBest}\nCurrent streak: ${quiz.streak}`);
@@ -566,8 +630,8 @@ function wireEvents() {
     else alert("Wrong username or password");
   });
 document.getElementById("openLeaderboardHome")?.addEventListener("click", () => {
-  buildLeaderboard("all");        // если функция у тебя уже добавлена
-  showOnly(leaderboardScreen);    // или showScreen("leaderboardScreen"), если хочешь
+  buildAchievements();
+  showOnly(achievementsScreen);
 });
   document.getElementById("registerForm")?.addEventListener("submit", e => {
     e.preventDefault();
@@ -625,8 +689,8 @@ document.getElementById("openLeaderboardHome")?.addEventListener("click", () => 
   });
 
   document.getElementById("backFromLeaderboard")?.addEventListener("click", () => {
-    showOnly(homeScreen);
-  });
+      showOnly(homeScreen);
+    });
 
   document.getElementById("quitQuiz")?.addEventListener("click", () => {
     if (confirm("Quit this game?")) render();
