@@ -150,6 +150,14 @@
     </header>
 
     <div class="quiz-body">
+            <div id="questionImageContainer" class="hidden">
+              <img id="questionImage" src="" alt="Question Image">
+            </div>
+            <div class="lifeline-bar">
+              <button id="fiftyFiftyBtn" class="lifeline-btn" type="button">
+                <i class="bx bx-filter-alt"></i> 50/50
+              </button>
+            </div>
       <div id="questionImageContainer" class="hidden">
         <img id="questionImage" src="" alt="Question Image">
       </div>
@@ -169,29 +177,32 @@
 </section>
 <section id="leaderboardScreen" class="screen hidden">
   <div class="phone blue">
-    <header class="lb-top">
+    <header class="ach-top">
       <button id="backFromLeaderboard" class="icon-x" type="button">
         <i class="bx bx-arrow-back"></i>
       </button>
-      <div class="lb-title">Leaderboard</div>
+
+      <div class="ach-title">
+        <div class="ach-h1">Achievements</div>
+        <div class="ach-sub">Complete tasks and earn badges</div>
+      </div>
+
       <div style="width:40px"></div>
     </header>
 
-    <div class="lb-tabs">
-      <button id="lbWeekly" class="lb-tab active" type="button">Weekly</button>
-      <button id="lbAllTime" class="lb-tab" type="button">All Time</button>
-    </div>
-
-    <div class="lb-card">
-      <div class="lb-rank">#4</div>
-      <div class="lb-card-text">
-        You are doing better than<br/>
-        <b>60%</b> of other players!
+    <!-- summary card -->
+    <div class="ach-card">
+      <div class="ach-badge">
+        <i class="bx bxs-badge-check"></i>
+      </div>
+      <div class="ach-card-text">
+        <div class="ach-card-big"><span id="achUnlocked">0</span>/<span id="achTotal">0</span> unlocked</div>
+        <div class="ach-card-small">Keep playing to unlock more rewards</div>
       </div>
     </div>
 
-    <div class="lb-podium" id="lbPodium"></div>
-    <div class="lb-list" id="lbList"></div>
+    <!-- list -->
+    <div class="ach-list" id="achList"></div>
   </div>
 </section>
   <!-- PROFILE (минимально) -->
@@ -234,12 +245,13 @@
       <i class="bx bxs-home"></i>
     </button>
 
+
     <button id="openProfile" class="nav-btn" aria-label="Profile">
-      <i class="bx bxs-heart"></i>
+      <i class="bx bxs-user"></i>
     </button>
 
     <button id="logoutBtn" class="nav-btn" aria-label="Logout">
-      <i class="bx bxs-user"></i>
+      <i class="bx bx-log-out"></i>
     </button>
 
     <button id="openLeaderboardHome" class="nav-btn" aria-label="Leaderboard">
