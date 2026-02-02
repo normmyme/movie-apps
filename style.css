@@ -1,4 +1,79 @@
 
+/* ===== Hint button (glass, minimal) ===== */
+.hint-row{
+  margin: 10px 0 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.hint-btn{
+  border:none;
+  cursor:pointer;
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  padding:10px 12px;
+  border-radius:999px;
+
+  background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  color:#fff;
+  font-weight:800;
+  font-size:13px;
+
+  box-shadow: 0 10px 22px rgba(0,0,0,.16);
+  transition: transform .15s ease, box-shadow .18s ease, background .18s ease, opacity .18s ease;
+}
+
+.hint-btn i{
+  font-size:16px;
+  color:#ffcf4a;
+  filter: drop-shadow(0 6px 12px rgba(255,207,74,.25));
+}
+
+.hint-btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(0,0,0,.20);
+  background: rgba(255,255,255,.18);
+}
+.hint-btn:active{ transform: scale(.96); }
+
+.hint-btn:disabled{
+  opacity:.55;
+  cursor: default;
+  transform:none;
+  box-shadow:none;
+}
+
+.hint-text{
+  flex:1;
+  font-size:12px;
+  opacity:.9;
+  padding:10px 12px;
+  border-radius:16px;
+
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.20);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  line-height:1.2;
+}
+
+/* для easy-подсказки: приглушить вариант */
+.ans.hinted{
+  opacity:.45;
+  box-shadow:none;
+  transform: scale(.99);
+  pointer-events:none;
+}
+
 /* ===== Glass effect for level cards ===== */
 .level-card{
   position: relative;

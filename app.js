@@ -1,3 +1,73 @@
+// ===== Hint UI & Logic =====
+function renderHintUI() {
+  const btn = document.getElementById("hintBtn");
+  const text = document.getElementById("hintText");
+  if (!btn || !text) return;
+
+  btn.disabled = quiz.hintUsed || quiz.locked;
+
+  // сбрасываем текст подсказки на каждый новый вопрос
+  text.textContent = "";
+  text.classList.add("hidden");
+}
+
+function placeHintRow() {
+  const row = document.getElementById("hintRow");
+  const imgCont = document.getElementById("questionImageContainer");
+  const qText = document.getElementById("questionText");
+  const answers = document.getElementById("answers");
+  if (!row || !imgCont || !qText || !answers) return;
+
+  const hasImage = !imgCont.classList.contains("hidden");
+
+  // Если есть фото → подсказка сразу под фото
+  // Если фото нет → подсказка под вопросом
+  if (hasImage) {
+    imgCont.insertAdjacentElement("afterend", row);
+  } else {
+    qText.insertAdjacentElement("afterend", row);
+  }
+}
+
+document.getElementById("hintBtn")?.addEventListener("click", () => {
+  if (quiz.hintUsed || quiz.locked) return;
+  applyHint();
+});
+
+function applyHint() {
+  quiz.hintUsed = true;
+  renderHintUI();
+
+  const hintTextEl = document.getElementById("hintText");
+
+  // EASY: убираем один неправильный вариант
+  if (quizMode === "easy") {
+    const answersDiv = document.getElementById("answers");
+    if (!answersDiv) return;
+
+    const btns = Array.from(answersDiv.querySelectorAll("button.ans"));
+    const wrongBtns = btns.filter((b, i) => i !== currentQ.correct && !b.classList.contains("hinted"));
+
+    if (!wrongBtns.length) return;
+
+    // случайный неправильный
+    const pick = wrongBtns[Math.floor(Math.random() * wrongBtns.length)];
+    pick.classList.add("hinted");
+    pick.disabled = true;
+
+    toast("One wrong answer removed");
+    return;
+  }
+
+  // HARD: показываем первую букву правильного ответа
+  const correct = (currentQ.options[currentQ.correct] || "").trim();
+  const first = correct ? correct[0].toUpperCase() : "?";
+
+  if (hintTextEl) {
+    hintTextEl.textContent = `First letter: ${first}`;
+    hintTextEl.classList.remove("hidden");
+  }
+}
 // ===== Bottom Nav Logic =====
 document.querySelectorAll(".nav-item").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -333,7 +403,8 @@ let quiz = {
   lives: QUIZ_LIVES, 
   timeLeft: QUIZ_TIME_SEC, 
   timer: null, 
-  streak: 0 
+  streak: 0,
+  hintUsed: false
 };
 currentQ = null;
 let DB = null;
@@ -375,6 +446,9 @@ function nextQuizQuestion() {
   }
 
   currentQ = quiz.pool[quiz.qIndex];
+  quiz.hintUsed = false;
+  renderHintUI();
+  placeHintRow();
   // Перемешиваем варианты только для категории 'directors'
   if (currentCategory === 'directors' && Array.isArray(currentQ.options)) {
     // Сохраняем правильный ответ
@@ -389,23 +463,24 @@ function nextQuizQuestion() {
   // --- ОБНОВЛЯЕМ ВЕРХНЮЮ ПАНЕЛЬ ---
   const hearts = "❤️".repeat(quiz.lives);
   const livesLabel = document.getElementById("livesLabel");
-if (livesLabel) livesLabel.textContent = String(quiz.lives);
+  if (livesLabel) livesLabel.textContent = String(quiz.lives);
 
   // Скрываем старую надпись "Question X of 10" если она в другом элементе
   // Или просто убедись, что qMeta — это тот самый ID, который на скриншоте внизу.
   document.getElementById("questionText").textContent = currentQ.q;
 
   const imgCont = document.getElementById("questionImageContainer");
-const imgEl = document.getElementById("questionImage");
+  const imgEl = document.getElementById("questionImage");
 
-if (currentQ.image && imgEl) {
-  imgEl.src = currentQ.image;
-  imgCont?.classList.remove("hidden");
-} else {
-  if (imgEl) imgEl.src = "";
-  imgCont?.classList.add("hidden");
-}
+  if (currentQ.image && imgEl) {
+    imgEl.src = currentQ.image;
+    imgCont?.classList.remove("hidden");
+  } else {
+    if (imgEl) imgEl.src = "";
+    imgCont?.classList.add("hidden");
+  }
 
+  placeHintRow();
 
   // --- ЛОГИКА ОТВЕТОВ (Easy/Hard) ---
   const answersDiv = document.getElementById("answers");
