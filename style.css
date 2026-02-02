@@ -1,4 +1,70 @@
 
+/* ===== Glass effect for level cards ===== */
+.level-card{
+  position: relative;
+  overflow: hidden;
+
+  /* уже есть градиент — оставляем */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 14px 30px rgba(0,0,0,.18),
+    inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+.level-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.28),
+    rgba(255,255,255,.08) 40%,
+    rgba(255,255,255,.02) 70%
+  );
+
+  opacity:.85;
+  pointer-events:none;
+}
+
+.level-card::before{
+  content:"";
+  position:absolute;
+  inset:1px;
+  border-radius: inherit;
+
+  border: 1px solid rgba(255,255,255,.35);
+  opacity:.6;
+
+  pointer-events:none;
+}
+
+.level-name{
+  text-shadow: 0 2px 6px rgba(0,0,0,.25);
+}
+
+.level-pill{
+  backdrop-filter: blur(6px);
+  background: rgba(255,255,255,.28);
+  border: 1px solid rgba(255,255,255,.35);
+}
+
+.level-icon{
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.25));
+}
+
+.level-card:hover::after{
+  opacity:1;
+}
+
+.level-card:hover{
+  box-shadow:
+    0 20px 45px rgba(0,0,0,.25),
+    inset 0 1px 0 rgba(255,255,255,.45);
+}
+
 /* ===== Glass Bottom Navigation ===== */
 .nav-glass{
   position: fixed;
