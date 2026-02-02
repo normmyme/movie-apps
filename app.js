@@ -326,6 +326,17 @@ function nextQuizQuestion() {
   }
 
   currentQ = quiz.pool[quiz.qIndex];
+  // Перемешиваем варианты только для категории 'directors'
+  if (currentCategory === 'directors' && Array.isArray(currentQ.options)) {
+    // Сохраняем правильный ответ
+    const correctValue = currentQ.options[currentQ.correct];
+    // Перемешиваем копию массива
+    const shuffled = [...currentQ.options].sort(() => Math.random() - 0.5);
+    // Находим новый индекс правильного ответа
+    const newCorrect = shuffled.findIndex(opt => opt === correctValue);
+    currentQ.options = shuffled;
+    currentQ.correct = newCorrect;
+  }
   const qMeta = document.getElementById("qMeta");
 if (qMeta) {
   const hearts = "❤️".repeat(quiz.lives);

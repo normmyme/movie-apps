@@ -965,7 +965,7 @@
   "directors": [
     {
       "q": "Who is this famous director?",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Alfred_Hitchcock_NYWTS.jpg",
+      "image": "images/directors/Alfred Hitchcock.png",
       "options": [
         "Alfred Hitchcock",
         "Christopher Nolan",
@@ -976,7 +976,7 @@
     },
     {
       "q": "Who directed 'Pulp Fiction'?",
-      "image": "./images/directors/tarantino.jpg",
+      "image": "images/directors/Quentin Tarantino.png",
       "options": [
         "Steven Spielberg",
         "Quentin Tarantino",
@@ -987,7 +987,7 @@
     },
     {
       "q": "Who is this famous director?",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Christopher_Nolan_Cannes_2018.jpg",
+      "image": "images/directors/Christopher Nolan.png",
       "options": [
         "Christopher Nolan",
         "Steven Spielberg",
@@ -998,7 +998,7 @@
     },
     {
       "q": "Who is this famous director?",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Steven_Spielberg_by_Gage_Skidmore.jpg",
+      "image": "images/directors/Steven Spielberg.png",
       "options": [
         "Steven Spielberg",
         "Quentin Tarantino",
@@ -1009,7 +1009,7 @@
     },
     {
       "q": "Who is this famous director?",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9e/James_Cameron_by_Gage_Skidmore_3.jpg",
+      "image": "images/directors/James Cameron.png",
       "options": [
         "James Cameron",
         "Steven Spielberg",
@@ -1020,7 +1020,7 @@
     },
     {
       "q": "Who is this famous director?",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Martin_Scorsese_Berlinale_2010_%28cropped%29.jpg",
+      "image": "images/directors/Martin Scorsese.webp",
       "options": [
         "Martin Scorsese",
         "Quentin Tarantino",
@@ -1031,7 +1031,7 @@
     },
     {
       "q": "Who is this famous director?",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Quentin_Tarantino_by_Gage_Skidmore.jpg",
+      "image": "images/directors/Quentin Tarantino.png",
       "options": [
         "Quentin Tarantino",
         "Steven Spielberg",
