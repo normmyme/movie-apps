@@ -226,22 +226,23 @@
 </aside>
 
   <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button id="goHome" class="nav-btn" aria-label="Home">
-      <i class="bx bxs-home"></i>
+  <nav class="nav-glass">
+    <button class="nav-item active" data-nav="home">
+      <span class="nav-bubble">
+        <i class="bx bxs-home"></i>
+      </span>
     </button>
 
+    <button class="nav-item" data-nav="achievements">
+      <i class="bx bxs-trophy"></i>
+    </button>
 
-    <button id="openProfile" class="nav-btn" aria-label="Profile">
+    <button class="nav-item" data-nav="profile">
       <i class="bx bxs-user"></i>
     </button>
 
-    <button id="logoutBtn" class="nav-btn" aria-label="Logout">
-      <i class="bx bxs-door-open"></i>
-    </button>
-
-    <button id="openLeaderboardHome" class="nav-btn" aria-label="Leaderboard">
-      <i class="bx bxs-trophy"></i>
+    <button class="nav-item" data-nav="logout">
+      <i class="bx bx-log-out"></i>
     </button>
   </nav>
 

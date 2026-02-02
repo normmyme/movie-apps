@@ -1,3 +1,36 @@
+// ===== Bottom Nav Logic =====
+document.querySelectorAll(".nav-item").forEach(btn => {
+  btn.addEventListener("click", () => {
+    // active state
+    document.querySelectorAll(".nav-item")
+      .forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const to = btn.dataset.nav;
+
+    switch (to) {
+      case "home":
+        render();
+        break;
+
+      case "achievements":
+        buildAchievements();
+        showOnly(leaderboardScreen);
+        break;
+
+      case "profile":
+        openProfile();
+        break;
+
+      case "logout":
+        if (confirm("Log out?")) {
+          localStorage.removeItem(STORE_KEY);
+          location.reload();
+        }
+        break;
+    }
+  });
+});
 // ==========================================
 // 1. PWA SERVICE WORKER & CONFIG
 // ==========================================
