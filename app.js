@@ -1,32 +1,3 @@
-<<<<<<< HEAD
-// Render Home Avatar (user avatar in top right of Home screen)
-function renderHomeAvatar() {
-  const img = document.getElementById("homeAvatarImg");
-  const btn = document.getElementById("homeAvatarBtn");
-  if (!img || !btn) return;
-
-  const state = loadState();
-  const u = currentUser(state);
-  if (!u) return;
-
-  // если есть аватар — показываем
-  if (u.avatarDataUrl) {
-    img.src = u.avatarDataUrl;
-  } else {
-    // fallback — буква имени
-    const letter = (u.nickname || u.username || "U")
-      .charAt(0)
-      .toUpperCase();
-
-    img.src =
-      `https://via.placeholder.com/100/3f75ff/ffffff?text=${letter}`;
-  }
-
-  // клик → профиль
-  btn.onclick = openProfile;
-}
-=======
->>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
 // ==========================================
 // 1. PWA SERVICE WORKER & CONFIG
 // ==========================================
@@ -108,119 +79,12 @@ function toast(msg) {
 }
 
 function showOnly(screen){
-<<<<<<< HEAD
-
-=======
->>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
   [authScreen, homeScreen, levelScreen, quizScreen, leaderboardScreen]
     .forEach(s => s?.classList.add("hidden"));
   screen?.classList.remove("hidden");
 }
 
 /* =========================
-<<<<<<< HEAD
-   ACHIEVEMENTS RENDER
-   ========================= */
-const ACHIEVEMENTS = [
-  {
-    id: "first_game",
-    name: "Play your first game",
-    desc: "Finish any quiz run once.",
-    icon: "bxs-flag-alt",
-    get: (u) => ({
-      current: Math.min(u.gamesPlayed, 1),
-      target: 1
-    })
-  },
-  {
-    id: "streak_5",
-    name: "Answer 5 in a row",
-    desc: "Reach a 5 correct answers streak.",
-    icon: "bxs-bolt-circle",
-    get: (u) => ({
-      current: Math.min(u.bestStreak, 5),
-      target: 5
-    })
-  },
-  {
-    id: "streak_10",
-    name: "Answer 10 in a row",
-    desc: "Reach a 10 correct answers streak.",
-    icon: "bxs-trophy",
-    get: (u) => ({
-      current: Math.min(u.bestStreak, 10),
-      target: 10
-    })
-  },
-  {
-    id: "streak_15",
-    name: "Answer 15 in a row",
-    desc: "Reach a 15 correct answers streak.",
-    icon: "bxs-crown",
-    get: (u) => ({
-      current: Math.min(u.bestStreak, 15),
-      target: 15
-    })
-  },
-  {
-    id: "streak_20",
-    name: "Answer 20 in a row",
-    desc: "Reach a 20 correct answers streak.",
-    icon: "bxs-medal",
-    get: (u) => ({ current: Math.min(u.bestStreak, 20), target: 20 })
-  }
-];
-
-function buildAchievements() {
-  const state = loadState();
-  const u = currentUser(state);
-  if (!u) return;
-
-  ensureUserFields(u);
-
-  const listEl = document.getElementById("achList");
-  const unlockedEl = document.getElementById("achUnlocked");
-  const totalEl = document.getElementById("achTotal");
-  if (!listEl || !unlockedEl || !totalEl) return;
-
-  const rows = ACHIEVEMENTS.map(a => {
-    const p = a.get(u);
-    const target = Math.max(1, Number(p.target || 1));
-    const current = Math.max(0, Number(p.current || 0));
-    const pct = Math.round(Math.min(1, current / target) * 100);
-    const unlocked = current >= target;
-
-    return {
-      ...a,
-      current,
-      target,
-      pct,
-      unlocked
-    };
-  });
-
-  const unlockedCount = rows.filter(r => r.unlocked).length;
-  unlockedEl.textContent = String(unlockedCount);
-  totalEl.textContent = String(rows.length);
-
-  listEl.innerHTML = rows.map(r => `
-    <div class="ach-item ${r.unlocked ? "unlocked" : "locked"}">
-      <div class="ach-ico">
-        <i class="bx ${r.unlocked ? r.icon : "bx-lock-alt"}"></i>
-      </div>
-
-      <div class="ach-main">
-        <div class="ach-name">${r.name}</div>
-        <div class="ach-desc">${r.desc}</div>
-
-        <div class="ach-progress">
-          <div class="ach-bar">
-            <div class="ach-fill" style="width:${r.pct}%"></div>
-          </div>
-          <div class="ach-pct">${r.pct}%</div>
-        </div>
-      </div>
-=======
    LEADERBOARD RENDER
    ========================= */
 function buildLeaderboard(mode) {
@@ -260,7 +124,6 @@ function buildLeaderboard(mode) {
         <div class="lb-user">${u.username}</div>
       </div>
       <div class="lb-right">${u.bestStreak} QP</div>
->>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
     </div>
   `).join("");
 }
@@ -286,10 +149,6 @@ function ensureUserFields(u) {
   if (!u.nickname) u.nickname = "";
   if (!u.avatarDataUrl) u.avatarDataUrl = "";
   if (!u.bestStreak) u.bestStreak = 0;
-<<<<<<< HEAD
-  if (!u.gamesPlayed) u.gamesPlayed = 0;
-=======
->>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
 }
 
 // ==========================================
@@ -395,31 +254,6 @@ function startQuiz() {
 }
 
 function nextQuizQuestion() {
-<<<<<<< HEAD
-    // Сброс 50/50
-    window.fiftyUsed = false;
-    const fiftyBtn = document.getElementById("fiftyFiftyBtn");
-    if (fiftyBtn) {
-      fiftyBtn.disabled = false;
-      fiftyBtn.onclick = function() {
-        if (window.fiftyUsed) return;
-        window.fiftyUsed = true;
-        this.disabled = true;
-        // Оставляем правильный и случайный один неверный
-        const correct = currentQ.correct;
-        const btns = Array.from(document.querySelectorAll("#answers .ans"));
-        const wrong = btns.map((b,i) => i).filter(i => i !== correct);
-        // Случайно выбрать один неверный, который останется
-        const keepWrong = wrong[Math.floor(Math.random()*wrong.length)];
-        btns.forEach((b,i) => {
-          if (i !== correct && i !== keepWrong) {
-            b.style.visibility = "hidden";
-          }
-        });
-      };
-    }
-=======
->>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
   quiz.locked = false;
   if (quiz.qIndex >= quiz.pool.length || quiz.lives <= 0) {
     return finishQuiz();
@@ -429,11 +263,7 @@ function nextQuizQuestion() {
   const qMeta = document.getElementById("qMeta");
 if (qMeta) {
   const hearts = "❤️".repeat(quiz.lives);
-<<<<<<< HEAD
-  qMeta.innerText = '';
-=======
   qMeta.innerText = `Score: ${score} | Streak: ${quiz.streak} | ${hearts}`;
->>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
 }
   // --- ОБНОВЛЯЕМ ВЕРХНЮЮ ПАНЕЛЬ ---
   const hearts = "❤️".repeat(quiz.lives);
@@ -571,19 +401,10 @@ function finishQuiz() {
 
   if (u) {
     ensureUserFields(u);
-<<<<<<< HEAD
-    // NEW: счетчик сыгранных игр
-    u.gamesPlayed += 1;
-    if (roundBest > u.bestStreak) {
-      u.bestStreak = roundBest;
-    }
-    saveState(state);
-=======
     if (roundBest > u.bestStreak) {
       u.bestStreak = roundBest;
       saveState(state);
     }
->>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
   }
 
   alert(`Game Over!\nBest streak this round: ${roundBest}\nCurrent streak: ${quiz.streak}`);
@@ -729,10 +550,6 @@ function render() {
   } else {
     showOnly(homeScreen);
     renderHome();
-<<<<<<< HEAD
-    renderHomeAvatar();
-=======
->>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
   }
 }
 
@@ -749,13 +566,8 @@ function wireEvents() {
     else alert("Wrong username or password");
   });
 document.getElementById("openLeaderboardHome")?.addEventListener("click", () => {
-<<<<<<< HEAD
-  buildAchievements();
-  showOnly(leaderboardScreen);
-=======
   buildLeaderboard("all");        // если функция у тебя уже добавлена
   showOnly(leaderboardScreen);    // или showScreen("leaderboardScreen"), если хочешь
->>>>>>> beb51da58f73a3ecb8f80006e5138e21195a80cf
 });
   document.getElementById("registerForm")?.addEventListener("submit", e => {
     e.preventDefault();
