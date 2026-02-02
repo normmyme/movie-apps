@@ -337,11 +337,6 @@ function nextQuizQuestion() {
     currentQ.options = shuffled;
     currentQ.correct = newCorrect;
   }
-  const qMeta = document.getElementById("qMeta");
-if (qMeta) {
-  const hearts = "❤️".repeat(quiz.lives);
-  qMeta.innerText = `Score: ${score} | Streak: ${quiz.streak} | ${hearts}`;
-}
   // --- ОБНОВЛЯЕМ ВЕРХНЮЮ ПАНЕЛЬ ---
   const hearts = "❤️".repeat(quiz.lives);
   const livesLabel = document.getElementById("livesLabel");
