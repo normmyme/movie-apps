@@ -152,11 +152,19 @@
       <h2 class="qtext" id="questionText">Question</h2>
 
       <!-- HINT -->
+
       <div id="hintRow" class="hint-row">
-        <button id="hintBtn" class="hint-btn" type="button">
-          <i class="bx bxs-bulb"></i>
-          Hint
-        </button>
+        <div class="hint-actions">
+          <button id="hintBtn" class="hint-btn" type="button">
+            <i class="bx bxs-bulb"></i>
+            Hint
+          </button>
+
+          <button id="factBtn" class="hint-btn" type="button">
+            <i class="bx bxs-error-circle"></i>
+            Fact
+          </button>
+        </div>
         <span id="hintText" class="hint-text hidden"></span>
       </div>
 
@@ -170,6 +178,20 @@
       <div class="toast hidden" id="toast"></div>
     </div>
   </div>
+
+  <!-- FACT MODAL -->
+  <div id="factModal" class="modal hidden">
+    <div class="modal-card fact-card">
+      <div class="fact-head">
+        <h3 id="factTitle">Fact</h3>
+        <button id="closeFact" class="icon-x" type="button">
+          <i class="bx bx-x"></i>
+        </button>
+      </div>
+      <p id="factBody" class="fact-body">В разработке</p>
+    </div>
+  </div>
+
 </section>
 <section id="leaderboardScreen" class="screen hidden">
   <div class="phone blue">

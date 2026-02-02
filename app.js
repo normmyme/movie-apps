@@ -1,3 +1,55 @@
+// ===== Fact Modal Logic =====
+function resetFactUI() {
+  // пока ничего не делаем, но удобно иметь хук на будущее
+}
+
+function getFactForCurrentQuestion() {
+  // Будущее расширение: ты добавишь поле в data.json:
+  // fact: "..." или facts: ["...", "..."]
+  // Пока показываем заглушку
+
+  if (currentQ && currentQ.fact) {
+    return {
+      title: "Did you know?",
+      body: String(currentQ.fact)
+    };
+  }
+
+  return {
+    title: "Did you know?",
+    body: "В разработке"
+  };
+}
+
+function openFactModal() {
+  const modal = document.getElementById("factModal");
+  const titleEl = document.getElementById("factTitle");
+  const bodyEl = document.getElementById("factBody");
+  if (!modal || !titleEl || !bodyEl) return;
+
+  const fact = getFactForCurrentQuestion();
+  titleEl.textContent = fact.title;
+  bodyEl.textContent = fact.body;
+
+  modal.classList.remove("hidden");
+}
+
+function closeFactModal() {
+  const modal = document.getElementById("factModal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+}
+
+document.getElementById("factBtn")?.addEventListener("click", () => {
+  openFactModal();
+});
+
+document.getElementById("closeFact")?.addEventListener("click", closeFactModal);
+
+// закрытие по клику по фону
+document.getElementById("factModal")?.addEventListener("click", (e) => {
+  if (e.target && e.target.id === "factModal") closeFactModal();
+});
 // ===== Hint UI & Logic =====
 function renderHintUI() {
   const btn = document.getElementById("hintBtn");
@@ -178,7 +230,7 @@ const modeHardBtn = document.getElementById("modeHard");
 const inputAnswerBlock = document.getElementById("inputAnswerBlock");
 const manualAnswerInput = document.getElementById("manualAnswer");
 const submitManualBtn = document.getElementById("submitManual");
-const achievementsScreen = document.getElementById("leaderboardScreen");
+// achievementsScreen удалён, используем только leaderboardScreen
 
 // Профиль (Боковая панель)
 const profilePanel = document.getElementById("profileSidePanel");
@@ -449,6 +501,7 @@ function nextQuizQuestion() {
   quiz.hintUsed = false;
   renderHintUI();
   placeHintRow();
+  resetFactUI();
   // Перемешиваем варианты только для категории 'directors'
   if (currentCategory === 'directors' && Array.isArray(currentQ.options)) {
     // Сохраняем правильный ответ
@@ -765,7 +818,7 @@ function wireEvents() {
   });
 document.getElementById("openLeaderboardHome")?.addEventListener("click", () => {
   buildAchievements();
-  showOnly(achievementsScreen);
+  showOnly(leaderboardScreen);
 });
   document.getElementById("registerForm")?.addEventListener("submit", e => {
     e.preventDefault();
