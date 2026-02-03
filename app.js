@@ -165,6 +165,12 @@ function startChatMessageListener() {
     // Only display new messages after initial load
     if (message.timestamp > lastTimestamp) {
       displayChatMessage(message);
+      
+      // Show badge if chat is not open
+      const isChatOpen = !chatScreen.classList.contains('hidden');
+      if (!isChatOpen && message.userId !== currentFirebaseUser?.uid) {
+        showChatBadge();
+      }
     }
   });
   
@@ -261,6 +267,9 @@ function showChatScreen() {
   console.log('Opening chat screen...');
   showOnly(chatScreen);
   
+  // Hide badge when opening chat
+  hideChatBadge();
+  
   // Clear messages container first
   const messagesContainer = document.getElementById('chatMessages');
   if (messagesContainer) {
@@ -321,6 +330,21 @@ function showChatScreen() {
   }
 }
 
+// ===== CHAT BADGE FUNCTIONS =====
+function showChatBadge() {
+  const badge = document.getElementById('chatBadge');
+  if (badge) {
+    badge.classList.remove('hidden');
+  }
+}
+
+function hideChatBadge() {
+  const badge = document.getElementById('chatBadge');
+  if (badge) {
+    badge.classList.add('hidden');
+  }
+}
+
 // ===== ORIGINAL CODE BELOW (MODIFIED FOR FIREBASE) =====
 
 const STORE_KEY = "movieQuiz_v3";
@@ -351,53 +375,45 @@ const profilePanel = document.getElementById("profileSidePanel");
 const profileOverlay = document.getElementById("profileOverlay");
 
 const LEVELS = [
-  {
-    id: "actors_photo",
-    pill: "Photo Quiz",
-    name: "Guess the Actor",
-    desc: "Recognize celebrities from photos",
-    icon: "🎭",
-    grad: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+  { 
+    id: "actors_photo", 
+    pill: "level 1", 
+    name: "Actors by photo", 
+    icon: "🎭", 
+    grad: "linear-gradient(90deg,#ff5a7a,#ff9a5a)", 
+    desc: "Guess actors by photo." 
   },
-  {
-    id: "movies_text",
-    pill: "Text Quiz",
-    name: "Movie Trivia",
-    desc: "Test your movie knowledge",
-    icon: "🎬",
-    grad: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
+  { 
+    id: "actors_films", 
+    pill: "level 2", 
+    name: "Actors by films", 
+    icon: "🍿", 
+    grad: "linear-gradient(90deg,#2f7dff,#37c6ff)", 
+    desc: "Guess the actor from film titles." 
   },
-  {
-    id: "directors",
-    pill: "Directors",
-    name: "Famous Directors",
-    desc: "Who directed these classics?",
-    icon: "🎥",
-    grad: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
+  { 
+    id: "directors", 
+    pill: "level 3", 
+    name: "Directors", 
+    icon: "🎬", 
+    grad: "linear-gradient(90deg,#8b5cff,#ff88d8)", 
+    desc: "Guess the director by name/photo." 
   },
-  {
-    id: "quotes",
-    pill: "Quotes",
-    name: "Movie Quotes",
-    desc: "Guess the movie from the quote",
-    icon: "💬",
-    grad: "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"
+  { 
+    id: "directors_films", 
+    pill: "level 4", 
+    name: "Directors by films", 
+    icon: "📽️", 
+    grad: "linear-gradient(90deg,#23c58b,#8be8c9)", 
+    desc: "Guess the director from filmography." 
   },
-  {
-    id: "soundtracks",
-    pill: "Music",
-    name: "Soundtracks",
-    desc: "Recognize iconic movie music",
-    icon: "🎵",
-    grad: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)"
-  },
-  {
-    id: "year_released",
-    pill: "Timeline",
-    name: "Release Year",
-    desc: "When was it released?",
-    icon: "📅",
-    grad: "linear-gradient(135deg, #30cfd0 0%, #330867 100%)"
+  { 
+    id: "random", 
+    pill: "level 5", 
+    name: "Random", 
+    icon: "🎲", 
+    grad: "linear-gradient(90deg,#ffb703,#fb8500)", 
+    desc: "Mixed questions from all categories." 
   }
 ];
 

@@ -261,6 +261,7 @@
 
 /* кнопки */
 .nav-item{
+  position: relative;
   border: none;
   background: transparent;
   width: 48px;
@@ -276,6 +277,25 @@
   transition:
     transform .25s ease,
     color .25s ease;
+}
+
+.nav-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 10px;
+  height: 10px;
+  background: #00ff88;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+  animation: pulse-badge 2s ease-in-out infinite;
+  z-index: 10;
+}
+
+@keyframes pulse-badge {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
 }
 
 .nav-item i{
