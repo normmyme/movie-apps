@@ -4276,19 +4276,27 @@ body{
 .profile-friends-card {
   background: rgba(102, 126, 234, 0.08);
   border: 1px solid rgba(102, 126, 234, 0.2);
+  padding: 10px 18px;
+  border-radius: 14px;
+  min-width: 160px;
+  max-width: 260px;
+  width: fit-content;
+  box-shadow: 0 2px 8px rgba(102,126,234,0.06);
 }
 
 .friends-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  margin-bottom: 12px;
+  gap: 7px;
+  font-size: 1.04rem;
+  padding: 6px 0 2px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 7px;
 }
 
 .friends-header i {
-  font-size: 20px;
+  font-size: 1.1em;
+  margin-right: 3px;
   color: #667eea;
 }
 
@@ -4299,14 +4307,18 @@ body{
 }
 
 .friends-count-badge {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(90deg,#667eea,#764ba2);
   color: #fff;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 13px;
+  font-size: 0.95em;
   font-weight: 600;
+  border-radius: 10px;
+  padding: 1px 8px;
+  margin-left: 6px;
+  min-width: 18px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(102,126,234,0.07);
+  transition: background 0.2s, transform 0.2s ease;
   cursor: pointer;
-  transition: transform 0.2s ease;
 }
 
 .friends-count-badge:hover {
