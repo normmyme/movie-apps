@@ -668,6 +668,25 @@
       </div>
     </div>
 
+    <!-- Friends Section -->
+    <div class="profile-card profile-friends-card">
+      <div class="friends-header">
+        <i class="bx bxs-group"></i>
+        <span>Friends</span>
+        <span id="displayFriendsCount" class="friends-count-badge" onclick="showFriendsListModal()">0</span>
+      </div>
+      
+      <!-- Friend Requests in Profile -->
+      <div id="profileFriendRequests" class="profile-friend-requests hidden">
+        <div class="friend-requests-title">
+          <i class="bx bxs-bell"></i> Friend Requests
+        </div>
+        <div id="profileRequestsList" class="profile-requests-list">
+          <!-- Requests will be inserted here -->
+        </div>
+      </div>
+    </div>
+
     <!-- Achievements Section -->
     <div class="profile-card profile-achievements-card">
       <div class="achievements-header">
@@ -687,6 +706,24 @@
     </button>
   </div>
 </aside>
+
+<!-- FRIENDS LIST MODAL -->
+<div id="friendsListModal" class="modal hidden">
+  <div class="modal-card friends-modal-card">
+    <div class="modal-header">
+      <h3><i class="bx bxs-group"></i> My Friends</h3>
+      <button id="closeFriendsList" class="icon-x" type="button">
+        <i class="bx bx-x"></i>
+      </button>
+    </div>
+    <div class="friends-modal-list" id="profileFriendsModalList">
+      <div class="friends-empty">
+        <i class="bx bxs-user-x"></i>
+        <p>No friends yet</p>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- EDIT PROFILE MODAL -->
 <div id="editProfileModal" class="edit-modal hidden">
@@ -773,6 +810,7 @@
     </button>
     <button class="nav-item" data-nav="profile">
       <i class="bx bxs-user"></i>
+      <span id="friendRequestBadge" class="nav-badge hidden"></span>
     </button>
     <button class="nav-item" data-nav="logout">
       <i class="bx bx-log-out"></i>

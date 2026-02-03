@@ -4214,4 +4214,192 @@ body{
   font-weight: 600;
 }
 
+/* ===== FRIENDS IN PROFILE ===== */
+.profile-friends-card {
+  background: rgba(102, 126, 234, 0.08);
+  border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.friends-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 12px;
+}
+
+.friends-header i {
+  font-size: 20px;
+  color: #667eea;
+}
+
+.friends-header span:first-of-type {
+  flex: 1;
+  font-weight: 600;
+  color: #fff;
+}
+
+.friends-count-badge {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.friends-count-badge:hover {
+  transform: scale(1.1);
+}
+
+/* Friend Requests in Profile */
+.profile-friend-requests {
+  margin-top: 12px;
+}
+
+.friend-requests-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffc107;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.friend-requests-title i {
+  font-size: 18px;
+}
+
+.profile-requests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-request-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+}
+
+.profile-request-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-request-info {
+  flex: 1;
+}
+
+.profile-request-name {
+  font-weight: 600;
+  color: #fff;
+  font-size: 14px;
+}
+
+.profile-request-time {
+  font-size: 12px;
+  color: #888;
+}
+
+.profile-request-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.profile-request-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: transform 0.2s ease;
+}
+
+.profile-request-btn:hover {
+  transform: scale(1.1);
+}
+
+.profile-request-btn.accept {
+  background: linear-gradient(135deg, #00ff88, #00d9ff);
+  color: #1a1a2e;
+}
+
+.profile-request-btn.decline {
+  background: rgba(255,107,107,0.2);
+  color: #ff6b6b;
+}
+
+/* Friends Modal */
+.friends-modal-card {
+  max-height: 70vh;
+  width: 90%;
+  max-width: 400px;
+}
+
+.friends-modal-list {
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 16px 0;
+}
+
+.friend-modal-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.friend-modal-item:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.friend-modal-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.friend-modal-info {
+  flex: 1;
+}
+
+.friend-modal-name {
+  font-weight: 600;
+  color: #fff;
+}
+
+.friend-modal-status {
+  font-size: 12px;
+  color: #888;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.friend-modal-status.online {
+  color: #00ff88;
+}
+
+.friend-modal-status i {
+  font-size: 8px;
+}
+
 

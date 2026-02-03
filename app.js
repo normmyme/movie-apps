@@ -572,6 +572,10 @@ let friendsListeners = [];
 let currentInvite = null;
 let inviteTimeout = null;
 let gameInvitesListenerRef = null;
+let friendRequestsListenerRef = null;
+let friendsCountListenerRef = null;
+let cachedFriends = {};
+let cachedFriendRequests = {};
 
 // Setup game invites listener - called on login
 function setupGameInvitesListener() {
@@ -592,6 +596,191 @@ function setupGameInvitesListener() {
       showGameInvite(invite, snapshot.key);
     }
   });
+}
+
+// Setup friend requests badge listener - called on login
+function setupFriendRequestsBadgeListener() {
+  if (!currentFirebaseUser) return;
+  
+  const userId = currentFirebaseUser.uid;
+  
+  // Listen for friend requests (for badge)
+  if (friendRequestsListenerRef) friendRequestsListenerRef.off();
+  friendRequestsListenerRef = database.ref('friendRequests/' + userId);
+  friendRequestsListenerRef.on('value', (snapshot) => {
+    cachedFriendRequests = snapshot.val() || {};
+    const count = Object.keys(cachedFriendRequests).length;
+    updateFriendRequestBadge(count);
+    updateProfileFriendRequests();
+  });
+  
+  // Listen for friends count
+  if (friendsCountListenerRef) friendsCountListenerRef.off();
+  friendsCountListenerRef = database.ref('friends/' + userId);
+  friendsCountListenerRef.on('value', (snapshot) => {
+    cachedFriends = snapshot.val() || {};
+    const count = Object.keys(cachedFriends).length;
+    updateFriendsCount(count);
+  });
+}
+
+// Update friend request badge on profile icon
+function updateFriendRequestBadge(count) {
+  const badge = document.getElementById('friendRequestBadge');
+  if (badge) {
+    if (count > 0) {
+      badge.textContent = count > 9 ? '9+' : count;
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+    }
+  }
+}
+
+// Update friends count in profile
+function updateFriendsCount(count) {
+  const countEl = document.getElementById('displayFriendsCount');
+  if (countEl) {
+    countEl.textContent = count;
+  }
+}
+
+// Update profile friend requests section
+async function updateProfileFriendRequests() {
+  const container = document.getElementById('profileFriendRequests');
+  const list = document.getElementById('profileRequestsList');
+  if (!container || !list) return;
+  
+  const requestIds = Object.keys(cachedFriendRequests);
+  
+  if (requestIds.length === 0) {
+    container.classList.add('hidden');
+    return;
+  }
+  
+  container.classList.remove('hidden');
+  list.innerHTML = '';
+  
+  const defaultAvatar = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23667eea'/%3E%3Ctext x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-family='Arial'%3E👤%3C/text%3E%3C/svg%3E";
+  
+  for (const fromId of requestIds) {
+    const request = cachedFriendRequests[fromId];
+    
+    // Get user data
+    const userSnap = await database.ref('users/' + fromId).once('value');
+    const userData = userSnap.val();
+    
+    if (!userData) continue;
+    
+    const item = document.createElement('div');
+    item.className = 'profile-request-item';
+    item.innerHTML = `
+      <img src="${userData.avatarUrl || defaultAvatar}" class="profile-request-avatar" alt="Avatar">
+      <div class="profile-request-info">
+        <div class="profile-request-name">${escapeHtml(userData.nickname || userData.username || 'Player')}</div>
+        <div class="profile-request-time">${formatTimeAgo(request.timestamp)}</div>
+      </div>
+      <div class="profile-request-actions">
+        <button class="profile-request-btn accept" onclick="acceptFriendRequestFromProfile('${fromId}')">
+          <i class="bx bx-check"></i>
+        </button>
+        <button class="profile-request-btn decline" onclick="declineFriendRequestFromProfile('${fromId}')">
+          <i class="bx bx-x"></i>
+        </button>
+      </div>
+    `;
+    list.appendChild(item);
+  }
+}
+
+// Accept friend request from profile
+async function acceptFriendRequestFromProfile(fromId) {
+  await acceptFriendRequest(fromId);
+}
+
+// Decline friend request from profile
+async function declineFriendRequestFromProfile(fromId) {
+  if (!currentFirebaseUser) return;
+  try {
+    await database.ref('friendRequests/' + currentFirebaseUser.uid + '/' + fromId).remove();
+    toast('Request declined');
+  } catch (error) {
+    console.error('Error declining request:', error);
+  }
+}
+
+// Format time ago
+function formatTimeAgo(timestamp) {
+  if (!timestamp) return '';
+  const seconds = Math.floor((Date.now() - timestamp) / 1000);
+  if (seconds < 60) return 'just now';
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  return `${days}d ago`;
+}
+
+// Show friends list modal
+async function showFriendsListModal() {
+  const modal = document.getElementById('friendsListModal');
+  const list = document.getElementById('profileFriendsModalList');
+  if (!modal || !list) return;
+  
+  const friendIds = Object.keys(cachedFriends);
+  
+  if (friendIds.length === 0) {
+    list.innerHTML = `
+      <div class="friends-empty">
+        <i class="bx bxs-user-x"></i>
+        <p>No friends yet</p>
+      </div>
+    `;
+  } else {
+    list.innerHTML = '';
+    const defaultAvatar = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23667eea'/%3E%3Ctext x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-family='Arial'%3E👤%3C/text%3E%3C/svg%3E";
+    
+    for (const friendId of friendIds) {
+      // Get friend data
+      const [userSnap, presenceSnap] = await Promise.all([
+        database.ref('users/' + friendId).once('value'),
+        database.ref('presence/' + friendId).once('value')
+      ]);
+      
+      const userData = userSnap.val();
+      const isOnline = presenceSnap.exists();
+      
+      if (!userData) continue;
+      
+      const item = document.createElement('div');
+      item.className = 'friend-modal-item';
+      item.onclick = () => {
+        closeFriendsListModal();
+        openUserProfile(friendId);
+      };
+      
+      item.innerHTML = `
+        <img src="${userData.avatarUrl || defaultAvatar}" class="friend-modal-avatar" alt="Avatar">
+        <div class="friend-modal-info">
+          <div class="friend-modal-name">${escapeHtml(userData.nickname || userData.username || 'Player')}</div>
+          <div class="friend-modal-status ${isOnline ? 'online' : ''}">
+            <i class="bx bxs-circle"></i>
+            ${isOnline ? 'Online' : 'Offline'}
+          </div>
+        </div>
+      `;
+      list.appendChild(item);
+    }
+  }
+  
+  modal.classList.remove('hidden');
+}
+
+// Close friends list modal
+function closeFriendsListModal() {
+  const modal = document.getElementById('friendsListModal');
+  if (modal) modal.classList.add('hidden');
 }
 
 // Show friends screen
@@ -1428,6 +1617,9 @@ auth.onAuthStateChanged(async (user) => {
       
       // Setup game invites listener (important - listen from login!)
       setupGameInvitesListener();
+      
+      // Setup friend requests badge listener
+      setupFriendRequestsBadgeListener();
       
       // Initialize push notifications
       await initializeMessaging();
@@ -2633,6 +2825,12 @@ function wireEvents() {
   document.getElementById("closeSearchResults")?.addEventListener("click", closeSearchResults);
   document.getElementById("searchResultsModal")?.addEventListener("click", (e) => {
     if (e.target.id === 'searchResultsModal') closeSearchResults();
+  });
+  
+  // Friends list modal
+  document.getElementById("closeFriendsList")?.addEventListener("click", closeFriendsListModal);
+  document.getElementById("friendsListModal")?.addEventListener("click", (e) => {
+    if (e.target.id === 'friendsListModal') closeFriendsListModal();
   });
 
   // Game invites
