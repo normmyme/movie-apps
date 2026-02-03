@@ -2230,8 +2230,14 @@ body{
   gap: 10px;
 }
 
-.msg-own .msg-row {
-  flex-direction: row-reverse;
+/* Own message - align to right */
+.msg-own {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.msg-own .msg-content {
+  align-items: flex-end;
 }
 
 /* Avatar */
@@ -2319,10 +2325,10 @@ body{
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 16px 24px;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(20px);
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 8px 16px;
+  background: transparent;
+  border-top: none;
+  margin-bottom: 10px;
 }
 
 .chat-composer-input {
