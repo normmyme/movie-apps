@@ -2649,6 +2649,14 @@ const LEVELS = [
     icon: "🎲", 
     grad: "linear-gradient(90deg,#ffb703,#fb8500)", 
     desc: "Mixed questions from all categories." 
+  },
+  { 
+    id: "math", 
+    pill: "level 6", 
+    name: "Математика", 
+    icon: "🔢", 
+    grad: "linear-gradient(90deg,#ff6b6b,#feca57)", 
+    desc: "Простые арифметические задачи." 
   }
 ];
 
@@ -2664,8 +2672,11 @@ const ACHIEVEMENTS = [
 
 async function loadDB() {
   try {
-    const res = await fetch("data.json");
+    const res = await fetch("data.json", { cache: 'no-cache' });
     DB = await res.json();
+    console.log('DB loaded, keys:', Object.keys(DB));
+    console.log('DB math length:', DB.math ? DB.math.length : 'undefined');
+    console.log('DB actors_photo length:', DB.actors_photo ? DB.actors_photo.length : 'undefined');
   } catch (err) {
     console.error("Failed to load data.json:", err);
     DB = {};
@@ -2734,7 +2745,9 @@ function toast(msg) {
 
 // ===== QUIZ LOGIC =====
 function startQuiz() {
+  clearInterval(quiz.timer);
   const pool = DB[currentCategory] || [];
+  console.log('Starting quiz for', currentCategory, 'pool length', pool.length);
   if (!pool.length) {
     toast("No questions in this category");
     return;
@@ -2770,6 +2783,7 @@ function nextQuestion() {
   }
 
   currentQ = quiz.pool[quiz.qIndex];
+  console.log('Next question', quiz.qIndex, currentQ.q);
   quiz.qIndex++;
   quiz.timeLeft = 15;
   quiz.locked = false;
@@ -3132,6 +3146,7 @@ function renderHome() {
     `;
     
     el.onclick = () => {
+      console.log('level selected:', lv.id);
       selectedLevel = lv;
       document.getElementById("levelIllus").textContent = lv.icon;
       document.getElementById("levelPill").textContent = lv.pill;
@@ -3202,6 +3217,7 @@ function wireEvents() {
   
   // Navigation
   document.getElementById("startGame")?.addEventListener("click", () => {
+    console.log('startGame clicked, selectedLevel:', selectedLevel);
     if (selectedLevel) {
       currentCategory = selectedLevel.id;
       startQuiz();
@@ -3265,6 +3281,8 @@ function wireEvents() {
   document.getElementById("cancelWaiting")?.addEventListener("click", cancelWaiting);
   
   document.getElementById("backToHome")?.addEventListener("click", () => {
+    clearInterval(quiz.timer);
+    selectedLevel = null;
     showOnly(homeScreen);
     renderHome();
   });

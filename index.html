@@ -12,7 +12,7 @@
   
   <link rel="stylesheet" href="style.css">
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-  <meta name="theme-color" content="#3f75ff" />
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.gstatic.com https://unpkg.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
   
   <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -24,39 +24,13 @@
 <body>
   <!-- LOADER -->
   <div id="loaderScreen" class="loader-overlay">
-    <!-- Анимированный фон с падающими элементами -->
+    <!-- Белый фон -->
     <div class="loader-bg">
-      <div class="falling-item item1">🎥</div>
-      <div class="falling-item item2">🍿</div>
-      <div class="falling-item item3">🎬</div>
-      <div class="falling-item item4">⭐</div>
-      <div class="falling-item item5">🎭</div>
     </div>
     
     <!-- Центральная карточка -->
     <div class="loader-card">
-      <div class="card-content">
-        <div class="logo-container">
-          <div class="logo-glow"></div>
-          <img src="images/icons/logo-512.png" alt="Movie Quiz Logo" class="logo-image">
-        </div>
-        
-        <div class="reel-container">
-          <div class="film-reel-3d">
-            <div class="reel-front"></div>
-            <div class="reel-side reel-side1"></div>
-            <div class="reel-side reel-side2"></div>
-            <div class="reel-center-3d"></div>
-          </div>
-        </div>
-        
-        <div class="loader-text-container">
-          <div id="loaderText" class="loader-text">Movie Quiz загружается...</div>
-          <div class="progress-bar">
-            <div class="progress-fill"></div>
-          </div>
-        </div>
-      </div>
+      <div class="loader"></div>
     </div>
   </div>
 
