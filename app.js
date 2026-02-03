@@ -1160,6 +1160,12 @@ function setMode(mode) {
 
 // ===== NAVIGATION HANDLERS =====
 function runNavAction(to) {
+  // Check if user is authenticated for protected actions
+  if (!currentFirebaseUser && to !== "logout") {
+    toast("Please login or register first");
+    return;
+  }
+  
   switch (to) {
     case "home":
       showOnly(homeScreen);
