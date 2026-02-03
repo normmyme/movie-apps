@@ -224,12 +224,12 @@ function displayChatMessage(message) {
         <p class="message-text">${escapeHtml(message.text)}</p>
         <span class="message-time">${time}</span>
       </div>
-      <img class="chat-avatar" src="${avatarSrc}" alt="avatar">
+      <img class="chat-avatar" src="${avatarSrc}" alt="avatar" data-user-id="${message.userId}">
     `;
   } else {
     // Сообщение собеседника - аватарка слева
     messageDiv.innerHTML = `
-      <img class="chat-avatar" src="${avatarSrc}" alt="avatar">
+      <img class="chat-avatar" src="${avatarSrc}" alt="avatar" data-user-id="${message.userId}">
       <div class="message-content">
         <div class="message-sender">${escapeHtml(message.username)}</div>
         <div class="message-bubble">
@@ -238,6 +238,13 @@ function displayChatMessage(message) {
         </div>
       </div>
     `;
+  }
+  
+  // Add click handler for avatar
+  const avatar = messageDiv.querySelector('.chat-avatar');
+  if (avatar) {
+    avatar.style.cursor = 'pointer';
+    avatar.addEventListener('click', () => openUserProfile(message.userId));
   }
   
   messagesContainer.appendChild(messageDiv);
@@ -362,6 +369,125 @@ function hideChatBadge() {
   const badge = document.getElementById('chatBadge');
   if (badge) {
     badge.classList.add('hidden');
+  }
+}
+
+// ===== USER PROFILE MODAL =====
+async function openUserProfile(userId) {
+  if (!userId) return;
+  
+  const modal = document.getElementById('userProfileModal');
+  if (!modal) return;
+  
+  try {
+    // Load user data from Firebase
+    const snapshot = await database.ref('users/' + userId).once('value');
+    const userData = snapshot.val();
+    
+    if (!userData) {
+      toast('User not found');
+      return;
+    }
+    
+    // Default avatar
+    const defaultAvatar = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23667eea'/%3E%3Ctext x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-family='Arial'%3E👤%3C/text%3E%3C/svg%3E";
+    
+    // Fill modal with user data
+    document.getElementById('userProfileAvatar').src = userData.avatarUrl || defaultAvatar;
+    document.getElementById('userProfileName').textContent = userData.nickname || userData.username || 'Anonymous';
+    
+    // Format join date
+    const joinDate = userData.createdAt ? new Date(userData.createdAt) : new Date();
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    document.getElementById('userProfileJoined').textContent = `Member since ${monthNames[joinDate.getMonth()]} ${joinDate.getFullYear()}`;
+    
+    // Stats
+    document.getElementById('userProfileGames').textContent = userData.gamesPlayed || 0;
+    document.getElementById('userProfileStreak').textContent = userData.bestStreak || 0;
+    document.getElementById('userProfileScore').textContent = userData.totalScore || 0;
+    
+    // Online status
+    const statusEl = document.getElementById('userProfileStatus');
+    const presenceSnapshot = await database.ref('presence/' + userId).once('value');
+    const isOnline = presenceSnapshot.exists() && presenceSnapshot.val()?.online;
+    statusEl.className = 'user-profile-status ' + (isOnline ? 'online' : 'offline');
+    statusEl.title = isOnline ? 'Online' : 'Offline';
+    
+    // Build achievements
+    const achList = document.getElementById('userProfileAchList');
+    achList.innerHTML = '';
+    
+    const userAchievements = [
+      { 
+        id: 'first_game', 
+        name: 'First Game', 
+        icon: '🎮', 
+        desc: 'Played first quiz',
+        unlocked: (userData.gamesPlayed || 0) >= 1 
+      },
+      { 
+        id: 'streak_5', 
+        name: 'Hot Streak', 
+        icon: '🔥', 
+        desc: '5 correct in a row',
+        unlocked: (userData.bestStreak || 0) >= 5 
+      },
+      { 
+        id: 'streak_10', 
+        name: 'Unstoppable', 
+        icon: '⚡', 
+        desc: '10 correct in a row',
+        unlocked: (userData.bestStreak || 0) >= 10 
+      },
+      { 
+        id: 'games_10', 
+        name: 'Dedicated', 
+        icon: '🏆', 
+        desc: 'Played 10 games',
+        unlocked: (userData.gamesPlayed || 0) >= 10 
+      },
+      { 
+        id: 'score_100', 
+        name: 'Century', 
+        icon: '💯', 
+        desc: '100+ total score',
+        unlocked: (userData.totalScore || 0) >= 100 
+      },
+      { 
+        id: 'veteran', 
+        name: 'Veteran', 
+        icon: '👑', 
+        desc: '50 games played',
+        unlocked: (userData.gamesPlayed || 0) >= 50 
+      }
+    ];
+    
+    userAchievements.forEach(ach => {
+      const achEl = document.createElement('div');
+      achEl.className = `user-ach-item ${ach.unlocked ? 'unlocked' : 'locked'}`;
+      achEl.innerHTML = `
+        <span class="user-ach-icon">${ach.unlocked ? ach.icon : '🔒'}</span>
+        <div class="user-ach-info">
+          <span class="user-ach-name">${ach.name}</span>
+          <span class="user-ach-desc">${ach.desc}</span>
+        </div>
+      `;
+      achList.appendChild(achEl);
+    });
+    
+    // Show modal
+    modal.classList.remove('hidden');
+    
+  } catch (error) {
+    console.error('Error loading user profile:', error);
+    toast('Failed to load profile');
+  }
+}
+
+function closeUserProfileModal() {
+  const modal = document.getElementById('userProfileModal');
+  if (modal) {
+    modal.classList.add('hidden');
   }
 }
 
@@ -917,6 +1043,12 @@ function wireEvents() {
   });
   
   document.getElementById("clearChat")?.addEventListener("click", clearChatMessages);
+  
+  // User Profile Modal
+  document.getElementById("closeUserProfile")?.addEventListener("click", closeUserProfileModal);
+  document.getElementById("userProfileModal")?.addEventListener("click", (e) => {
+    if (e.target.id === 'userProfileModal') closeUserProfileModal();
+  });
   
   document.getElementById("quitQuiz")?.addEventListener("click", () => {
     if (confirm("Quit this game?")) {

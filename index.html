@@ -270,6 +270,55 @@
     </div>
   </section>
 
+  <!-- USER PROFILE MODAL -->
+  <div id="userProfileModal" class="user-profile-modal hidden">
+    <div class="user-profile-card">
+      <button id="closeUserProfile" class="icon-x user-profile-close">
+        <i class="bx bx-x"></i>
+      </button>
+      
+      <div class="user-profile-header">
+        <div class="user-profile-avatar-wrapper">
+          <img id="userProfileAvatar" src="" alt="Avatar">
+          <div class="user-profile-status" id="userProfileStatus"></div>
+        </div>
+        <h2 id="userProfileName">Username</h2>
+        <p id="userProfileJoined" class="user-profile-joined">Member since 2024</p>
+      </div>
+      
+      <div class="user-profile-stats">
+        <div class="user-stat">
+          <i class="bx bxs-trophy"></i>
+          <div class="stat-info">
+            <span id="userProfileGames" class="stat-value">0</span>
+            <span class="stat-label">Games</span>
+          </div>
+        </div>
+        <div class="user-stat">
+          <i class="bx bxs-flame"></i>
+          <div class="stat-info">
+            <span id="userProfileStreak" class="stat-value">0</span>
+            <span class="stat-label">Best Streak</span>
+          </div>
+        </div>
+        <div class="user-stat">
+          <i class="bx bxs-star"></i>
+          <div class="stat-info">
+            <span id="userProfileScore" class="stat-value">0</span>
+            <span class="stat-label">Total Score</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="user-profile-achievements">
+        <h3><i class="bx bxs-medal"></i> Achievements</h3>
+        <div id="userProfileAchList" class="user-ach-list">
+          <!-- Achievements will be loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- PROFILE -->
  <div id="profileOverlay" class="overlay hidden"></div>
 <aside id="profileSidePanel" class="side-panel">
