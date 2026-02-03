@@ -1485,6 +1485,149 @@ body{
   background: #f8fafc;
 }
 
+.edit-profile-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.edit-profile-btn i {
+  font-size: 18px;
+}
+
+/* Edit Profile Modal */
+.edit-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.edit-modal.hidden {
+  display: none;
+}
+
+.edit-modal-content {
+  background: #fff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 400px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.edit-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  border-bottom: 1px solid #f1f3f8;
+}
+
+.edit-modal-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.edit-modal-header .icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: #f1f3f8;
+  color: #666;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.edit-modal-header .icon-btn:hover {
+  background: #e4e7ed;
+  color: #333;
+}
+
+.edit-modal-body {
+  padding: 20px;
+}
+
+.edit-modal-body .field {
+  margin-bottom: 16px;
+}
+
+.edit-modal-body .field-row {
+  margin-bottom: 16px;
+}
+
+.edit-modal-body .field-row .field {
+  margin-bottom: 0;
+}
+
+.edit-modal-footer {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px 20px;
+  border-top: 1px solid #f1f3f8;
+}
+
+.edit-modal-footer .btn2 {
+  flex: 1;
+  margin: 0;
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: #64748b;
+}
+
+.btn-secondary:hover {
+  background: #cbd5e1;
+}
+
+.profile-edit-card .field {
+  margin-bottom: 12px;
+}
+
+.profile-edit-card .input {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+}
+
+.profile-edit-card .input input {
+  background: transparent;
+}
+
+.profile-edit-card .btn2 {
+  margin-top: 8px;
+}
+
 .edit-header {
   display: flex;
   align-items: center;

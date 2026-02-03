@@ -184,7 +184,34 @@ function startChatMessageListener() {
   }, 500);
 }
 
-function displayChatMessage(message) {
+// Cache for user data to avoid repeated database calls
+const userDataCache = {};
+
+async function getUserData(userId) {
+  // Check cache first
+  if (userDataCache[userId]) {
+    return userDataCache[userId];
+  }
+  
+  try {
+    const snapshot = await database.ref('users/' + userId).once('value');
+    const userData = snapshot.val();
+    if (userData) {
+      userDataCache[userId] = userData;
+    }
+    return userData;
+  } catch (error) {
+    console.error('Error fetching user data:', error);
+    return null;
+  }
+}
+
+// Clear cache for a specific user (call after profile update)
+function clearUserCache(userId) {
+  delete userDataCache[userId];
+}
+
+async function displayChatMessage(message) {
   const messagesContainer = document.getElementById('chatMessages');
   if (!messagesContainer) {
     console.log('No messages container found');
@@ -206,6 +233,11 @@ function displayChatMessage(message) {
     return; // Message already displayed
   }
   
+  // Fetch current user data for this message's author
+  const userData = await getUserData(message.userId);
+  const displayName = userData?.nickname || userData?.username || message.username || 'Anonymous';
+  const avatarUrl = userData?.avatarUrl || message.avatarUrl;
+  
   const messageDiv = document.createElement('div');
   const isOwn = message.userId === currentFirebaseUser?.uid;
   messageDiv.className = `chat-msg ${isOwn ? 'msg-own' : 'msg-other'}`;
@@ -219,11 +251,11 @@ function displayChatMessage(message) {
   
   // Default avatar SVG
   const defaultAvatar = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23667eea'/%3E%3Ctext x='20' y='26' text-anchor='middle' fill='white' font-size='16' font-family='Arial'%3E👤%3C/text%3E%3C/svg%3E";
-  const avatarSrc = message.avatarUrl || defaultAvatar;
+  const avatarSrc = avatarUrl || defaultAvatar;
   
   // Message status indicator (only for own messages)
   const statusIndicator = isOwn ? getStatusIndicator(message) : '';
-  const senderName = escapeHtml(message.username || 'Anonymous');
+  const senderName = escapeHtml(displayName);
   
   if (isOwn) {
     // My message - right side
@@ -280,9 +312,12 @@ async function sendChatMessage(text) {
   }
   
   try {
+    // Use nickname if available, fallback to username
+    const displayName = currentUserData?.nickname || currentUserData?.username || 'Anonymous';
+    
     const messageData = {
       text: text.trim(),
-      username: currentUserData?.username || 'Anonymous',
+      username: displayName,
       userId: currentFirebaseUser.uid,
       avatarUrl: currentUserData?.avatarUrl || null,
       timestamp: Date.now(),
@@ -1007,21 +1042,65 @@ function closeProfile() {
 }
 
 async function saveProfile() {
-  if (!currentFirebaseUser || !currentUserData) return;
+  if (!currentFirebaseUser || !currentUserData) {
+    toast("Please login first");
+    return;
+  }
   
-  const inp = document.getElementById("nicknameInput");
-  if (inp && inp.value.trim()) {
+  const firstName = document.getElementById("editFirstName")?.value.trim();
+  const lastName = document.getElementById("editLastName")?.value.trim();
+  const nickname = document.getElementById("editNickname")?.value.trim();
+  const country = document.getElementById("editCountry")?.value;
+  
+  if (!nickname) {
+    toast("Please enter a nickname");
+    return;
+  }
+  
+  try {
     await database.ref('users/' + currentFirebaseUser.uid).update({
-      nickname: inp.value.trim()
+      firstName: firstName || '',
+      lastName: lastName || '',
+      nickname: nickname,
+      country: country || currentUserData.country
     });
     
     const snapshot = await database.ref('users/' + currentFirebaseUser.uid).once('value');
     currentUserData = snapshot.val();
+    
+    // Clear user cache so chat shows updated data
+    clearUserCache(currentFirebaseUser.uid);
+    
+    toast("Profile Saved!");
+    closeEditProfileModal();
+    openProfile(); // Refresh profile view
+  } catch (error) {
+    toast("Error saving profile");
+    console.error(error);
   }
+}
+
+function openEditProfileModal() {
+  const modal = document.getElementById("editProfileModal");
+  if (!modal || !currentUserData) return;
   
-  toast("Profile Saved!");
-  closeProfile();
-  renderHome();
+  // Fill form with current data
+  const firstName = document.getElementById("editFirstName");
+  const lastName = document.getElementById("editLastName");
+  const nickname = document.getElementById("editNickname");
+  const country = document.getElementById("editCountry");
+  
+  if (firstName) firstName.value = currentUserData.firstName || '';
+  if (lastName) lastName.value = currentUserData.lastName || '';
+  if (nickname) nickname.value = currentUserData.nickname || currentUserData.username || '';
+  if (country) country.value = currentUserData.country || '';
+  
+  modal.classList.remove("hidden");
+}
+
+function closeEditProfileModal() {
+  const modal = document.getElementById("editProfileModal");
+  if (modal) modal.classList.add("hidden");
 }
 
 async function onAvatarPicked(file) {
@@ -1040,6 +1119,9 @@ async function onAvatarPicked(file) {
     
     const snapshot = await database.ref('users/' + currentFirebaseUser.uid).once('value');
     currentUserData = snapshot.val();
+    
+    // Clear user cache so chat shows updated avatar
+    clearUserCache(currentFirebaseUser.uid);
   };
   reader.readAsDataURL(file);
 }
@@ -1185,7 +1267,15 @@ function wireEvents() {
   // Profile
   document.getElementById("closeProfile")?.addEventListener("click", closeProfile);
   if (profileOverlay) profileOverlay.addEventListener("click", closeProfile);
-  document.getElementById("saveProfile")?.addEventListener("click", saveProfile);
+  
+  // Edit Profile Modal
+  document.getElementById("openEditProfile")?.addEventListener("click", openEditProfileModal);
+  document.getElementById("closeEditProfile")?.addEventListener("click", closeEditProfileModal);
+  document.getElementById("cancelEditProfile")?.addEventListener("click", closeEditProfileModal);
+  document.getElementById("saveEditProfile")?.addEventListener("click", saveProfile);
+  document.getElementById("editProfileModal")?.addEventListener("click", (e) => {
+    if (e.target.id === 'editProfileModal') closeEditProfileModal();
+  });
   
   const avatarInp = document.getElementById("avatarInput");
   if (avatarInp) {
