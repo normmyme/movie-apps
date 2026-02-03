@@ -233,36 +233,39 @@
 
   <!-- CHAT SCREEN -->
   <section id="chatScreen" class="screen hidden">
-    <div class="phone blue">
-      <header class="chat-top">
-        <button id="backFromChat" class="icon-x" type="button">
-          <i class="bx bx-arrow-back"></i>
+    <div class="phone chat-phone">
+      <header class="chat-header-new">
+        <button id="backFromChat" class="chat-back-btn" type="button">
+          <i class="bx bx-chevron-left"></i>
         </button>
 
-        <div class="chat-title">
-          <div class="chat-h1">Global Chat</div>
-          <div class="chat-sub" id="onlineCount">0 online</div>
+        <div class="chat-header-info">
+          <div class="chat-header-title">Global Chat</div>
+          <div class="chat-header-status" id="onlineCount">0 online</div>
         </div>
 
-        <button id="clearChat" class="icon-x" type="button" title="Clear chat">
+        <button id="clearChat" class="chat-action-btn" type="button" title="Clear chat">
           <i class="bx bx-trash"></i>
         </button>
       </header>
 
-      <div class="chat-messages" id="chatMessages">
+      <div class="chat-messages-new" id="chatMessages">
         <!-- Messages will be added here -->
       </div>
 
-      <div class="chat-input-wrapper">
-        <div class="chat-input-container">
-          <input 
-            type="text" 
-            id="chatInput" 
-            class="chat-input" 
-            placeholder="Type a message..."
-            maxlength="500"
-          />
-          <button id="sendMessage" class="chat-send-btn">
+      <div class="chat-composer">
+        <input 
+          type="text" 
+          id="chatInput" 
+          class="chat-composer-input" 
+          placeholder="Type your message..."
+          maxlength="500"
+        />
+        <div class="chat-composer-actions">
+          <button class="chat-emoji-btn" type="button">
+            <i class="bx bx-smile"></i>
+          </button>
+          <button id="sendMessage" class="chat-send-btn-new">
             <i class="bx bxs-send"></i>
           </button>
         </div>

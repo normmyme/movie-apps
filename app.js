@@ -205,12 +205,13 @@ function displayChatMessage(message) {
   
   const messageDiv = document.createElement('div');
   const isOwn = message.userId === currentFirebaseUser?.uid;
-  messageDiv.className = `chat-message ${isOwn ? 'own' : 'other'}`;
+  messageDiv.className = `chat-msg ${isOwn ? 'msg-own' : 'msg-other'}`;
   messageDiv.setAttribute('data-message-id', messageId);
   
   const time = new Date(message.timestamp).toLocaleTimeString('en-US', { 
-    hour: '2-digit', 
-    minute: '2-digit' 
+    hour: 'numeric', 
+    minute: '2-digit',
+    hour12: true
   });
   
   // Default avatar SVG
@@ -219,35 +220,45 @@ function displayChatMessage(message) {
   
   // Message status indicator (only for own messages)
   const statusIndicator = isOwn ? getStatusIndicator(message) : '';
+  const senderName = escapeHtml(message.username || 'Anonymous');
   
   if (isOwn) {
-    // Моё сообщение - аватарка справа
+    // My message - right side
     messageDiv.innerHTML = `
-      <div class="message-bubble">
-        <p class="message-text">${escapeHtml(message.text)}</p>
-        <div class="message-meta">
-          <span class="message-time">${time}</span>
-          ${statusIndicator}
+      <div class="msg-row">
+        <div class="msg-content">
+          <div class="msg-name msg-name-right">${senderName}</div>
+          <div class="msg-bubble msg-bubble-own">
+            <p>${escapeHtml(message.text)}</p>
+          </div>
+          <div class="msg-meta msg-meta-right">
+            ${statusIndicator}
+            <span class="msg-time">${time}</span>
+          </div>
         </div>
+        <img class="msg-avatar" src="${avatarSrc}" alt="" data-user-id="${message.userId}">
       </div>
-      <img class="chat-avatar" src="${avatarSrc}" alt="avatar" data-user-id="${message.userId}">
     `;
   } else {
-    // Сообщение собеседника - аватарка слева
+    // Other's message - left side
     messageDiv.innerHTML = `
-      <img class="chat-avatar" src="${avatarSrc}" alt="avatar" data-user-id="${message.userId}">
-      <div class="message-content">
-        <div class="message-sender">${escapeHtml(message.username)}</div>
-        <div class="message-bubble">
-          <p class="message-text">${escapeHtml(message.text)}</p>
-          <span class="message-time">${time}</span>
+      <div class="msg-row">
+        <img class="msg-avatar" src="${avatarSrc}" alt="" data-user-id="${message.userId}">
+        <div class="msg-content">
+          <div class="msg-name">${senderName}</div>
+          <div class="msg-bubble msg-bubble-other">
+            <p>${escapeHtml(message.text)}</p>
+          </div>
+          <div class="msg-meta">
+            <span class="msg-time">${time}</span>
+          </div>
         </div>
       </div>
     `;
   }
   
   // Add click handler for avatar
-  const avatar = messageDiv.querySelector('.chat-avatar');
+  const avatar = messageDiv.querySelector('.msg-avatar');
   if (avatar) {
     avatar.style.cursor = 'pointer';
     avatar.addEventListener('click', () => openUserProfile(message.userId));
