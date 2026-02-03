@@ -1,4 +1,16 @@
 // ===== FIREBASE CONFIGURATION =====
+// ===== LOADER CONTROL =====
+function showLoader() {
+  const loader = document.getElementById('loaderScreen');
+  if (loader) loader.style.display = 'flex';
+}
+function hideLoader() {
+  const loader = document.getElementById('loaderScreen');
+  if (loader) loader.style.display = 'none';
+}
+
+// Показать loader сразу при запуске
+showLoader();
 const firebaseConfig = {
   apiKey: "AIzaSyBioRAij6OlwcL1Uz1UYQnvoFtAs_g4lLw",
   authDomain: "movie-quiz-c7919.firebaseapp.com",
@@ -2011,42 +2023,30 @@ auth.onAuthStateChanged(async (user) => {
   console.log('Auth state changed. User:', user);
   if (user) {
     currentFirebaseUser = user;
-    
-    // Load user data
     try {
       const snapshot = await database.ref('users/' + user.uid).once('value');
       currentUserData = snapshot.val();
       console.log('User data loaded:', currentUserData);
-      
-      // Setup presence
       setupUserPresence(user.uid);
-      
-      // Setup chat listeners
       setupChatListeners();
-      
-      // Setup game invites listener (important - listen from login!)
       setupGameInvitesListener();
-      
-      // Setup friend requests badge listener
       setupFriendRequestsBadgeListener();
-      
-      // Initialize push notifications
       await initializeMessaging();
       await requestNotificationPermission();
       setupForegroundMessaging();
-      
-      // Render home screen
       showOnly(homeScreen);
       renderHome();
     } catch (error) {
       console.error('Error loading user data:', error);
       alert('Failed to load user data: ' + error.message);
     }
+    hideLoader();
   } else {
     console.log('User not authenticated, showing auth screen');
     currentFirebaseUser = null;
     currentUserData = null;
     showOnly(authScreen);
+    hideLoader();
   }
 });
 
