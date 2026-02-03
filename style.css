@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
-
 /* Loader styles */
 .loader-overlay {
   position: fixed;
@@ -14,74 +12,205 @@
   z-index: 9999;
   transition: opacity 0.4s;
 }
-.loader-spinner {
+/* Новый loader с анимированным фоном и 3D-карточкой */
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f3460 50%, #1a1a2e 75%, #16213e 100%);
+  background-size: 400% 400%;
+  animation: bg-shift 8s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.4s;
+  overflow: hidden;
+}
+
+@keyframes bg-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Анимированный фон с падающими элементами */
+.loader-bg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+.falling-item {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.6;
+  animation: fall 6s linear infinite;
+}
+
+.falling-item.item1 { left: 10%; animation-delay: 0s; }
+.falling-item.item2 { left: 30%; animation-delay: 1.5s; }
+.falling-item.item3 { left: 50%; animation-delay: 3s; }
+.falling-item.item4 { left: 70%; animation-delay: 4.5s; }
+.falling-item.item5 { left: 90%; animation-delay: 6s; }
+
+@keyframes fall {
+  0% { top: -10%; transform: rotate(0deg) scale(1); }
+  100% { top: 110%; transform: rotate(360deg) scale(0.8); }
+}
+
+/* Центральная карточка */
+.loader-card {
+  position: relative;
+  width: 320px;
+  height: 400px;
+  perspective: 1000px;
+}
+
+.card-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  justify-content: center;
+  padding: 30px;
+  animation: card-appear 1s ease-out;
 }
-.loader-logo img {
+
+@keyframes card-appear {
+  0% { transform: scale(0.8) rotateY(-20deg); opacity: 0; }
+  100% { transform: scale(1) rotateY(0deg); opacity: 1; }
+}
+
+/* Логотип с свечением */
+.logo-container {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.logo-glow {
+  position: absolute;
+  top: -10px; left: -10px;
+  width: 84px; height: 84px;
+  background: radial-gradient(circle, rgba(63,117,255,0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: glow-pulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.2); opacity: 0.3; }
+}
+
+.logo-image {
+  position: relative;
+  width: 64px; height: 64px;
   border-radius: 16px;
   box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  z-index: 1;
 }
-.loader-animation {
-  display: flex;
-  gap: 10px;
-  margin-top: 8px;
+
+/* 3D кинолента */
+.reel-container {
+  margin: 20px 0;
 }
-.loader-animation .dot {
-  width: 14px;
-  height: 14px;
+
+.film-reel-3d {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  transform-style: preserve-3d;
+  animation: reel-rotate 3s linear infinite;
+}
+
+@keyframes reel-rotate {
+  100% { transform: rotateY(360deg); }
+}
+
+.reel-front {
+  position: absolute;
+  width: 80px; height: 80px;
+  background: radial-gradient(circle at 60% 40%, #fff 60%, #e0e0e0 100%);
   border-radius: 50%;
-  background: #fff;
-  opacity: 0.7;
-  animation: loader-bounce 1.2s infinite ease-in-out;
+  border: 4px solid #3f75ff;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.18);
 }
-.loader-animation .dot:nth-child(2) {
-  animation-delay: 0.2s;
-}
-.loader-animation .dot:nth-child(3) {
-  animation-delay: 0.4s;
-}
-@keyframes loader-bounce {
-  0%, 80%, 100% { transform: scale(0.8); opacity: 0.7; }
-  40% { transform: scale(1.2); opacity: 1; }
-}
-.loader-text {
-  color: #fff;
-  font-size: 1.2rem;
-  letter-spacing: 2px;
-  font-weight: 500;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.12);
-}
-.loader-subtext {
-  color: #fff;
-  font-size: 0.9rem;
+
+.reel-side {
+  position: absolute;
+  width: 80px; height: 80px;
+  background: #3f75ff;
+  border-radius: 50%;
   opacity: 0.8;
-  margin-top: -10px;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.12);
 }
-.loader-movie-icons {
-  display: flex;
-  gap: 15px;
+
+.reel-side1 {
+  transform: rotateY(90deg) translateZ(40px);
+}
+
+.reel-side2 {
+  transform: rotateY(-90deg) translateZ(40px);
+}
+
+.reel-center-3d {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 20px; height: 20px;
+  background: #8b5cff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 3px #fff, 0 2px 8px rgba(0,0,0,0.10);
+}
+
+/* Текст и прогресс-бар */
+.loader-text-container {
+  text-align: center;
   margin-top: 20px;
 }
-.loader-movie-icons i {
-  font-size: 2rem;
-  color: #fff;
-  opacity: 0.6;
-  animation: icon-float 2s infinite ease-in-out;
+
+.loader-text {
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  animation: text-fade 0.5s ease-in-out;
 }
-.loader-movie-icons i:nth-child(2) {
-  animation-delay: 0.5s;
+
+@keyframes text-fade {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
-.loader-movie-icons i:nth-child(3) {
-  animation-delay: 1s;
+
+.progress-bar {
+  width: 200px;
+  height: 4px;
+  background: #e0e0e0;
+  border-radius: 2px;
+  overflow: hidden;
 }
-@keyframes icon-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3f75ff, #8b5cff);
+  border-radius: 2px;
+  animation: progress-fill 2s ease-in-out infinite;
 }
+
+@keyframes progress-fill {
+  0% { width: 0%; }
+  50% { width: 70%; }
+  100% { width: 100%; }
+}
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
 /* ===== DISABLE ALL ZOOM ===== */
 * {
@@ -4305,27 +4434,19 @@ body{
 .profile-friends-card {
   background: rgba(102, 126, 234, 0.08);
   border: 1px solid rgba(102, 126, 234, 0.2);
-  padding: 10px 18px;
-  border-radius: 14px;
-  min-width: 160px;
-  max-width: 260px;
-  width: fit-content;
-  box-shadow: 0 2px 8px rgba(102,126,234,0.06);
 }
 
 .friends-header {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 1.04rem;
-  padding: 6px 0 2px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  margin-bottom: 7px;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 12px;
 }
 
 .friends-header i {
-  font-size: 1.1em;
-  margin-right: 3px;
+  font-size: 20px;
   color: #667eea;
 }
 
@@ -4336,18 +4457,14 @@ body{
 }
 
 .friends-count-badge {
-  background: linear-gradient(90deg,#667eea,#764ba2);
+  background: linear-gradient(135deg, #667eea, #764ba2);
   color: #fff;
-  font-size: 0.95em;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
   font-weight: 600;
-  border-radius: 10px;
-  padding: 1px 8px;
-  margin-left: 6px;
-  min-width: 18px;
-  text-align: center;
-  box-shadow: 0 1px 4px rgba(102,126,234,0.07);
-  transition: background 0.2s, transform 0.2s ease;
   cursor: pointer;
+  transition: transform 0.2s ease;
 }
 
 .friends-count-badge:hover {
@@ -5026,75 +5143,6 @@ body{
 .no-questions p {
   margin: 0;
   font-size: 14px;
-}
-
-/* Message Options Menu */
-.message-options {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 10000;
-  pointer-events: none;
-}
-
-.options-backdrop {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.3);
-  backdrop-filter: blur(4px);
-  pointer-events: auto;
-}
-
-.options-menu {
-  position: absolute;
-  background: rgba(255,255,255,0.1);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 16px;
-  padding: 8px;
-  min-width: 200px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-  pointer-events: auto;
-  z-index: 10001;
-}
-
-.option-btn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 12px 16px;
-  background: none;
-  border: none;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 500;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.option-btn:hover {
-  background: rgba(255,255,255,0.1);
-}
-
-.option-btn i {
-  font-size: 16px;
-}
-
-.delete-for-me {
-  color: #fff;
-  font-weight: normal;
-}
-
-.delete-for-all {
-  color: #fff;
-  font-weight: bold;
 }
 
 

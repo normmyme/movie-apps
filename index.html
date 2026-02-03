@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-eval' https://www.gstatic.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; img-src 'self' data: https:; connect-src 'self' https: wss:;">
   <title>Movie Quiz</title>
 
   <!-- Favicon & PWA -->
@@ -25,21 +24,38 @@
 <body>
   <!-- LOADER -->
   <div id="loaderScreen" class="loader-overlay">
-    <div class="loader-spinner">
-      <div class="loader-logo">
-        <img src="images/icons/logo.png" alt="Logo" width="64" height="64" />
-      </div>
-      <div class="loader-animation">
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-      </div>
-      <div class="loader-text">Loading Movie Quiz...</div>
-      <div class="loader-subtext">Get ready for the challenge!</div>
-      <div class="loader-movie-icons">
-        <i class="bx bx-film"></i>
-        <i class="bx bx-camera-movie"></i>
-        <i class="bx bx-movie-play"></i>
+    <!-- Анимированный фон с падающими элементами -->
+    <div class="loader-bg">
+      <div class="falling-item item1">🎥</div>
+      <div class="falling-item item2">🍿</div>
+      <div class="falling-item item3">🎬</div>
+      <div class="falling-item item4">⭐</div>
+      <div class="falling-item item5">🎭</div>
+    </div>
+    
+    <!-- Центральная карточка -->
+    <div class="loader-card">
+      <div class="card-content">
+        <div class="logo-container">
+          <div class="logo-glow"></div>
+          <img src="images/icons/logo-512.png" alt="Movie Quiz Logo" class="logo-image">
+        </div>
+        
+        <div class="reel-container">
+          <div class="film-reel-3d">
+            <div class="reel-front"></div>
+            <div class="reel-side reel-side1"></div>
+            <div class="reel-side reel-side2"></div>
+            <div class="reel-center-3d"></div>
+          </div>
+        </div>
+        
+        <div class="loader-text-container">
+          <div id="loaderText" class="loader-text">Movie Quiz загружается...</div>
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
