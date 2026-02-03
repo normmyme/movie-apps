@@ -2650,14 +2650,14 @@ const LEVELS = [
     grad: "linear-gradient(90deg,#ffb703,#fb8500)", 
     desc: "Mixed questions from all categories." 
   },
-  { 
-    id: "math", 
-    pill: "level 6", 
-    name: "Математика", 
-    icon: "🔢", 
-    grad: "linear-gradient(90deg,#ff6b6b,#feca57)", 
-    desc: "Простые арифметические задачи." 
-  }
+  // { 
+  //   id: "math", 
+  //   pill: "level 6", 
+  //   name: "Математика", 
+  //   icon: "🔢", 
+  //   grad: "linear-gradient(90deg,#ff6b6b,#feca57)", 
+  //   desc: "Простые арифметические задачи." 
+  // }
 ];
 
 const ACHIEVEMENTS = [
