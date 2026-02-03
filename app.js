@@ -474,6 +474,36 @@ function showOnly(section) {
   if (section) {
     section.classList.remove("hidden");
     console.log('Section', section.id, 'is now visible');
+    updateNavigation(section.id);
+  }
+}
+
+function updateNavigation(screenId) {
+  const navItems = document.querySelectorAll('.nav-item');
+  
+  let targetIndex = -1;
+  
+  // Определяем индекс кнопки для активации
+  switch(screenId) {
+    case 'homeScreen':
+    case 'levelScreen':
+    case 'quizScreen':
+      targetIndex = 0; // home
+      break;
+    case 'leaderboardScreen':
+      targetIndex = 1; // achievements
+      break;
+    case 'chatScreen':
+      targetIndex = 2; // chat
+      break;
+    case 'profileSidePanel':
+      targetIndex = 3; // profile
+      break;
+  }
+  
+  // Используем экспортированную функцию setActive из fluid nav
+  if (targetIndex >= 0 && navSetActive) {
+    navSetActive(targetIndex, false);
   }
 }
 
@@ -707,6 +737,9 @@ function closeProfile() {
   setTimeout(() => {
     if (profileOverlay) profileOverlay.classList.add("hidden");
   }, 400);
+  
+  // Update navigation back to home
+  updateNavigation('homeScreen');
 }
 
 async function saveProfile() {
@@ -1048,6 +1081,8 @@ document.getElementById("factModal")?.addEventListener("click", (e) => {
 });
 
 // ===== FLUID NAV =====
+let navSetActive = null; // Export setActive function
+
 (function initFluidNav(){
   const nav = document.getElementById("navGlass") || document.querySelector(".nav-glass");
   const indicator = document.getElementById("navIndicator");
@@ -1076,6 +1111,9 @@ document.getElementById("factModal")?.addEventListener("click", (e) => {
       runNavAction(to);
     }
   }
+  
+  // Export setActive for external use
+  navSetActive = setActive;
 
   function nearestIndexFromClientX(clientX){
     const navRect = nav.getBoundingClientRect();
