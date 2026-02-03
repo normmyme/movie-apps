@@ -51,10 +51,25 @@
     <form id="registerForm" class="auth-form hidden">
       <h1>Create account</h1>
 
+      <div class="field-row">
+        <label class="field field-half">
+          <span>First Name</span>
+          <div class="input">
+            <input id="regFirstName" type="text" placeholder="John" required />
+          </div>
+        </label>
+        <label class="field field-half">
+          <span>Last Name</span>
+          <div class="input">
+            <input id="regLastName" type="text" placeholder="Doe" required />
+          </div>
+        </label>
+      </div>
+
       <label class="field">
-        <span>Username</span>
+        <span>Nickname</span>
         <div class="input">
-          <input id="regUsername" type="text" placeholder="Username" required />
+          <input id="regUsername" type="text" placeholder="coolplayer123" required />
           <i class="bx bxs-user"></i>
         </div>
       </label>
@@ -93,6 +108,29 @@
             <option value="KZ">🇰🇿 Kazakhstan</option>
             <option value="KG">🇰🇬 Kyrgyzstan</option>
             <option value="PL">🇵🇱 Poland</option>
+            <option value="KR">🇰🇷 South Korea</option>
+            <option value="ES">🇪🇸 Spain</option>
+            <option value="TR">🇹🇷 Turkey</option>
+            <option value="UA">🇺🇦 Ukraine</option>
+            <option value="GB">🇬🇧 United Kingdom</option>
+            <option value="US">🇺🇸 United States</option>
+            <option value="UZ">🇺🇿 Uzbekistan</option>
+          </select>
+          <i class="bx bxs-flag-alt"></i>
+        </div>
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <div class="input">
+          <input id="regPassword" type="password" placeholder="Password (min 6 chars)" required />
+          <i class="bx bxs-lock-alt"></i>
+        </div>
+      </label>
+
+      <button class="btn2" type="submit">Register</button>
+      <p class="hint">Your data will be synced across devices</p>
+    </form>
             <option value="KR">🇰🇷 South Korea</option>
             <option value="ES">🇪🇸 Spain</option>
             <option value="TR">🇹🇷 Turkey</option>
@@ -356,7 +394,8 @@
       <button id="closeProfile" class="icon-btn close-panel"><i class="bx bx-x"></i></button>
     </div>
 
-    <div class="profile-main">
+    <!-- Profile Header Card -->
+    <div class="profile-card profile-header-card">
       <div class="avatar-wrapper">
         <img id="profileAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23667eea'/%3E%3Ctext x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-family='Arial'%3E👤%3C/text%3E%3C/svg%3E" alt="Avatar">
         <label class="change-avatar">
@@ -364,19 +403,70 @@
           <input id="avatarInput" type="file" accept="image/*">
         </label>
       </div>
-      
-      <div class="nickname-row">
-        <span id="displayCountryFlag" class="country-flag"></span>
-        <h3 id="displayNickname">Guest</h3>
+      <div class="profile-header-info">
+        <h3 id="displayFullName">Guest</h3>
+        <p class="profile-nickname">@<span id="displayNickname">guest</span></p>
+        <div class="profile-country-row">
+          <span id="displayCountryFlag" class="country-flag"></span>
+          <span id="displayCountryName" class="country-name"></span>
+        </div>
       </div>
-      <p class="best-streak">Best Streak: <span id="displayBestStreak">0</span></p>
     </div>
 
-    <div class="profile-settings">
+    <!-- Info Cards -->
+    <div class="profile-info-grid">
+      <div class="profile-info-card">
+        <i class="bx bxs-cake"></i>
+        <div class="info-card-content">
+          <span class="info-label">Birthday</span>
+          <span id="displayBirthday" class="info-value">-</span>
+        </div>
+      </div>
+      <div class="profile-info-card">
+        <i class="bx bxs-flame"></i>
+        <div class="info-card-content">
+          <span class="info-label">Best Streak</span>
+          <span id="displayBestStreak" class="info-value">0</span>
+        </div>
+      </div>
+      <div class="profile-info-card">
+        <i class="bx bxs-star"></i>
+        <div class="info-card-content">
+          <span class="info-label">Total Score</span>
+          <span id="displayTotalScore" class="info-value">0</span>
+        </div>
+      </div>
+      <div class="profile-info-card">
+        <i class="bx bxs-joystick"></i>
+        <div class="info-card-content">
+          <span class="info-label">Games Played</span>
+          <span id="displayGamesPlayed" class="info-value">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Achievements Section -->
+    <div class="profile-card profile-achievements-card">
+      <div class="achievements-header">
+        <i class="bx bxs-trophy"></i>
+        <span>Achievements</span>
+        <span id="displayAchievementsCount" class="achievements-count">0/0</span>
+      </div>
+      <div id="profileAchievementsList" class="profile-achievements-list">
+        <!-- Achievement badges will be inserted here -->
+      </div>
+    </div>
+
+    <!-- Edit Section -->
+    <div class="profile-card profile-edit-card">
+      <div class="edit-header">
+        <i class="bx bxs-edit"></i>
+        <span>Edit Profile</span>
+      </div>
       <label class="field">
-        <span>Edit Nickname</span>
+        <span>Nickname</span>
         <div class="input">
-          <input id="nicknameInput" type="text" placeholder="Your name...">
+          <input id="nicknameInput" type="text" placeholder="Your nickname...">
         </div>
       </label>
       <button id="saveProfile" class="btn2">Save Changes</button>

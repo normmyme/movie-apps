@@ -23,7 +23,7 @@ let onlineUsersRef = null;
 let userPresenceRef = null;
 
 // ===== FIREBASE AUTH FUNCTIONS =====
-async function registerWithFirebase(email, password, username, birthdate, country) {
+async function registerWithFirebase(email, password, username, birthdate, country, firstName, lastName) {
   try {
     const userCredential = await auth.createUserWithEmailAndPassword(email, password);
     const user = userCredential.user;
@@ -31,6 +31,8 @@ async function registerWithFirebase(email, password, username, birthdate, countr
     // Save user data to database
     await database.ref('users/' + user.uid).set({
       username: username,
+      firstName: firstName || '',
+      lastName: lastName || '',
       email: email,
       birthdate: birthdate,
       country: country || '',
@@ -917,27 +919,76 @@ function buildAchievements() {
 }
 
 // ===== COUNTRY FLAGS =====
+const countryNames = {
+  'US': 'United States', 'GB': 'United Kingdom', 'DE': 'Germany', 'FR': 'France',
+  'IT': 'Italy', 'ES': 'Spain', 'JP': 'Japan', 'KR': 'South Korea', 'CN': 'China',
+  'BR': 'Brazil', 'IN': 'India', 'AU': 'Australia', 'CA': 'Canada', 'UA': 'Ukraine',
+  'PL': 'Poland', 'TR': 'Turkey', 'KZ': 'Kazakhstan', 'BY': 'Belarus', 'UZ': 'Uzbekistan', 'KG': 'Kyrgyzstan'
+};
+
 function getCountryFlag(countryCode) {
   if (!countryCode) return '';
   // Use flagcdn.com for real flag images
   return `<img src="https://flagcdn.com/w40/${countryCode.toLowerCase()}.png" alt="${countryCode}" class="country-flag-img">`;
 }
 
+function getCountryName(countryCode) {
+  return countryNames[countryCode] || countryCode;
+}
+
+function formatBirthday(dateStr) {
+  if (!dateStr) return '-';
+  const date = new Date(dateStr);
+  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
 // ===== PROFILE =====
 function openProfile() {
   if (!currentUserData) return;
   
+  // Get elements
+  const fullName = document.getElementById("displayFullName");
   const nickname = document.getElementById("displayNickname");
+  const countryFlag = document.getElementById("displayCountryFlag");
+  const countryName = document.getElementById("displayCountryName");
+  const birthday = document.getElementById("displayBirthday");
   const streak = document.getElementById("displayBestStreak");
+  const totalScore = document.getElementById("displayTotalScore");
+  const gamesPlayed = document.getElementById("displayGamesPlayed");
   const nicknameInput = document.getElementById("nicknameInput");
   const avatar = document.getElementById("profileAvatar");
-  const countryFlag = document.getElementById("displayCountryFlag");
+  const achievementsCount = document.getElementById("displayAchievementsCount");
+  const achievementsList = document.getElementById("profileAchievementsList");
   
-  if (nickname) nickname.textContent = currentUserData.nickname || currentUserData.username;
-  if (streak) streak.textContent = currentUserData.bestStreak || 0;
-  if (nicknameInput) nicknameInput.value = currentUserData.nickname || currentUserData.username;
-  if (avatar && currentUserData.avatarUrl) avatar.src = currentUserData.avatarUrl;
+  // Set values
+  const firstName = currentUserData.firstName || '';
+  const lastName = currentUserData.lastName || '';
+  if (fullName) fullName.textContent = `${firstName} ${lastName}`.trim() || currentUserData.nickname || 'Guest';
+  if (nickname) nickname.textContent = currentUserData.nickname || currentUserData.username || 'guest';
   if (countryFlag) countryFlag.innerHTML = getCountryFlag(currentUserData.country);
+  if (countryName) countryName.textContent = getCountryName(currentUserData.country);
+  if (birthday) birthday.textContent = formatBirthday(currentUserData.birthdate);
+  if (streak) streak.textContent = currentUserData.bestStreak || 0;
+  if (totalScore) totalScore.textContent = currentUserData.totalScore || 0;
+  if (gamesPlayed) gamesPlayed.textContent = currentUserData.gamesPlayed || 0;
+  if (nicknameInput) nicknameInput.value = currentUserData.nickname || currentUserData.username || '';
+  if (avatar && currentUserData.avatarUrl) avatar.src = currentUserData.avatarUrl;
+  
+  // Build achievements list
+  if (achievementsList && typeof ACHIEVEMENTS !== 'undefined') {
+    achievementsList.innerHTML = '';
+    let unlocked = 0;
+    ACHIEVEMENTS.forEach(ach => {
+      const isUnlocked = ach.check(currentUserData);
+      if (isUnlocked) unlocked++;
+      const badge = document.createElement('div');
+      badge.className = `achievement-badge ${isUnlocked ? 'unlocked' : ''}`;
+      badge.title = ach.name;
+      badge.textContent = ach.icon;
+      achievementsList.appendChild(badge);
+    });
+    if (achievementsCount) achievementsCount.textContent = `${unlocked}/${ACHIEVEMENTS.length}`;
+  }
   
   if (profileOverlay) profileOverlay.classList.remove("hidden");
   setTimeout(() => {
@@ -1055,6 +1106,8 @@ function wireEvents() {
   
   document.getElementById("registerForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const firstName = document.getElementById("regFirstName").value;
+    const lastName = document.getElementById("regLastName").value;
     const username = document.getElementById("regUsername").value;
     const email = document.getElementById("regEmail").value;
     const birth = document.getElementById("regBirth").value;
@@ -1062,7 +1115,7 @@ function wireEvents() {
     const password = document.getElementById("regPassword").value;
     
     try {
-      await registerWithFirebase(email, password, username, birth, country);
+      await registerWithFirebase(email, password, username, birth, country, firstName, lastName);
     } catch (err) {
       alert(err.message);
     }
