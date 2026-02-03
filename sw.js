@@ -103,7 +103,11 @@ self.addEventListener('notificationclick', (event) => {
         // If app is open, focus it
         for (const client of clientList) {
           if (client.url.includes('index.html') && 'focus' in client) {
-            client.postMessage({ type: 'openChat' });
+            try {
+              client.postMessage({ type: 'openChat' });
+            } catch (e) {
+              console.warn('Failed to post message to client:', e);
+            }
             return client.focus();
           }
         }

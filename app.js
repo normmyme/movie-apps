@@ -1844,8 +1844,13 @@ async function initializeMessaging() {
       return false;
     }
     
-    // Register service worker
-    const registration = await navigator.serviceWorker.register('/sw.js');
+    // Register main service worker (sw.js) with relative path for compatibility
+    let swPath = '/sw.js';
+    if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      // Use relative path for Live Server or subfolders
+      swPath = 'sw.js';
+    }
+    const registration = await navigator.serviceWorker.register(swPath);
     console.log('Service Worker registered:', registration);
     
     // Initialize Firebase Messaging
@@ -2250,6 +2255,28 @@ async function displayChatMessage(message) {
   if (avatar) {
     avatar.style.cursor = 'pointer';
     avatar.addEventListener('click', () => openUserProfile(message.userId));
+  }
+  
+  // Add long press handler for own messages
+  if (isOwn) {
+    let pressTimer;
+    const startPress = () => {
+      pressTimer = setTimeout(() => {
+        showMessageOptions(message, messageDiv);
+      }, 500); // 500ms for long press
+    };
+    const cancelPress = () => {
+      clearTimeout(pressTimer);
+    };
+    
+    messageDiv.addEventListener('mousedown', startPress);
+    messageDiv.addEventListener('mouseup', cancelPress);
+    messageDiv.addEventListener('mouseleave', cancelPress);
+    
+    // For touch devices
+    messageDiv.addEventListener('touchstart', startPress);
+    messageDiv.addEventListener('touchend', cancelPress);
+    messageDiv.addEventListener('touchcancel', cancelPress);
   }
   
   messagesContainer.appendChild(messageDiv);
@@ -3599,10 +3626,70 @@ document.addEventListener("click", (e) => {
   ripple.addEventListener("animationend", () => ripple.remove());
 });
 
-// ===== INITIALIZATION =====
-let selectedLevel = null;
+// ===== MESSAGE DELETE FUNCTIONS =====
+function showMessageOptions(message, messageDiv) {
+  // Remove existing options
+  const existingOptions = document.querySelector('.message-options');
+  if (existingOptions) existingOptions.remove();
+  
+  const optionsDiv = document.createElement('div');
+  optionsDiv.className = 'message-options';
+  optionsDiv.innerHTML = `
+    <div class="options-backdrop" onclick="hideMessageOptions()"></div>
+    <div class="options-menu">
+      <button class="option-btn delete-for-me" onclick="deleteMessageForMe('${message.userId}-${message.timestamp}')">
+        <i class="bx bx-user-x"></i> Delete for me
+      </button>
+      <button class="option-btn delete-for-all" onclick="deleteMessageForAll('${message.userId}-${message.timestamp}')">
+        <i class="bx bx-trash"></i> Delete for everyone
+      </button>
+    </div>
+  `;
+  
+  document.body.appendChild(optionsDiv);
+  
+  // Position near the message
+  const rect = messageDiv.getBoundingClientRect();
+  const menu = optionsDiv.querySelector('.options-menu');
+  menu.style.position = 'fixed';
+  menu.style.left = rect.left + 'px';
+  menu.style.top = (rect.top - 10) + 'px';
+}
 
-document.addEventListener('DOMContentLoaded', async () => {
-  await loadDB();
-  wireEvents();
-});
+function hideMessageOptions() {
+  const options = document.querySelector('.message-options');
+  if (options) options.remove();
+}
+
+async function deleteMessageForMe(messageKey) {
+  // For simplicity, just hide the message locally
+  const messageDiv = document.querySelector(`[data-message-id="msg-${messageKey}"]`);
+  if (messageDiv) {
+    messageDiv.style.display = 'none';
+  }
+  hideMessageOptions();
+  toast('Message deleted for you');
+}
+
+async function deleteMessageForAll(messageKey) {
+  try {
+    // Find the message in Firebase by iterating (since we don't have direct key)
+    const messagesRef = database.ref('chat/messages');
+    const snapshot = await messagesRef.once('value');
+    const messages = snapshot.val();
+    
+    for (const key in messages) {
+      const msg = messages[key];
+      if (`${msg.userId}-${msg.timestamp}` === messageKey) {
+        await messagesRef.child(key).remove();
+        break;
+      }
+    }
+    
+    hideMessageOptions();
+    toast('Message deleted for everyone');
+  } catch (error) {
+    console.error('Error deleting message:', error);
+    toast('Failed to delete message');
+  }
+}

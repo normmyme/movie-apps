@@ -1,16 +1,9 @@
-# 🚀 Quick Deploy Guide
-
-## Быстрый деплой на GitHub Pages
-
-### Если у вас уже есть репозиторий:
-
 ```bash
-# 1. Склонируйте репозиторий (если еще не сделали)
+# 1. Клон репозиторий
 git clone https://github.com/lillymollybaby/movie-quiz.git
 cd movie-quiz
 
-# 2. Скопируйте новые файлы в репозиторий
-# Замените эти файлы:
+# 2. Скопированные новые файлы в репозиторий
 cp /path/to/outputs/index.html .
 cp /path/to/outputs/app.js .
 cp /path/to/outputs/style.css .
@@ -18,13 +11,13 @@ cp /path/to/outputs/data.json .
 cp /path/to/outputs/manifest.json .
 cp /path/to/outputs/sw.js .
 
-# Добавьте новые файлы:
+# Новые файлы:
 cp /path/to/outputs/README.md .
 cp /path/to/outputs/SETUP-INSTRUCTIONS.md .
 cp /path/to/outputs/CHANGELOG.md .
 cp /path/to/outputs/firebase-database-rules.json .
 
-# 3. Закоммитьте изменения
+# 3. Закоммитеть изменения
 git add .
 git commit -m "Added Firebase Auth and Chat feature"
 git push origin main
@@ -32,7 +25,7 @@ git push origin main
 
 ---
 
-## ⚙️ Firebase Console - Быстрые ссылки
+## Firebase Console - Быстрые ссылки
 
 ### Ваш проект:
 https://console.firebase.google.com/project/movie-quiz-c7919
@@ -128,7 +121,7 @@ https://console.firebase.google.com/project/movie-quiz-c7919
 
 ---
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### "Permission denied" в консоли
 ```
@@ -157,7 +150,7 @@ https://console.firebase.google.com/project/movie-quiz-c7919
 
 ---
 
-## 📊 Мониторинг
+## Мониторинг
 
 ### Firebase Usage:
 - **Authentication:** Проверьте количество пользователей
@@ -171,15 +164,10 @@ https://console.firebase.google.com/project/movie-quiz-c7919
 
 ---
 
-## 🎯 Следующие шаги
+## Следующие шаги
 
 1. **Настройте Firebase** (5 минут)
 2. **Задеплойте код** (2 минуты)
 3. **Протестируйте** (5 минут)
 4. **Поделитесь с друзьями** ссылкой
 5. **Наслаждайтесь** общением в чате! 🎉
-
----
-
-**Готово!** 
-Теперь у вас полноценный квиз с чатом и облачной синхронизацией! 🚀

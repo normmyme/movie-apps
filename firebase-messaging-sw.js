@@ -1,15 +1,16 @@
 // Firebase Messaging Service Worker
-importScripts('https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js');
-importScripts('https://www.gstatic.com/firebasejs/9.22.0/firebase-messaging-compat.js');
+importScripts('https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js');
+importScripts('https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js');
 
 firebase.initializeApp({
-  apiKey: "AIzaSyCQoSxwsoskZSL3d-7QprIGSPSWLakc4Bw",
+  apiKey: "AIzaSyBioRAij6OlwcL1Uz1UYQnvoFtAs_g4lLw",
   authDomain: "movie-quiz-c7919.firebaseapp.com",
-  databaseURL: "https://movie-quiz-c7919-default-rtdb.firebaseio.com",
+  databaseURL: "https://movie-quiz-c7919-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "movie-quiz-c7919",
   storageBucket: "movie-quiz-c7919.firebasestorage.app",
-  messagingSenderId: "367422043293",
-  appId: "1:367422043293:web:1abc5a6260d096a28c7074"
+  messagingSenderId: "927652239463",
+  appId: "1:927652239463:web:5600357409449920245cc2",
+  measurementId: "G-PK1N7DPY85"
 });
 
 const messaging = firebase.messaging();
