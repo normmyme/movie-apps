@@ -1,10 +1,12 @@
 {
   "rules": {
     "users": {
+      ".read": "auth != null",
       "$uid": {
         ".read": true,
         ".write": "$uid === auth.uid"
-      }
+      },
+      ".indexOn": ["nickname", "username"]
     },
     "chat": {
       "messages": {
@@ -17,9 +19,48 @@
       }
     },
     "presence": {
+      ".read": "auth != null",
       "$uid": {
         ".read": true,
         ".write": "$uid === auth.uid"
+      }
+    },
+    "friends": {
+      "$uid": {
+        ".read": "auth != null && ($uid === auth.uid || root.child('friends').child(auth.uid).child($uid).exists())",
+        ".write": "auth != null && ($uid === auth.uid || root.child('friends').child($uid).child(auth.uid).exists())",
+        "$friendId": {
+          ".read": "auth != null",
+          ".write": "auth != null && ($uid === auth.uid || $friendId === auth.uid)"
+        }
+      }
+    },
+    "friendRequests": {
+      "$uid": {
+        ".read": "auth != null && $uid === auth.uid",
+        ".write": "auth != null",
+        "$fromId": {
+          ".read": "auth != null && ($uid === auth.uid || $fromId === auth.uid)",
+          ".write": "auth != null && ($fromId === auth.uid || $uid === auth.uid)"
+        }
+      }
+    },
+    "gameInvites": {
+      "$uid": {
+        ".read": "auth != null && $uid === auth.uid",
+        ".write": "auth != null",
+        "$inviteId": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        }
+      }
+    },
+    "multiplayerRooms": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null"
       }
     }
   }

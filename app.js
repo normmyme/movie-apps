@@ -1795,8 +1795,12 @@ function hideChatBadge() {
 }
 
 // ===== USER PROFILE MODAL =====
+let currentViewedUserId = null; // Store current viewed user ID
+
 async function openUserProfile(userId) {
   if (!userId) return;
+  
+  currentViewedUserId = userId; // Save for buttons
   
   const modal = document.getElementById('userProfileModal');
   if (!modal) return;
