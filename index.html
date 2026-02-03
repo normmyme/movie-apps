@@ -8,6 +8,11 @@
   <link rel="stylesheet" href="style.css">
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
   <meta name="theme-color" content="#3f75ff" />
+  
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 </head>
 
 <body>
@@ -24,10 +29,10 @@
       <h1>Welcome back</h1>
 
       <label class="field">
-        <span>Username</span>
+        <span>Email</span>
         <div class="input">
-          <input id="loginUsername" type="text" placeholder="Username" required />
-          <i class="bx bxs-user"></i>
+          <input id="loginEmail" type="email" placeholder="your@email.com" required />
+          <i class="bx bxs-envelope"></i>
         </div>
       </label>
 
@@ -40,14 +45,6 @@
       </label>
 
       <button class="btn2" type="submit">Login</button>
-
-      <div class="users">
-        <div class="users-head">
-          <h3>Users</h3>
-          <button id="resetAllBtn" type="button" class="btn2 danger">Reset ALL</button>
-        </div>
-        <div id="userList" class="user-list"></div>
-      </div>
     </form>
 
     <!-- REGISTER -->
@@ -63,6 +60,14 @@
       </label>
 
       <label class="field">
+        <span>Email</span>
+        <div class="input">
+          <input id="regEmail" type="email" placeholder="your@email.com" required />
+          <i class="bx bxs-envelope"></i>
+        </div>
+      </label>
+
+      <label class="field">
         <span>Birth date</span>
         <div class="input">
           <input id="regBirth" type="date" required />
@@ -73,24 +78,24 @@
       <label class="field">
         <span>Password</span>
         <div class="input">
-          <input id="regPassword" type="password" placeholder="Password" required />
+          <input id="regPassword" type="password" placeholder="Password (min 6 chars)" required />
           <i class="bx bxs-lock-alt"></i>
         </div>
       </label>
 
       <button class="btn2" type="submit">Register</button>
-      <p class="hint">Local on this device only.</p>
+      <p class="hint">Your data will be synced across devices</p>
     </form>
   </div>
 </section>
 
 
-  <!-- HOME (левый экран на рефе) -->
+  <!-- HOME -->
   <section id="homeScreen" class="screen hidden">
     <div class="phone">
       <header class="topbar">
         <div>
-          <h2 class="title">Let’s Play</h2>
+          <h2 class="title">Let's Play</h2>
           <p class="sub">Be the first!</p>
         </div>
       </header>
@@ -99,7 +104,7 @@
     </div>
   </section>
 
-  <!-- LEVEL (центр на рефе) -->
+  <!-- LEVEL -->
   <section id="levelScreen" class="screen hidden">
     <div class="phone blue">
       <header class="level-top">
@@ -126,7 +131,7 @@
     </div>
   </section>
 
-  <!-- QUIZ (правый экран на рефе) -->
+  <!-- QUIZ -->
   <section id="quizScreen" class="screen hidden">
   <div class="phone blue">
     <header class="quiz-top">
@@ -171,8 +176,8 @@
       <div class="answers" id="answers"></div>
 
       <div id="inputAnswerBlock" class="manual-wrap hidden">
-        <div class="input"><input id="manualAnswer" type="text" placeholder="Введите имя..."></div>
-        <button id="submitManual" class="btn2">Ответить</button>
+        <div class="input"><input id="manualAnswer" type="text" placeholder="Enter name..."></div>
+        <button id="submitManual" class="btn2">Submit</button>
       </div>
 
       <div class="toast hidden" id="toast"></div>
@@ -188,11 +193,13 @@
           <i class="bx bx-x"></i>
         </button>
       </div>
-      <p id="factBody" class="fact-body">В разработке</p>
+      <p id="factBody" class="fact-body">In development</p>
     </div>
   </div>
 
 </section>
+
+<!-- ACHIEVEMENTS -->
 <section id="leaderboardScreen" class="screen hidden">
   <div class="phone blue">
     <header class="ach-top">
@@ -223,7 +230,45 @@
     <div class="ach-list" id="achList"></div>
   </div>
 </section>
-  <!-- PROFILE (минимально) -->
+
+  <!-- CHAT SCREEN -->
+  <section id="chatScreen" class="screen hidden">
+    <div class="phone blue">
+      <header class="chat-top">
+        <button id="backFromChat" class="icon-x" type="button">
+          <i class="bx bx-arrow-back"></i>
+        </button>
+
+        <div class="chat-title">
+          <div class="chat-h1">Global Chat</div>
+          <div class="chat-sub" id="onlineCount">0 online</div>
+        </div>
+
+        <div style="width:40px"></div>
+      </header>
+
+      <div class="chat-messages" id="chatMessages">
+        <!-- Messages will be added here -->
+      </div>
+
+      <div class="chat-input-wrapper">
+        <div class="chat-input-container">
+          <input 
+            type="text" 
+            id="chatInput" 
+            class="chat-input" 
+            placeholder="Type a message..."
+            maxlength="500"
+          />
+          <button id="sendMessage" class="chat-send-btn">
+            <i class="bx bxs-send"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
  <div id="profileOverlay" class="overlay hidden"></div>
 <aside id="profileSidePanel" class="side-panel">
   <div class="panel-content">
@@ -265,6 +310,9 @@
     </button>
     <button class="nav-item" data-nav="achievements">
       <i class="bx bxs-trophy"></i>
+    </button>
+    <button class="nav-item" data-nav="chat">
+      <i class="bx bxs-message-rounded-dots"></i>
     </button>
     <button class="nav-item" data-nav="profile">
       <i class="bx bxs-user"></i>

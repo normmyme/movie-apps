@@ -1,4 +1,882 @@
-// ===== Fluid draggable bottom nav =====
+// ===== FIREBASE CONFIGURATION =====
+const firebaseConfig = {
+  apiKey: "AIzaSyBioRAij6OlwcL1Uz1UYQnvoFtAs_g4lLw",
+  authDomain: "movie-quiz-c7919.firebaseapp.com",
+  databaseURL: "https://movie-quiz-c7919-default-rtdb.firebaseio.com",
+  projectId: "movie-quiz-c7919",
+  storageBucket: "movie-quiz-c7919.firebasestorage.app",
+  messagingSenderId: "927652239463",
+  appId: "1:927652239463:web:5600357409449920245cc2",
+  measurementId: "G-PK1N7DPY85"
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const database = firebase.database();
+
+// ===== GLOBAL STATE =====
+let currentFirebaseUser = null;
+let currentUserData = null;
+let chatMessagesRef = null;
+let onlineUsersRef = null;
+let userPresenceRef = null;
+
+// ===== FIREBASE AUTH FUNCTIONS =====
+async function registerWithFirebase(email, password, username, birthdate) {
+  try {
+    const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+    const user = userCredential.user;
+    
+    // Save user data to database
+    await database.ref('users/' + user.uid).set({
+      username: username,
+      email: email,
+      birthdate: birthdate,
+      createdAt: Date.now(),
+      nickname: username,
+      bestStreak: 0,
+      totalScore: 0,
+      gamesPlayed: 0,
+      avatarUrl: null
+    });
+    
+    return user;
+  } catch (error) {
+    throw new Error(error.message);
+  }
+}
+
+async function loginWithFirebase(email, password) {
+  try {
+    const userCredential = await auth.signInWithEmailAndPassword(email, password);
+    return userCredential.user;
+  } catch (error) {
+    throw new Error(error.message);
+  }
+}
+
+async function logoutFromFirebase() {
+  try {
+    // Remove presence
+    if (userPresenceRef) {
+      await userPresenceRef.remove();
+    }
+    await auth.signOut();
+  } catch (error) {
+    console.error('Logout error:', error);
+  }
+}
+
+// Listen for auth state changes
+auth.onAuthStateChanged(async (user) => {
+  if (user) {
+    currentFirebaseUser = user;
+    
+    // Load user data
+    const snapshot = await database.ref('users/' + user.uid).once('value');
+    currentUserData = snapshot.val();
+    
+    // Setup presence
+    setupUserPresence(user.uid);
+    
+    // Setup chat listeners
+    setupChatListeners();
+    
+    // Render home screen
+    showOnly(homeScreen);
+    renderHome();
+  } else {
+    currentFirebaseUser = null;
+    currentUserData = null;
+    showOnly(authScreen);
+  }
+});
+
+// ===== PRESENCE SYSTEM =====
+function setupUserPresence(userId) {
+  // Reference to this user's presence
+  userPresenceRef = database.ref('presence/' + userId);
+  
+  // Set up connection monitoring
+  const connectedRef = database.ref('.info/connected');
+  connectedRef.on('value', (snapshot) => {
+    if (snapshot.val() === true) {
+      // When connected, set user as online
+      userPresenceRef.set({
+        online: true,
+        username: currentUserData?.username || 'Anonymous',
+        lastSeen: Date.now()
+      });
+      
+      // Remove presence when disconnected
+      userPresenceRef.onDisconnect().remove();
+    }
+  });
+}
+
+// ===== CHAT FUNCTIONS =====
+function setupChatListeners() {
+  chatMessagesRef = database.ref('chat/messages').limitToLast(50);
+  onlineUsersRef = database.ref('presence');
+  
+  // Listen for new messages
+  chatMessagesRef.on('child_added', (snapshot) => {
+    const message = snapshot.val();
+    displayChatMessage(message);
+  });
+  
+  // Update online count
+  onlineUsersRef.on('value', (snapshot) => {
+    const count = snapshot.numChildren();
+    const countEl = document.getElementById('onlineCount');
+    if (countEl) {
+      countEl.textContent = count + ' online';
+    }
+  });
+}
+
+function displayChatMessage(message) {
+  const messagesContainer = document.getElementById('chatMessages');
+  if (!messagesContainer) return;
+  
+  // Remove empty state if exists
+  const emptyState = messagesContainer.querySelector('.chat-empty');
+  if (emptyState) {
+    emptyState.remove();
+  }
+  
+  const messageDiv = document.createElement('div');
+  const isOwn = message.userId === currentFirebaseUser?.uid;
+  messageDiv.className = `chat-message ${isOwn ? 'own' : 'other'}`;
+  
+  const time = new Date(message.timestamp).toLocaleTimeString('en-US', { 
+    hour: '2-digit', 
+    minute: '2-digit' 
+  });
+  
+  messageDiv.innerHTML = `
+    ${!isOwn ? `<div class="message-sender">${escapeHtml(message.username)}</div>` : ''}
+    <div class="message-bubble">
+      <p class="message-text">${escapeHtml(message.text)}</p>
+      <span class="message-time">${time}</span>
+    </div>
+  `;
+  
+  messagesContainer.appendChild(messageDiv);
+  messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+async function sendChatMessage(text) {
+  if (!text.trim() || !currentFirebaseUser) return;
+  
+  try {
+    await database.ref('chat/messages').push({
+      text: text.trim(),
+      username: currentUserData?.username || 'Anonymous',
+      userId: currentFirebaseUser.uid,
+      timestamp: Date.now()
+    });
+  } catch (error) {
+    console.error('Error sending message:', error);
+    toast('Failed to send message');
+  }
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function showChatScreen() {
+  showOnly(chatScreen);
+  
+  // Clear and setup messages
+  const messagesContainer = document.getElementById('chatMessages');
+  if (messagesContainer) {
+    messagesContainer.innerHTML = `
+      <div class="chat-empty">
+        <i class="bx bxs-message-rounded-dots"></i>
+        <p>No messages yet<br>Be the first to say hi!</p>
+      </div>
+    `;
+  }
+  
+  // Input field
+  const chatInput = document.getElementById('chatInput');
+  if (chatInput) {
+    chatInput.value = '';
+    chatInput.focus();
+  }
+}
+
+// ===== ORIGINAL CODE BELOW (MODIFIED FOR FIREBASE) =====
+
+const STORE_KEY = "movieQuiz_v3";
+
+let DB = {}; // Question database
+let quiz = {
+  qIndex: 0,
+  timer: null,
+  timeLeft: 15,
+  locked: false,
+  hintUsed: false,
+  streak: 0,
+  lives: 3
+};
+
+let quizMode = "easy";
+let currentQ = null;
+let currentCategory = "actors_photo";
+
+// UI references
+const authScreen = document.getElementById("authScreen");
+const homeScreen = document.getElementById("homeScreen");
+const levelScreen = document.getElementById("levelScreen");
+const quizScreen = document.getElementById("quizScreen");
+const leaderboardScreen = document.getElementById("leaderboardScreen");
+const chatScreen = document.getElementById("chatScreen");
+const profilePanel = document.getElementById("profileSidePanel");
+const profileOverlay = document.getElementById("profileOverlay");
+
+const LEVELS = [
+  {
+    id: "actors_photo",
+    pill: "Photo Quiz",
+    name: "Guess the Actor",
+    desc: "Recognize celebrities from photos",
+    icon: "🎭",
+    grad: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+  },
+  {
+    id: "movies_text",
+    pill: "Text Quiz",
+    name: "Movie Trivia",
+    desc: "Test your movie knowledge",
+    icon: "🎬",
+    grad: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
+  },
+  {
+    id: "directors",
+    pill: "Directors",
+    name: "Famous Directors",
+    desc: "Who directed these classics?",
+    icon: "🎥",
+    grad: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
+  },
+  {
+    id: "quotes",
+    pill: "Quotes",
+    name: "Movie Quotes",
+    desc: "Guess the movie from the quote",
+    icon: "💬",
+    grad: "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"
+  },
+  {
+    id: "soundtracks",
+    pill: "Music",
+    name: "Soundtracks",
+    desc: "Recognize iconic movie music",
+    icon: "🎵",
+    grad: "linear-gradient(135deg, #fa709a 0%, #fee140 100%)"
+  },
+  {
+    id: "year_released",
+    pill: "Timeline",
+    name: "Release Year",
+    desc: "When was it released?",
+    icon: "📅",
+    grad: "linear-gradient(135deg, #30cfd0 0%, #330867 100%)"
+  }
+];
+
+const ACHIEVEMENTS = [
+  { id: "first_win", name: "First Victory", desc: "Complete your first quiz", icon: "🏆", check: u => u.gamesPlayed >= 1 },
+  { id: "streak_5", name: "Hot Streak", desc: "Get 5 correct in a row", icon: "🔥", check: u => u.bestStreak >= 5 },
+  { id: "streak_10", name: "Unstoppable", desc: "Get 10 correct in a row", icon: "⚡", check: u => u.bestStreak >= 10 },
+  { id: "games_10", name: "Dedicated", desc: "Play 10 games", icon: "🎮", check: u => u.gamesPlayed >= 10 },
+  { id: "games_50", name: "Champion", desc: "Play 50 games", icon: "👑", check: u => u.gamesPlayed >= 50 },
+  { id: "score_100", name: "Century", desc: "Score 100+ points total", icon: "💯", check: u => u.totalScore >= 100 },
+  { id: "perfect", name: "Perfect Game", desc: "Complete without mistakes", icon: "💎", check: u => u.perfectGames >= 1 }
+];
+
+async function loadDB() {
+  try {
+    const res = await fetch("data.json");
+    DB = await res.json();
+  } catch (err) {
+    console.error("Failed to load data.json:", err);
+    DB = {};
+  }
+}
+
+function showOnly(section) {
+  [authScreen, homeScreen, levelScreen, quizScreen, leaderboardScreen, chatScreen].forEach(s => {
+    if (s) s.classList.add("hidden");
+  });
+  if (section) section.classList.remove("hidden");
+}
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  setTimeout(() => t.classList.add("hidden"), 2000);
+}
+
+// ===== QUIZ LOGIC =====
+function startQuiz() {
+  const pool = DB[currentCategory] || [];
+  if (!pool.length) {
+    toast("No questions in this category");
+    return;
+  }
+
+  quiz = {
+    pool: shuffleArray([...pool]),
+    qIndex: 0,
+    timer: null,
+    timeLeft: 15,
+    locked: false,
+    hintUsed: false,
+    streak: 0,
+    lives: 3
+  };
+
+  showOnly(quizScreen);
+  nextQuestion();
+}
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function nextQuestion() {
+  if (quiz.qIndex >= quiz.pool.length) {
+    endQuiz();
+    return;
+  }
+
+  currentQ = quiz.pool[quiz.qIndex];
+  quiz.qIndex++;
+  quiz.timeLeft = 15;
+  quiz.locked = false;
+  quiz.hintUsed = false;
+
+  renderQuestion();
+  renderHintUI();
+  placeHintRow();
+  startTimer();
+}
+
+function renderQuestion() {
+  const qText = document.getElementById("questionText");
+  const qImg = document.getElementById("questionImage");
+  const qImgCont = document.getElementById("questionImageContainer");
+  const answers = document.getElementById("answers");
+  const livesLabel = document.getElementById("livesLabel");
+
+  if (qText) qText.textContent = currentQ.q || "Question";
+  if (livesLabel) livesLabel.textContent = quiz.lives;
+
+  // Image
+  if (currentQ.image && qImg && qImgCont) {
+    qImg.src = currentQ.image;
+    qImgCont.classList.remove("hidden");
+  } else if (qImgCont) {
+    qImgCont.classList.add("hidden");
+  }
+
+  // Answers
+  if (answers) {
+    answers.innerHTML = "";
+    if (currentQ.options && currentQ.options.length) {
+      currentQ.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "ans";
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(i);
+        answers.appendChild(btn);
+      });
+    }
+  }
+}
+
+function startTimer() {
+  clearInterval(quiz.timer);
+  const circle = document.getElementById("timerCircle");
+
+  quiz.timer = setInterval(() => {
+    quiz.timeLeft--;
+    if (circle) circle.textContent = quiz.timeLeft;
+
+    if (quiz.timeLeft <= 0) {
+      clearInterval(quiz.timer);
+      wrongAnswer();
+    }
+  }, 1000);
+}
+
+function checkAnswer(index) {
+  if (quiz.locked) return;
+  quiz.locked = true;
+  clearInterval(quiz.timer);
+
+  const answers = document.getElementById("answers");
+  const btns = answers ? Array.from(answers.querySelectorAll("button.ans")) : [];
+
+  if (index === currentQ.correct) {
+    if (btns[index]) btns[index].classList.add("correct");
+    quiz.streak++;
+    updateUserStats(10);
+    toast("Correct! +10");
+
+    setTimeout(() => nextQuestion(), 1200);
+  } else {
+    if (btns[index]) btns[index].classList.add("wrong");
+    if (btns[currentQ.correct]) btns[currentQ.correct].classList.add("correct");
+    wrongAnswer();
+  }
+}
+
+function wrongAnswer() {
+  quiz.lives--;
+  quiz.streak = 0;
+  
+  const livesLabel = document.getElementById("livesLabel");
+  if (livesLabel) livesLabel.textContent = quiz.lives;
+
+  if (quiz.lives <= 0) {
+    toast("Game Over!");
+    setTimeout(() => endQuiz(), 1500);
+  } else {
+    toast("Wrong!");
+    setTimeout(() => nextQuestion(), 1500);
+  }
+}
+
+async function endQuiz() {
+  clearInterval(quiz.timer);
+  
+  // Update Firebase user stats
+  if (currentFirebaseUser && currentUserData) {
+    const updates = {
+      gamesPlayed: (currentUserData.gamesPlayed || 0) + 1,
+      totalScore: (currentUserData.totalScore || 0) + (quiz.streak * 10),
+      bestStreak: Math.max(currentUserData.bestStreak || 0, quiz.streak)
+    };
+    
+    await database.ref('users/' + currentFirebaseUser.uid).update(updates);
+    
+    // Reload user data
+    const snapshot = await database.ref('users/' + currentFirebaseUser.uid).once('value');
+    currentUserData = snapshot.val();
+  }
+  
+  toast(`Quiz Complete! Score: ${quiz.streak * 10}`);
+  setTimeout(() => {
+    showOnly(homeScreen);
+    renderHome();
+  }, 2000);
+}
+
+function updateUserStats(points) {
+  // Stats will be saved at end of quiz
+}
+
+// ===== ACHIEVEMENTS =====
+function buildAchievements() {
+  const achList = document.getElementById("achList");
+  const achUnlocked = document.getElementById("achUnlocked");
+  const achTotal = document.getElementById("achTotal");
+  
+  if (!achList || !currentUserData) return;
+  
+  achList.innerHTML = "";
+  let unlocked = 0;
+  
+  ACHIEVEMENTS.forEach(ach => {
+    const earned = ach.check(currentUserData);
+    if (earned) unlocked++;
+    
+    const div = document.createElement("div");
+    div.className = `ach-item ${earned ? 'unlocked' : 'locked'}`;
+    div.innerHTML = `
+      <div class="ach-ico">
+        <i class="bx ${earned ? 'bxs-star' : 'bx-lock-alt'}"></i>
+      </div>
+      <div class="ach-main">
+        <div class="ach-name">${ach.name}</div>
+        <div class="ach-desc">${ach.desc}</div>
+      </div>
+    `;
+    achList.appendChild(div);
+  });
+  
+  if (achUnlocked) achUnlocked.textContent = unlocked;
+  if (achTotal) achTotal.textContent = ACHIEVEMENTS.length;
+}
+
+// ===== PROFILE =====
+function openProfile() {
+  if (!currentUserData) return;
+  
+  const nickname = document.getElementById("displayNickname");
+  const streak = document.getElementById("displayBestStreak");
+  const nicknameInput = document.getElementById("nicknameInput");
+  const avatar = document.getElementById("profileAvatar");
+  
+  if (nickname) nickname.textContent = currentUserData.nickname || currentUserData.username;
+  if (streak) streak.textContent = currentUserData.bestStreak || 0;
+  if (nicknameInput) nicknameInput.value = currentUserData.nickname || currentUserData.username;
+  if (avatar && currentUserData.avatarUrl) avatar.src = currentUserData.avatarUrl;
+  
+  if (profileOverlay) profileOverlay.classList.remove("hidden");
+  setTimeout(() => {
+    if (profilePanel) profilePanel.classList.add("active");
+  }, 10);
+}
+
+function closeProfile() {
+  if (profilePanel) profilePanel.classList.remove("active");
+  setTimeout(() => {
+    if (profileOverlay) profileOverlay.classList.add("hidden");
+  }, 400);
+}
+
+async function saveProfile() {
+  if (!currentFirebaseUser || !currentUserData) return;
+  
+  const inp = document.getElementById("nicknameInput");
+  if (inp && inp.value.trim()) {
+    await database.ref('users/' + currentFirebaseUser.uid).update({
+      nickname: inp.value.trim()
+    });
+    
+    const snapshot = await database.ref('users/' + currentFirebaseUser.uid).once('value');
+    currentUserData = snapshot.val();
+  }
+  
+  toast("Profile Saved!");
+  closeProfile();
+  renderHome();
+}
+
+async function onAvatarPicked(file) {
+  if (!file || !currentFirebaseUser) return;
+  
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    const result = e.target.result;
+    
+    const imgAvatar = document.getElementById("profileAvatar");
+    if (imgAvatar) imgAvatar.src = result;
+    
+    await database.ref('users/' + currentFirebaseUser.uid).update({
+      avatarUrl: result
+    });
+    
+    const snapshot = await database.ref('users/' + currentFirebaseUser.uid).once('value');
+    currentUserData = snapshot.val();
+  };
+  reader.readAsDataURL(file);
+}
+
+// ===== RENDER & NAVIGATION =====
+function renderHome() {
+  if (!currentUserData) return;
+  
+  const cards = document.getElementById("levelCards");
+  if (!cards) return;
+  
+  cards.innerHTML = "";
+  
+  LEVELS.forEach(lv => {
+    const el = document.createElement("div");
+    el.className = "level-card";
+    el.style.background = lv.grad;
+    el.innerHTML = `
+      <div class="level-left">
+        <span class="level-pill">${lv.pill}</span>
+        <div class="level-name">${lv.name}</div>
+      </div>
+      <div class="level-icon">${lv.icon}</div>
+    `;
+    
+    el.onclick = () => {
+      selectedLevel = lv;
+      document.getElementById("levelIllus").textContent = lv.icon;
+      document.getElementById("levelPill").textContent = lv.pill;
+      document.getElementById("levelTitle").textContent = lv.name;
+      document.getElementById("levelDesc").textContent = lv.desc;
+      
+      showOnly(levelScreen);
+    };
+    
+    cards.appendChild(el);
+  });
+}
+
+// ===== EVENT WIRING =====
+function wireEvents() {
+  // Auth Forms
+  document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+    
+    try {
+      await loginWithFirebase(email, password);
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+  
+  document.getElementById("registerForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const username = document.getElementById("regUsername").value;
+    const email = document.getElementById("regEmail").value;
+    const birth = document.getElementById("regBirth").value;
+    const password = document.getElementById("regPassword").value;
+    
+    try {
+      await registerWithFirebase(email, password, username, birth);
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+  
+  // Auth Tabs
+  const tLogin = document.getElementById("tabLogin");
+  const tReg = document.getElementById("tabRegister");
+  const fLogin = document.getElementById("loginForm");
+  const fReg = document.getElementById("registerForm");
+  
+  if (tLogin && tReg && fLogin && fReg) {
+    tLogin.onclick = () => {
+      tLogin.classList.add("active");
+      tReg.classList.remove("active");
+      fLogin.classList.remove("hidden");
+      fReg.classList.add("hidden");
+    };
+    tReg.onclick = () => {
+      tReg.classList.add("active");
+      tLogin.classList.remove("active");
+      fReg.classList.remove("hidden");
+      fLogin.classList.add("hidden");
+    };
+  }
+  
+  // Navigation
+  document.getElementById("startGame")?.addEventListener("click", () => {
+    if (selectedLevel) {
+      currentCategory = selectedLevel.id;
+      startQuiz();
+    }
+  });
+  
+  document.getElementById("backToHome")?.addEventListener("click", () => {
+    showOnly(homeScreen);
+    renderHome();
+  });
+  
+  document.getElementById("backFromLeaderboard")?.addEventListener("click", () => {
+    showOnly(homeScreen);
+  });
+  
+  document.getElementById("backFromChat")?.addEventListener("click", () => {
+    showOnly(homeScreen);
+  });
+  
+  document.getElementById("quitQuiz")?.addEventListener("click", () => {
+    if (confirm("Quit this game?")) {
+      showOnly(homeScreen);
+      renderHome();
+    }
+  });
+  
+  // Mode Buttons
+  document.getElementById("modeEasy")?.addEventListener("click", () => setMode('easy'));
+  document.getElementById("modeHard")?.addEventListener("click", () => setMode('hard'));
+  
+  // Profile
+  document.getElementById("closeProfile")?.addEventListener("click", closeProfile);
+  if (profileOverlay) profileOverlay.addEventListener("click", closeProfile);
+  document.getElementById("saveProfile")?.addEventListener("click", saveProfile);
+  
+  const avatarInp = document.getElementById("avatarInput");
+  if (avatarInp) {
+    avatarInp.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) {
+        onAvatarPicked(e.target.files[0]);
+      }
+    });
+  }
+  
+  // Chat
+  document.getElementById("sendMessage")?.addEventListener("click", () => {
+    const input = document.getElementById("chatInput");
+    if (input && input.value.trim()) {
+      sendChatMessage(input.value);
+      input.value = '';
+    }
+  });
+  
+  document.getElementById("chatInput")?.addEventListener("keypress", (e) => {
+    if (e.key === 'Enter') {
+      const input = document.getElementById("chatInput");
+      if (input && input.value.trim()) {
+        sendChatMessage(input.value);
+        input.value = '';
+      }
+    }
+  });
+}
+
+function setMode(mode) {
+  quizMode = mode;
+  document.getElementById("modeEasy")?.classList.toggle("active", mode === 'easy');
+  document.getElementById("modeHard")?.classList.toggle("active", mode === 'hard');
+}
+
+// ===== NAVIGATION HANDLERS =====
+function runNavAction(to) {
+  switch (to) {
+    case "home":
+      showOnly(homeScreen);
+      renderHome();
+      break;
+    case "achievements":
+      buildAchievements();
+      showOnly(leaderboardScreen);
+      break;
+    case "chat":
+      showChatScreen();
+      break;
+    case "profile":
+      openProfile();
+      break;
+    case "logout":
+      if (confirm("Log out?")) {
+        logoutFromFirebase();
+      }
+      break;
+  }
+}
+
+// ===== HINT & FACT LOGIC =====
+function renderHintUI() {
+  const btn = document.getElementById("hintBtn");
+  const text = document.getElementById("hintText");
+  if (!btn || !text) return;
+  
+  btn.disabled = quiz.hintUsed || quiz.locked;
+  text.textContent = "";
+  text.classList.add("hidden");
+}
+
+function placeHintRow() {
+  const row = document.getElementById("hintRow");
+  const imgCont = document.getElementById("questionImageContainer");
+  const qText = document.getElementById("questionText");
+  if (!row || !imgCont || !qText) return;
+  
+  const hasImage = !imgCont.classList.contains("hidden");
+  
+  if (hasImage) {
+    imgCont.insertAdjacentElement("afterend", row);
+  } else {
+    qText.insertAdjacentElement("afterend", row);
+  }
+}
+
+document.getElementById("hintBtn")?.addEventListener("click", () => {
+  if (quiz.hintUsed || quiz.locked) return;
+  applyHint();
+});
+
+function applyHint() {
+  quiz.hintUsed = true;
+  renderHintUI();
+  
+  const hintTextEl = document.getElementById("hintText");
+  
+  if (quizMode === "easy") {
+    const answersDiv = document.getElementById("answers");
+    if (!answersDiv) return;
+    
+    const btns = Array.from(answersDiv.querySelectorAll("button.ans"));
+    const wrongBtns = btns.filter((b, i) => i !== currentQ.correct && !b.classList.contains("hinted"));
+    
+    if (!wrongBtns.length) return;
+    
+    const pick = wrongBtns[Math.floor(Math.random() * wrongBtns.length)];
+    pick.classList.add("hinted");
+    pick.disabled = true;
+    
+    toast("One wrong answer removed");
+    return;
+  }
+  
+  const correct = (currentQ.options[currentQ.correct] || "").trim();
+  const first = correct ? correct[0].toUpperCase() : "?";
+  
+  if (hintTextEl) {
+    hintTextEl.textContent = `First letter: ${first}`;
+    hintTextEl.classList.remove("hidden");
+  }
+}
+
+function getFactForCurrentQuestion() {
+  if (currentQ && currentQ.fact) {
+    return {
+      title: "Did you know?",
+      body: String(currentQ.fact)
+    };
+  }
+  
+  return {
+    title: "Did you know?",
+    body: "In development"
+  };
+}
+
+function openFactModal() {
+  const modal = document.getElementById("factModal");
+  const titleEl = document.getElementById("factTitle");
+  const bodyEl = document.getElementById("factBody");
+  if (!modal || !titleEl || !bodyEl) return;
+  
+  const fact = getFactForCurrentQuestion();
+  titleEl.textContent = fact.title;
+  bodyEl.textContent = fact.body;
+  
+  modal.classList.remove("hidden");
+}
+
+function closeFactModal() {
+  const modal = document.getElementById("factModal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+}
+
+document.getElementById("factBtn")?.addEventListener("click", () => {
+  openFactModal();
+});
+
+document.getElementById("closeFact")?.addEventListener("click", closeFactModal);
+
+document.getElementById("factModal")?.addEventListener("click", (e) => {
+  if (e.target && e.target.id === "factModal") closeFactModal();
+});
+
+// ===== FLUID NAV =====
 (function initFluidNav(){
   const nav = document.getElementById("navGlass") || document.querySelector(".nav-glass");
   const indicator = document.getElementById("navIndicator");
@@ -6,15 +884,15 @@
   if (!nav || !indicator || items.length === 0) return;
 
   let isDown = false;
-  let targetX = 0;  // where bubble should go
-  let currentX = 0; // animated position
-  let vel = 0;      // spring velocity
+  let targetX = 0;
+  let currentX = 0;
+  let vel = 0;
   let activeIndex = 0;
 
   function itemCenterX(el){
     const navRect = nav.getBoundingClientRect();
     const r = el.getBoundingClientRect();
-    return (r.left + r.width/2) - navRect.left; // local X
+    return (r.left + r.width/2) - navRect.left;
   }
 
   function setActive(idx, commit=false){
@@ -40,31 +918,26 @@
     return bestI;
   }
 
-  // nice “spring” animation (like iOS)
   function tick(){
-    // spring constants (more fluid)
-    const k = 0.11;      // stiffness (less = smoother)
-    const damping = 0.82; // damping (more = smoother)
+    const k = 0.11;
+    const damping = 0.82;
 
     const dx = targetX - currentX;
     vel = vel * damping + dx * k;
     currentX += vel;
 
-    // Усиленный эффект "капли": асимметричное растяжение по направлению движения
     const maxStretch = 32;
     const stretch = Math.max(-maxStretch, Math.min(vel*2.2, maxStretch));
-    // Базовые значения border-radius
     const base = [55,45,52,48,60,45,55,40];
-    // Если движется вправо — тянем правую часть, влево — левую
     const dynamic = [
-      base[0] - stretch*0.7, // top-left
-      base[1] + stretch*0.2, // top-right
-      base[2] + stretch*1.1, // bottom-right
-      base[3] - stretch*0.6, // bottom-left
-      base[4] - stretch*0.5, // top-left (vertical)
-      base[5] + stretch*0.7, // top-right (vertical)
-      base[6] + stretch*0.9, // bottom-right (vertical)
-      base[7] - stretch*0.3  // bottom-left (vertical)
+      base[0] - stretch*0.7,
+      base[1] + stretch*0.2,
+      base[2] + stretch*1.1,
+      base[3] - stretch*0.6,
+      base[4] - stretch*0.5,
+      base[5] + stretch*0.7,
+      base[6] + stretch*0.9,
+      base[7] - stretch*0.3
     ];
     indicator.style.borderRadius = `${dynamic[0]}% ${dynamic[1]}% ${dynamic[2]}% ${dynamic[3]}% / ${dynamic[4]}% ${dynamic[5]}% ${dynamic[6]}% ${dynamic[7]}%`;
 
@@ -73,7 +946,6 @@
     requestAnimationFrame(tick);
   }
 
-  // init position to currently active item
   activeIndex = Math.max(0, items.findIndex(x => x.classList.contains("active")));
   if (activeIndex < 0) activeIndex = 0;
   targetX = itemCenterX(items[activeIndex]) - indicator.offsetWidth/2;
@@ -82,7 +954,6 @@
 
   requestAnimationFrame(tick);
 
-  // Pointer drag
   nav.addEventListener("pointerdown", (e) => {
     isDown = true;
     nav.classList.add("dragging");
@@ -97,11 +968,9 @@
     const idx = nearestIndexFromClientX(e.clientX);
     if (idx !== activeIndex) setActive(idx, false);
 
-    // also let the bubble follow finger a bit (more fluid)
     const navRect = nav.getBoundingClientRect();
     const localX = e.clientX - navRect.left;
     const follow = localX - indicator.offsetWidth/2;
-    // blend: 70% snap-to-item, 30% finger-follow
     targetX = targetX*0.7 + follow*0.3;
   });
 
@@ -110,967 +979,22 @@
     isDown = false;
     nav.classList.remove("dragging");
 
-    // snap + commit action
     setActive(activeIndex, true);
   }
 
   nav.addEventListener("pointerup", endDrag);
   nav.addEventListener("pointercancel", endDrag);
 
-  // Click still works
   items.forEach((btn, idx) => {
     btn.addEventListener("click", () => setActive(idx, true));
   });
-
-  function runNavAction(to){
-    switch (to) {
-      case "home":
-        render?.();
-        break;
-      case "achievements":
-        buildAchievements?.();
-        showOnly?.(leaderboardScreen);
-        break;
-      case "profile":
-        openProfile?.();
-        break;
-      case "logout":
-        if (confirm("Log out?")) {
-          localStorage.removeItem(STORE_KEY);
-          location.reload();
-        }
-        break;
-    }
-  }
 })();
-// ===== Fact Modal Logic =====
-function resetFactUI() {
-  // пока ничего не делаем, но удобно иметь хук на будущее
-}
 
-function getFactForCurrentQuestion() {
-  // Будущее расширение: ты добавишь поле в data.json:
-  // fact: "..." или facts: ["...", "..."]
-  // Пока показываем заглушку
-
-  if (currentQ && currentQ.fact) {
-    return {
-      title: "Did you know?",
-      body: String(currentQ.fact)
-    };
-  }
-
-  return {
-    title: "Did you know?",
-    body: "В разработке"
-  };
-}
-
-function openFactModal() {
-  const modal = document.getElementById("factModal");
-  const titleEl = document.getElementById("factTitle");
-  const bodyEl = document.getElementById("factBody");
-  if (!modal || !titleEl || !bodyEl) return;
-
-  const fact = getFactForCurrentQuestion();
-  titleEl.textContent = fact.title;
-  bodyEl.textContent = fact.body;
-
-  modal.classList.remove("hidden");
-}
-
-function closeFactModal() {
-  const modal = document.getElementById("factModal");
-  if (!modal) return;
-  modal.classList.add("hidden");
-}
-
-document.getElementById("factBtn")?.addEventListener("click", () => {
-  openFactModal();
-});
-
-document.getElementById("closeFact")?.addEventListener("click", closeFactModal);
-
-// закрытие по клику по фону
-document.getElementById("factModal")?.addEventListener("click", (e) => {
-  if (e.target && e.target.id === "factModal") closeFactModal();
-});
-// ===== Hint UI & Logic =====
-function renderHintUI() {
-  const btn = document.getElementById("hintBtn");
-  const text = document.getElementById("hintText");
-  if (!btn || !text) return;
-
-  btn.disabled = quiz.hintUsed || quiz.locked;
-
-  // сбрасываем текст подсказки на каждый новый вопрос
-  text.textContent = "";
-  text.classList.add("hidden");
-}
-
-function placeHintRow() {
-  const row = document.getElementById("hintRow");
-  const imgCont = document.getElementById("questionImageContainer");
-  const qText = document.getElementById("questionText");
-  const answers = document.getElementById("answers");
-  if (!row || !imgCont || !qText || !answers) return;
-
-  const hasImage = !imgCont.classList.contains("hidden");
-
-  // Если есть фото → подсказка сразу под фото
-  // Если фото нет → подсказка под вопросом
-  if (hasImage) {
-    imgCont.insertAdjacentElement("afterend", row);
-  } else {
-    qText.insertAdjacentElement("afterend", row);
-  }
-}
-
-document.getElementById("hintBtn")?.addEventListener("click", () => {
-  if (quiz.hintUsed || quiz.locked) return;
-  applyHint();
-});
-
-function applyHint() {
-  quiz.hintUsed = true;
-  renderHintUI();
-
-  const hintTextEl = document.getElementById("hintText");
-
-  // EASY: убираем один неправильный вариант
-  if (quizMode === "easy") {
-    const answersDiv = document.getElementById("answers");
-    if (!answersDiv) return;
-
-    const btns = Array.from(answersDiv.querySelectorAll("button.ans"));
-    const wrongBtns = btns.filter((b, i) => i !== currentQ.correct && !b.classList.contains("hinted"));
-
-    if (!wrongBtns.length) return;
-
-    // случайный неправильный
-    const pick = wrongBtns[Math.floor(Math.random() * wrongBtns.length)];
-    pick.classList.add("hinted");
-    pick.disabled = true;
-
-    toast("One wrong answer removed");
-    return;
-  }
-
-  // HARD: показываем первую букву правильного ответа
-  const correct = (currentQ.options[currentQ.correct] || "").trim();
-  const first = correct ? correct[0].toUpperCase() : "?";
-
-  if (hintTextEl) {
-    hintTextEl.textContent = `First letter: ${first}`;
-    hintTextEl.classList.remove("hidden");
-  }
-}
-// ===== Bottom Nav Logic =====
-document.querySelectorAll(".nav-item").forEach(btn => {
-  btn.addEventListener("click", () => {
-    // active state
-    document.querySelectorAll(".nav-item").forEach(b => {
-      b.classList.remove("active");
-      // Удаляем nav-bubble у всех
-      const bubble = b.querySelector('.nav-bubble');
-      if (bubble) {
-        const icon = bubble.querySelector('i');
-        if (icon) b.appendChild(icon);
-        bubble.remove();
-      }
-    });
-    btn.classList.add("active");
-    // Добавляем nav-bubble только к активной
-    const icon = btn.querySelector('i');
-    if (icon) {
-      const bubble = document.createElement('span');
-      bubble.className = 'nav-bubble';
-      bubble.appendChild(icon);
-      btn.appendChild(bubble);
-    }
-
-    const to = btn.dataset.nav;
-
-    switch (to) {
-      case "home":
-        render();
-        break;
-
-      case "achievements":
-        buildAchievements();
-        showOnly(leaderboardScreen);
-        break;
-
-      case "profile":
-        openProfile();
-        break;
-
-      case "logout":
-        if (confirm("Log out?")) {
-          localStorage.removeItem(STORE_KEY);
-          location.reload();
-        }
-        break;
-    }
-  });
-});
-// ==========================================
-// 1. PWA SERVICE WORKER & CONFIG
-// ==========================================
-
-
-
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(err => console.log("SW Fail", err));
-}
-
-const STORE_KEY = "movieQuizState_v3_final";
-const MAX_USERS = 3;
-const QUIZ_QUESTIONS_PER_RUN = 10;
-const QUIZ_TIME_SEC = 15;
-
-function getTimeForCategory() {
-  return currentCategory === "random" ? 20 : QUIZ_TIME_SEC;
-}
-const QUIZ_LIVES = 3;
-
-let quizMode = 'easy';       // Режим игры
-let currentCategory = '';    // Текущая тема
-let quizQuestions = [];      // Список вопросов
-let currentQ = {};           // Текущий вопрос
-let score = 0;               // Текущий счет
-
-function showScreen(screenId) {
-  document.querySelectorAll(".screen").forEach(s =>
-    s.classList.add("hidden")
-  );
-  document.getElementById(screenId)?.classList.remove("hidden");
-}
-
-// 4️⃣ ниже — навешивание событий
-
-
-// Категории (должны совпадать с ключами в data.json)
-const LEVELS = [
-  { id: "actors_photo", pill: "level 1", name: "Actors by photo", icon: "🎭", grad: "linear-gradient(90deg,#ff5a7a,#ff9a5a)", desc: "Guess actors by photo." },
-  { id: "actors_films", pill: "level 2", name: "Actors by films", icon: "🍿", grad: "linear-gradient(90deg,#2f7dff,#37c6ff)", desc: "Guess the actor from film titles." },
-  { id: "directors", pill: "level 3", name: "Directors", icon: "🎬", grad: "linear-gradient(90deg,#8b5cff,#ff88d8)", desc: "Guess the director by name/photo." },
-  { id: "directors_films", pill: "level 4", name: "Directors by films", icon: "📽️", grad: "linear-gradient(90deg,#23c58b,#8be8c9)", desc: "Guess the director from filmography." },
-  { id: "random", pill: "level 5", name: "Random", icon: "🎲", grad: "linear-gradient(90deg,#ffb703,#fb8500)", desc: "Mixed questions from all categories." },
-];
-
-
-// --- НОВЫЕ ПЕРЕМЕННЫЕ ДЛЯ РЕЖИМА ВЫЖИВАНИЯ ---
-score = 0;                // Счет игрока
-// ==========================================
-// 2. DOM ELEMENTS
-// ==========================================
-// Экраны
-const authScreen = document.getElementById("authScreen");
-const homeScreen = document.getElementById("homeScreen");
-const levelScreen = document.getElementById("levelScreen");
-const quizScreen = document.getElementById("quizScreen");
-const modeEasyBtn = document.getElementById("modeEasy");
-const modeHardBtn = document.getElementById("modeHard");
-const inputAnswerBlock = document.getElementById("inputAnswerBlock");
-const manualAnswerInput = document.getElementById("manualAnswer");
-const submitManualBtn = document.getElementById("submitManual");
-// achievementsScreen удалён, используем только leaderboardScreen
-
-// Профиль (Боковая панель)
-const profilePanel = document.getElementById("profileSidePanel");
-const profileOverlay = document.getElementById("profileOverlay");
-
-// ==========================================
-// 3. UTILITIES
-// ==========================================
-function weakHash(s) {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  return String(h);
-}
-
-function toast(msg) {
-  const el = document.getElementById("toast");
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.remove("hidden");
-  setTimeout(() => el.classList.add("hidden"), 1200);
-}
-
-function showOnly(screen){
-  [authScreen, homeScreen, levelScreen, quizScreen, leaderboardScreen]
-    .forEach(s => s?.classList.add("hidden"));
-  screen?.classList.remove("hidden");
-}
-
-/* =========================
-   LEADERBOARD RENDER
-   ========================= */
-
-
-/* =========================
-   ACHIEVEMENTS RENDER
-   ========================= */
-const ACHIEVEMENTS = [
-  {
-    id: "first_game",
-    name: "Play your first game",
-    desc: "Finish any quiz run once.",
-    icon: "bxs-flag-alt",
-    get: (u) => ({
-      current: Math.min(u.gamesPlayed, 1),
-      target: 1
-    })
-  },
-  {
-    id: "streak_5",
-    name: "Answer 5 in a row",
-    desc: "Reach a 5 correct answers streak.",
-    icon: "bxs-bolt-circle",
-    get: (u) => ({
-      current: Math.min(u.bestStreak, 5),
-      target: 5
-    })
-  },
-  {
-    id: "streak_10",
-    name: "Answer 10 in a row",
-    desc: "Reach a 10 correct answers streak.",
-    icon: "bxs-trophy",
-    get: (u) => ({
-      current: Math.min(u.bestStreak, 10),
-      target: 10
-    })
-  },
-  {
-    id: "streak_15",
-    name: "Answer 15 in a row",
-    desc: "Reach a 15 correct answers streak.",
-    icon: "bxs-crown",
-    get: (u) => ({
-      current: Math.min(u.bestStreak, 15),
-      target: 15
-    })
-  }
-  // Add more achievements as needed
-];
-
-function buildAchievements() {
-  const state = loadState();
-  const u = currentUser(state);
-  if (!u) return;
-
-  ensureUserFields(u);
-
-  const listEl = document.getElementById("achList");
-  const unlockedEl = document.getElementById("achUnlocked");
-  const totalEl = document.getElementById("achTotal");
-  if (!listEl || !unlockedEl || !totalEl) return;
-
-  const rows = ACHIEVEMENTS.map(a => {
-    const p = a.get(u);
-    const target = Math.max(1, Number(p.target || 1));
-    const current = Math.max(0, Number(p.current || 0));
-    const pct = Math.round(Math.min(1, current / target) * 100);
-    const unlocked = current >= target;
-
-    return {
-      ...a,
-      current,
-      target,
-      pct,
-      unlocked
-    };
-  });
-
-  const unlockedCount = rows.filter(r => r.unlocked).length;
-  unlockedEl.textContent = String(unlockedCount);
-  totalEl.textContent = String(rows.length);
-
-  listEl.innerHTML = rows.map(r => `
-    <div class="ach-item ${r.unlocked ? "unlocked" : "locked"}">
-      <div class="ach-ico">
-        <i class="bx ${r.unlocked ? r.icon : "bx-lock-alt"}"></i>
-      </div>
-
-      <div class="ach-main">
-        <div class="ach-name">${r.name}</div>
-        <div class="ach-desc">${r.desc}</div>
-
-        <div class="ach-progress">
-          <div class="ach-bar">
-            <div class="ach-fill" style="width:${r.pct}%"></div>
-          </div>
-          <div class="ach-pct">${r.pct}%</div>
-        </div>
-      </div>
-    </div>
-  `).join("");
-}
-
-  
-// ==========================================
-// 4. STATE MANAGEMENT
-// ==========================================
-function loadState() {
-  const raw = localStorage.getItem(STORE_KEY);
-  return raw ? JSON.parse(raw) : { currentUserId: null, users: [] };
-}
-
-function saveState(state) {
-  localStorage.setItem(STORE_KEY, JSON.stringify(state));
-}
-
-function currentUser(state) {
-  return state.users.find(u => u.id === state.currentUserId) || null;
-}
-
-function ensureUserFields(u) {
-  if (!u.nickname) u.nickname = "";
-  if (!u.avatarDataUrl) u.avatarDataUrl = "";
-  if (!u.bestStreak) u.bestStreak = 0;
-  if (!u.gamesPlayed) u.gamesPlayed = 0;
-}
-
-// ==========================================
-// 5. AUTH LOGIC
-// ==========================================
-function registerUser(username, birth, password) {
-  const state = loadState();
-  username = (username || "").trim().toLowerCase();
-  
-  if (!username || password.length < 4) throw new Error("Username empty or password too short (<4)");
-  if (state.users.length >= MAX_USERS) throw new Error("Max users reached on this device");
-  if (state.users.some(u => u.username === username)) throw new Error("User already exists");
-
-  const id = "u_" + Math.random().toString(16).slice(2, 10);
-  const user = { 
-    id, 
-    username, 
-    birth, 
-    passHash: weakHash(password), 
-    nickname: "", 
-    avatarDataUrl: "", 
-    bestStreak: 0 
-  };
-  
-  state.users.push(user);
-  state.currentUserId = id;
-  saveState(state);
-}
-
-function loginUser(username, password) {
-  const state = loadState();
-  const u = state.users.find(x => x.username === username.toLowerCase() && x.passHash === weakHash(password));
-  if (!u) return false;
-  
-  state.currentUserId = u.id;
-  saveState(state);
-  return true;
-}
-
-function renderAuthList() {
-  const state = loadState();
-  const list = document.getElementById("userList");
-  if (!list) return;
-  
-  list.innerHTML = state.users.length ? "" : "<p style='opacity:0.6; text-align:center;'>No users yet</p>";
-  
-  state.users.forEach(u => {
-    const div = document.createElement("div");
-    div.className = "userItem";
-    div.style.display = "flex";
-    div.style.justifyContent = "space-between";
-    div.style.padding = "8px 0";
-    div.style.borderBottom = "1px solid rgba(0,0,0,0.05)";
-    div.innerHTML = `<span><b>${u.username}</b></span> <span style="font-size:0.9em; opacity:0.7;">${u.birth}</span>`;
-    list.appendChild(div);
-  });
-}
-
-// ==========================================
-// 6. QUIZ ENGINE
-// ==========================================
-let quiz = { 
-  catId: null, 
-  pool: [], 
-  qIndex: 0, 
-  total: QUIZ_QUESTIONS_PER_RUN, 
-  lives: QUIZ_LIVES, 
-  timeLeft: QUIZ_TIME_SEC, 
-  timer: null, 
-  streak: 0,
-  hintUsed: false
-};
-currentQ = null;
-let DB = null;
-
-async function loadDB() {
-  try {
-    const res = await fetch("./data.json");
-    DB = await res.json();
-  } catch (e) { 
-    console.error("DB error", e); 
-    alert("Error loading data.json");
-  }
-}
-
-function startQuiz() {
-  showOnly(quizScreen);
-
-  // СБРОС СОСТОЯНИЯ
-  quiz.lives = QUIZ_LIVES; // Устанавливаем 3 жизни [cite: 8, 14]
-  score = 0;               // Обнуляем очки
-  quiz.qIndex = 0;         // Начинаем с первого вопроса
-  quiz.streak = 0;
-  quiz.maxStreak = 0;
-
-  const categoryData = DB[currentCategory];
-  if (!categoryData) return render();
-
-  // Перемешиваем вопросы
-  quiz.pool = [...categoryData].sort(() => 0.5 - Math.random());
-  quiz.pool = quiz.pool.slice(0, QUIZ_QUESTIONS_PER_RUN);
-  
-  nextQuizQuestion();
-}
-
-function nextQuizQuestion() {
-  quiz.locked = false;
-  if (quiz.qIndex >= quiz.pool.length || quiz.lives <= 0) {
-    return finishQuiz();
-  }
-
-  currentQ = quiz.pool[quiz.qIndex];
-  quiz.hintUsed = false;
-  renderHintUI();
-  placeHintRow();
-  resetFactUI();
-  // Перемешиваем варианты только для категории 'directors'
-  if (currentCategory === 'directors' && Array.isArray(currentQ.options)) {
-    // Сохраняем правильный ответ
-    const correctValue = currentQ.options[currentQ.correct];
-    // Перемешиваем копию массива
-    const shuffled = [...currentQ.options].sort(() => Math.random() - 0.5);
-    // Находим новый индекс правильного ответа
-    const newCorrect = shuffled.findIndex(opt => opt === correctValue);
-    currentQ.options = shuffled;
-    currentQ.correct = newCorrect;
-  }
-  // --- ОБНОВЛЯЕМ ВЕРХНЮЮ ПАНЕЛЬ ---
-  const hearts = "❤️".repeat(quiz.lives);
-  const livesLabel = document.getElementById("livesLabel");
-  if (livesLabel) livesLabel.textContent = String(quiz.lives);
-
-  // Скрываем старую надпись "Question X of 10" если она в другом элементе
-  // Или просто убедись, что qMeta — это тот самый ID, который на скриншоте внизу.
-  document.getElementById("questionText").textContent = currentQ.q;
-
-  const imgCont = document.getElementById("questionImageContainer");
-  const imgEl = document.getElementById("questionImage");
-
-  if (currentQ.image && imgEl) {
-    imgEl.src = currentQ.image;
-    imgCont?.classList.remove("hidden");
-  } else {
-    if (imgEl) imgEl.src = "";
-    imgCont?.classList.add("hidden");
-  }
-
-  placeHintRow();
-
-  // --- ЛОГИКА ОТВЕТОВ (Easy/Hard) ---
-  const answersDiv = document.getElementById("answers");
-  const inputBlock = document.getElementById("inputAnswerBlock");
-
-  if (quizMode === 'easy') {
-    inputBlock.classList.add("hidden");
-    answersDiv.classList.remove("hidden");
-    answersDiv.innerHTML = "";
-
-    currentQ.options.forEach((opt, idx) => {
-      const b = document.createElement("button");
-      b.className = "ans";
-      b.textContent = opt;
-      b.onclick = () => handleAnswer(idx, b);
-      answersDiv.appendChild(b);
-    });
-  } else {
-    answersDiv.classList.add("hidden");
-    inputBlock.classList.remove("hidden");
-    manualAnswerInput.value = "";
-    manualAnswerInput.focus();
-
-    submitManualBtn.onclick = () => {
-      const userText = manualAnswerInput.value.trim().toLowerCase();
-      const correctText = currentQ.options[currentQ.correct].toLowerCase();
-      handleAnswer(userText === correctText ? currentQ.correct : -1);
-    };
-  }
-
-  setTimer();
-}
-
-function setTimer() {
-  quiz.timeLeft = getTimeForCategory();
-  const circle = document.getElementById("timerCircle");
-  if(circle) circle.textContent = quiz.timeLeft;
-  
-  clearInterval(quiz.timer);
-  quiz.timer = setInterval(() => {
-    quiz.timeLeft--;
-    if(circle) circle.textContent = quiz.timeLeft;
-    
-    if (quiz.timeLeft <= 0) {
-      handleAnswer(null); // Время вышло
-    }
-  }, 1000);
-}
-
-function handleAnswer(selectedIndex, clickedBtn = null) {
-  if (quiz.locked) return;
-  quiz.locked = true;
-
-  clearInterval(quiz.timer);
-
-  const buttons = Array.from(document.querySelectorAll("#answers .ans"));
-  const correctIndex = currentQ.correct;
-
-  // если нажали кнопку — маленький "tap" эффект
-  if (clickedBtn) clickedBtn.classList.add("picked");
-
-  // блокируем все кнопки
-  buttons.forEach(b => b.disabled = true);
-
-  // подсветка правильного
-  if (buttons[correctIndex]) buttons[correctIndex].classList.add("correct");
-
-  // если ответ неверный (или время вышло / null)
-  if (selectedIndex !== correctIndex) {
-    if (clickedBtn) clickedBtn.classList.add("wrong");
-    buttons.forEach((b, i) => {
-      if (i !== correctIndex) b.classList.add("dim");
-    });
-  } else {
-    // правильный — остальные чуть приглушим
-    buttons.forEach((b, i) => {
-      if (i !== correctIndex) b.classList.add("dim");
-    });
-  }
-
-  const isCorrect = (selectedIndex === correctIndex);
-
-  if (isCorrect) {
-    score++;
-    quiz.streak = (quiz.streak || 0) + 1;
-    quiz.maxStreak = Math.max(quiz.maxStreak || 0, quiz.streak);
-  } else {
-    quiz.streak = 0;
-    quiz.lives--;
-    if (navigator.vibrate) navigator.vibrate(200);
-
-    if (quiz.lives <= 0) {
-      setTimeout(() => finishQuiz(), 650);
-      return;
-    }
-  }
-
-  quiz.qIndex++;
-
-  // даём анимации проиграться
-  setTimeout(() => {
-    nextQuizQuestion();
-  }, 650);
-}
-
-function finishQuiz() {
-  clearInterval(quiz.timer);
-
-  // ✅ roundBest должен существовать всегда
-  const roundBest = Math.max(quiz.maxStreak || 0, quiz.streak || 0);
-
-  const state = loadState();
-  const u = currentUser(state);
-
-  if (u) {
-    ensureUserFields(u);
-    // NEW: счетчик сыгранных игр
-    u.gamesPlayed += 1;
-    if (roundBest > u.bestStreak) {
-      u.bestStreak = roundBest;
-    }
-    saveState(state);
-  }
-
-  alert(`Game Over!\nBest streak this round: ${roundBest}\nCurrent streak: ${quiz.streak}`);
-  render();
-}
-
-
-// ==========================================
-// 7. PROFILE SIDE PANEL LOGIC
-// ==========================================
-function openProfile() {
-  const state = loadState();
-  const u = currentUser(state);
-  if (!u) return; // Не открываем, если не залогинен
-  ensureUserFields(u);
-
-  // 1. Заполняем данными
-  const dispNick = document.getElementById("displayNickname");
-  const dispStreak = document.getElementById("displayBestStreak");
-  const inpNick = document.getElementById("nicknameInput");
-  const imgAvatar = document.getElementById("profileAvatar");
-
-  if(dispNick) dispNick.textContent = u.nickname || u.username;
-  if(dispStreak) dispStreak.textContent = u.bestStreak;
-  if(inpNick) inpNick.value = u.nickname || "";
-  
-  if (u.avatarDataUrl && imgAvatar) {
-    imgAvatar.src = u.avatarDataUrl;
-  } else if (imgAvatar) {
-    imgAvatar.src = "https://via.placeholder.com/100?text=User";
-  }
-
-  // 2. Анимация открытия
-  if (profileOverlay) profileOverlay.classList.remove("hidden");
-  // Небольшая задержка, чтобы CSS transition сработал
-  setTimeout(() => {
-    if (profilePanel) profilePanel.classList.add("active");
-  }, 10);
-}
-
-function closeProfile() {
-  if (profilePanel) profilePanel.classList.remove("active");
-  // Ждем окончания анимации (0.4s в CSS) перед скрытием фона
-  setTimeout(() => {
-    if (profileOverlay) profileOverlay.classList.add("hidden");
-  }, 400);
-}
-
-function saveProfile() {
-  const state = loadState();
-  const u = currentUser(state);
-  if (!u) return;
-
-  const inp = document.getElementById("nicknameInput");
-  if (inp) {
-    u.nickname = inp.value.trim();
-  }
-  
-  saveState(state);
-  toast("Profile Saved!");
-  closeProfile();
-  
-  // Обновляем главный экран (если там отображается имя)
-  render(); 
-}
-
-function onAvatarPicked(file) {
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    const result = e.target.result;
-    
-    // Обновляем картинку сразу в UI
-    const imgAvatar = document.getElementById("profileAvatar");
-    if (imgAvatar) imgAvatar.src = result;
-
-    // Сохраняем в State
-    const state = loadState();
-    const u = currentUser(state);
-    if (u) {
-      u.avatarDataUrl = result;
-      saveState(state);
-    }
-  };
-  reader.readAsDataURL(file);
-}
-
-// ==========================================
-// 8. RENDER & NAVIGATION
-// ==========================================
-function renderHome() {
-  const state = loadState();
-  const u = currentUser(state);
-  
-  // Приветствие на главном экране
-  const welcome = document.getElementById("homeWelcome");
-  if (welcome && u) {
-    welcome.textContent = `Hi, ${u.nickname || u.username}!`;
-  }
-  
-  // Аватар на главном экране (кнопка открытия профиля)
-  const homeAvatar = document.querySelector("#openProfile img"); // Если там img
-  if (homeAvatar && u && u.avatarDataUrl) {
-    homeAvatar.src = u.avatarDataUrl;
-  }
-
-  // Рендер карточек уровней
-  const cards = document.getElementById("levelCards");
-  cards.innerHTML = "";
-  
-  LEVELS.forEach(lv => {
-    const el = document.createElement("div");
-    el.className = "level-card";
-    el.style.background = lv.grad;
-    el.innerHTML = `
-      <div class="level-left">
-        <span class="level-pill">${lv.pill}</span>
-        <div class="level-name">${lv.name}</div>
-      </div>
-      <div class="level-icon">${lv.icon}</div>
-    `;
-    
-    el.onclick = () => {
-        selectedLevel = lv;
-        // Заполняем экран "Start Level"
-        document.getElementById("levelIllus").textContent = lv.icon;
-        document.getElementById("levelPill").textContent = lv.pill;
-        document.getElementById("levelTitle").textContent = lv.name;
-        document.getElementById("levelDesc").textContent = lv.desc;
-        
-        showOnly(levelScreen);
-    };
-    
-    cards.appendChild(el);
-  });
-}
-
-function render() {
-  const state = loadState();
-  if (!currentUser(state)) {
-    showOnly(authScreen);
-    renderAuthList();
-  } else {
-    showOnly(homeScreen);
-    renderHome();
-  }
-}
-
-// ==========================================
-// 9. EVENT WIRING (LISTENERS)
-// ==========================================
-function wireEvents() {
-  // --- Auth Forms ---
-  document.getElementById("loginForm")?.addEventListener("submit", e => {
-    e.preventDefault();
-    const u = document.getElementById("loginUsername").value;
-    const p = document.getElementById("loginPassword").value;
-    if (loginUser(u, p)) render();
-    else alert("Wrong username or password");
-  });
-document.getElementById("openLeaderboardHome")?.addEventListener("click", () => {
-  buildAchievements();
-  showOnly(leaderboardScreen);
-});
-  document.getElementById("registerForm")?.addEventListener("submit", e => {
-    e.preventDefault();
-    const u = document.getElementById("regUsername").value;
-    const b = document.getElementById("regBirth").value;
-    const p = document.getElementById("regPassword").value;
-    try {
-      registerUser(u, b, p);
-      render();
-    } catch (err) { alert(err.message); }
-  });
-
-  // --- Auth Tabs (Login/Register) ---
-  const tLogin = document.getElementById("tabLogin");
-  const tReg = document.getElementById("tabRegister");
-  const fLogin = document.getElementById("loginForm");
-  const fReg = document.getElementById("registerForm");
-
-  if (tLogin && tReg && fLogin && fReg) {
-    tLogin.onclick = () => {
-      tLogin.classList.add("active");
-      tReg.classList.remove("active");
-      fLogin.classList.remove("hidden");
-      fReg.classList.add("hidden");
-    };
-    tReg.onclick = () => {
-      tReg.classList.add("active");
-      tLogin.classList.remove("active");
-      fReg.classList.remove("hidden");
-      fLogin.classList.add("hidden");
-    };
-  }
-
-  // --- Main Buttons ---
-  document.getElementById("logoutBtn")?.addEventListener("click", () => {
-    const s = loadState();
-    s.currentUserId = null;
-    saveState(s);
-    render();
-  });
-
-  document.getElementById("startGame")?.addEventListener("click", () => {
-    if (selectedLevel) {
-      currentCategory = selectedLevel.id;
-      startQuiz();
-    }
-  });
-
-  document.getElementById("backToHome")?.addEventListener("click", () => {
-    render();
-  });
-
-  document.getElementById("goHome")?.addEventListener("click", () => {
-    render();
-  });
-
-  document.getElementById("backFromLeaderboard")?.addEventListener("click", () => {
-      showOnly(homeScreen);
-    });
-
-  document.getElementById("quitQuiz")?.addEventListener("click", () => {
-    if (confirm("Quit this game?")) render();
-  });
-
-  // --- Mode Buttons ---
-  document.getElementById("modeEasy")?.addEventListener("click", () => setMode('easy'));
-  document.getElementById("modeHard")?.addEventListener("click", () => setMode('hard'));
-
-  // --- Profile Events ---
-  document.getElementById("openProfile")?.addEventListener("click", openProfile);
-  document.getElementById("closeProfile")?.addEventListener("click", closeProfile);
-  if (profileOverlay) profileOverlay.addEventListener("click", closeProfile);
-  
-  document.getElementById("saveProfile")?.addEventListener("click", saveProfile);
-
-  const avatarInp = document.getElementById("avatarInput");
-  if (avatarInp) {
-    avatarInp.addEventListener("change", (e) => {
-      if (e.target.files && e.target.files[0]) {
-        onAvatarPicked(e.target.files[0]);
-      }
-    });
-  }
-}
-
-// ==========================================
-// 10. INITIALIZATION
-// ==========================================
-let selectedLevel = null;
-
-(async () => {
-  await loadDB(); // Ждем загрузки JSON
-  wireEvents();   // Навешиваем обработчики
-  render();       // Рисуем текущий экран
-})();
-function setMode(mode) {
-  quizMode = mode;
-  // Меняем визуальный стиль кнопок
-  document.getElementById("modeEasy").classList.toggle("active", mode === 'easy');
-  document.getElementById("modeHard").classList.toggle("active", mode === 'hard');
-}
-// Click animation for category cards (no onclick needed)
+// ===== CARD RIPPLE =====
 document.addEventListener("click", (e) => {
   const card = e.target.closest(".level-card");
   if (!card) return;
 
-  // ripple
   const rect = card.getBoundingClientRect();
   const ripple = document.createElement("span");
   ripple.className = "ripple";
@@ -1083,14 +1007,11 @@ document.addEventListener("click", (e) => {
   card.appendChild(ripple);
   ripple.addEventListener("animationend", () => ripple.remove());
 });
-// Tap animation for top icons
-document.querySelectorAll(".top-icons .icon-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    btn.classList.remove("tap-jump");
-    // перезапуск анимации
-    void btn.offsetWidth;
-    btn.classList.add("tap-jump");
-    setTimeout(() => btn.classList.remove("tap-jump"), 450);
-  });
-});
 
+// ===== INITIALIZATION =====
+let selectedLevel = null;
+
+(async () => {
+  await loadDB();
+  wireEvents();
+})();
