@@ -11,9 +11,9 @@
     "chat": {
       "messages": {
         ".read": "auth != null",
-        ".write": "auth != null && newData.child('text').val().length <= 500",
+        ".write": "auth != null",
         "$messageId": {
-          ".validate": "newData.hasChildren(['text', 'username', 'userId', 'timestamp'])"
+          ".validate": "!newData.exists() || newData.hasChildren(['text', 'username', 'userId', 'timestamp'])"
         },
         ".indexOn": ["timestamp"]
       }
@@ -26,30 +26,45 @@
       }
     },
     "friends": {
+      ".read": "auth != null",
       "$uid": {
-        ".read": "auth != null && ($uid === auth.uid || root.child('friends').child(auth.uid).child($uid).exists())",
-        ".write": "auth != null && ($uid === auth.uid || root.child('friends').child($uid).child(auth.uid).exists())",
+        ".read": "auth != null",
+        ".write": "auth != null",
         "$friendId": {
           ".read": "auth != null",
-          ".write": "auth != null && ($uid === auth.uid || $friendId === auth.uid)"
+          ".write": "auth != null"
         }
       }
     },
     "friendRequests": {
+      ".read": "auth != null",
       "$uid": {
-        ".read": "auth != null && $uid === auth.uid",
+        ".read": "auth != null",
         ".write": "auth != null",
         "$fromId": {
-          ".read": "auth != null && ($uid === auth.uid || $fromId === auth.uid)",
-          ".write": "auth != null && ($fromId === auth.uid || $uid === auth.uid)"
+          ".read": "auth != null",
+          ".write": "auth != null"
         }
       }
     },
     "gameInvites": {
+      ".read": "auth != null",
       "$uid": {
-        ".read": "auth != null && $uid === auth.uid",
+        ".read": "auth != null",
         ".write": "auth != null",
         "$inviteId": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        }
+      }
+    },
+    "multiplayer": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "rooms": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "$roomId": {
           ".read": "auth != null",
           ".write": "auth != null"
         }

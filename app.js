@@ -571,6 +571,28 @@ function leaveMp() {
 let friendsListeners = [];
 let currentInvite = null;
 let inviteTimeout = null;
+let gameInvitesListenerRef = null;
+
+// Setup game invites listener - called on login
+function setupGameInvitesListener() {
+  if (!currentFirebaseUser) return;
+  
+  // Remove old listener
+  if (gameInvitesListenerRef) {
+    gameInvitesListenerRef.off();
+  }
+  
+  const userId = currentFirebaseUser.uid;
+  gameInvitesListenerRef = database.ref('gameInvites/' + userId);
+  
+  gameInvitesListenerRef.on('child_added', (snapshot) => {
+    const invite = snapshot.val();
+    console.log('Game invite received:', invite);
+    if (invite && invite.status === 'pending') {
+      showGameInvite(invite, snapshot.key);
+    }
+  });
+}
 
 // Show friends screen
 function showFriendsScreen() {
@@ -1403,6 +1425,9 @@ auth.onAuthStateChanged(async (user) => {
       
       // Setup chat listeners
       setupChatListeners();
+      
+      // Setup game invites listener (important - listen from login!)
+      setupGameInvitesListener();
       
       // Initialize push notifications
       await initializeMessaging();
