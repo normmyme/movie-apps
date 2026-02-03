@@ -21,6 +21,1321 @@ let currentUserData = null;
 let chatMessagesRef = null;
 let onlineUsersRef = null;
 let userPresenceRef = null;
+let notificationsEnabled = false;
+let messaging = null;
+
+// ===== MULTIPLAYER STATE =====
+let mpState = {
+  roomId: null,
+  isHost: false,
+  opponent: null,
+  questions: [],
+  currentQ: 0,
+  myScore: 0,
+  opponentScore: 0,
+  timer: null,
+  timeLeft: 15,
+  answered: false,
+  opponentAnswered: false,
+  roomRef: null,
+  listeners: []
+};
+
+const MP_QUESTIONS_COUNT = 10;
+const MP_TIME_PER_QUESTION = 15;
+
+// VAPID key from Firebase Console
+const VAPID_KEY = 'BGDUwBJjDFCs43ncfqi3jHEt1q5bP-C2Hbnij9twmpuRJ-oYrCeb5atHH0JEZAb36fl4IikWSNJWOYMior2eMFI';
+
+// ===== MULTIPLAYER SYSTEM =====
+
+// UI Elements for Multiplayer
+const multiplayerLobby = document.getElementById('multiplayerLobby');
+const multiplayerGame = document.getElementById('multiplayerGame');
+const multiplayerResult = document.getElementById('multiplayerResult');
+
+// Create a new room
+async function createRoom() {
+  const roomRef = database.ref('multiplayer/rooms').push();
+  mpState.roomId = roomRef.key;
+  mpState.isHost = true;
+  mpState.roomRef = roomRef;
+
+  // Prepare questions
+  const questions = prepareMultiplayerQuestions();
+
+  await roomRef.set({
+    host: {
+      id: currentFirebaseUser.uid,
+      name: currentUserData?.nickname || currentUserData?.username || 'Player 1',
+      avatar: currentUserData?.avatarUrl || null,
+      score: 0,
+      answered: false
+    },
+    guest: null,
+    status: 'waiting',
+    questions: questions,
+    currentQuestion: 0,
+    createdAt: Date.now()
+  });
+
+  mpState.questions = questions;
+
+  // Listen for guest joining
+  setupRoomListeners();
+}
+
+// Join existing room
+async function joinRoom(roomId) {
+  mpState.roomId = roomId;
+  mpState.isHost = false;
+  mpState.roomRef = database.ref('multiplayer/rooms/' + roomId);
+
+  // Get room data
+  const snapshot = await mpState.roomRef.once('value');
+  const room = snapshot.val();
+
+  if (!room || room.status !== 'waiting') {
+    toast('Room no longer available');
+    start1v1(); // Try again
+    return;
+  }
+
+  // Join as guest
+  await mpState.roomRef.child('guest').set({
+    id: currentFirebaseUser.uid,
+    name: currentUserData?.nickname || currentUserData?.username || 'Player 2',
+    avatar: currentUserData?.avatarUrl || null,
+    score: 0,
+    answered: false
+  });
+
+  await mpState.roomRef.child('status').set('matched');
+
+  mpState.questions = room.questions;
+  mpState.opponent = room.host;
+
+  setupRoomListeners();
+}
+
+// Prepare questions for multiplayer
+function prepareMultiplayerQuestions() {
+  const allQuestions = [];
+  
+  // Collect questions from all categories
+  Object.keys(DB).forEach(category => {
+    if (DB[category] && Array.isArray(DB[category])) {
+      DB[category].forEach(q => {
+        if (q.options && q.options.length >= 2) {
+          allQuestions.push({
+            ...q,
+            category: category
+          });
+        }
+      });
+    }
+  });
+
+  // Shuffle and pick
+  const shuffled = shuffleArray([...allQuestions]);
+  return shuffled.slice(0, MP_QUESTIONS_COUNT);
+}
+
+// Setup Firebase listeners for room
+function setupRoomListeners() {
+  if (!mpState.roomRef) return;
+
+  // Listen for room changes
+  const roomListener = mpState.roomRef.on('value', (snapshot) => {
+    const room = snapshot.val();
+    if (!room) {
+      handleRoomDeleted();
+      return;
+    }
+
+    handleRoomUpdate(room);
+  });
+
+  mpState.listeners.push({ ref: mpState.roomRef, event: 'value', callback: roomListener });
+
+  // Clean up on disconnect
+  mpState.roomRef.onDisconnect().update({
+    status: 'abandoned'
+  });
+}
+
+// Handle room updates
+function handleRoomUpdate(room) {
+  switch (room.status) {
+    case 'waiting':
+      updateLobbyUI('searching');
+      break;
+
+    case 'matched':
+      // Set opponent data
+      mpState.opponent = mpState.isHost ? room.guest : room.host;
+      updateLobbyUI('matched');
+
+      // Host starts countdown
+      if (mpState.isHost) {
+        setTimeout(() => startCountdown(), 500);
+      }
+      break;
+
+    case 'countdown':
+      updateLobbyUI('countdown', room.countdown);
+      break;
+
+    case 'playing':
+      mpState.currentQ = room.currentQuestion;
+      
+      // Update opponent's answer status
+      const opponentData = mpState.isHost ? room.guest : room.host;
+      mpState.opponentAnswered = opponentData?.answered || false;
+      updateOpponentStatus();
+
+      // Update scores
+      mpState.myScore = mpState.isHost ? room.host.score : room.guest.score;
+      mpState.opponentScore = mpState.isHost ? room.guest.score : room.host.score;
+      updateScoreDisplay();
+
+      // Show game if not already shown
+      if (multiplayerGame?.classList.contains('hidden')) {
+        showOnly(multiplayerGame);
+        renderMpQuestion();
+      }
+      break;
+
+    case 'nextQuestion':
+      mpState.currentQ = room.currentQuestion;
+      mpState.answered = false;
+      mpState.opponentAnswered = false;
+      
+      // Reset answer status in DB
+      const myRole = mpState.isHost ? 'host' : 'guest';
+      mpState.roomRef.child(myRole + '/answered').set(false);
+      
+      renderMpQuestion();
+      startMpTimer();
+      break;
+
+    case 'finished':
+      showMpResult(room);
+      break;
+
+    case 'abandoned':
+      toast('Opponent left the game');
+      cleanupMultiplayer();
+      showOnly(homeScreen);
+      break;
+  }
+}
+
+// Start countdown
+async function startCountdown() {
+  for (let i = 3; i >= 1; i--) {
+    await mpState.roomRef.update({
+      status: 'countdown',
+      countdown: i
+    });
+    await new Promise(r => setTimeout(r, 1000));
+  }
+
+  // Start game
+  await mpState.roomRef.update({
+    status: 'playing',
+    currentQuestion: 0
+  });
+
+  // Reset answered flags
+  await mpState.roomRef.child('host/answered').set(false);
+  await mpState.roomRef.child('guest/answered').set(false);
+}
+
+// Update lobby UI
+function updateLobbyUI(state, data) {
+  const statusDiv = document.getElementById('mpStatus');
+  const playersDiv = document.getElementById('mpPlayers');
+  const countdownDiv = document.getElementById('mpCountdown');
+
+  switch (state) {
+    case 'searching':
+      statusDiv?.classList.remove('hidden');
+      playersDiv?.classList.add('hidden');
+      countdownDiv?.classList.add('hidden');
+      break;
+
+    case 'matched':
+      statusDiv?.classList.add('hidden');
+      playersDiv?.classList.remove('hidden');
+      countdownDiv?.classList.add('hidden');
+
+      // Update player info
+      document.getElementById('mpYourName').textContent = 
+        currentUserData?.nickname || currentUserData?.username || 'You';
+      document.getElementById('mpOpponentName').textContent = 
+        mpState.opponent?.name || 'Opponent';
+      break;
+
+    case 'countdown':
+      playersDiv?.classList.remove('hidden');
+      countdownDiv?.classList.remove('hidden');
+      const numEl = countdownDiv?.querySelector('.mp-countdown-num');
+      if (numEl) numEl.textContent = data;
+      break;
+  }
+}
+
+// Render multiplayer question
+function renderMpQuestion() {
+  const q = mpState.questions[mpState.currentQ];
+  if (!q) return;
+
+  // Update progress
+  document.getElementById('mpProgressText').textContent = 
+    `${mpState.currentQ + 1}/${MP_QUESTIONS_COUNT}`;
+  document.getElementById('mpProgressFill').style.width = 
+    `${((mpState.currentQ + 1) / MP_QUESTIONS_COUNT) * 100}%`;
+
+  // Update question
+  document.getElementById('mpQuestionText').textContent = q.q || 'Question';
+
+  // Image
+  const imgContainer = document.getElementById('mpQuestionImageContainer');
+  const img = document.getElementById('mpQuestionImage');
+  if (q.image && imgContainer && img) {
+    img.src = q.image;
+    imgContainer.classList.remove('hidden');
+  } else if (imgContainer) {
+    imgContainer.classList.add('hidden');
+  }
+
+  // Answers
+  const answersDiv = document.getElementById('mpAnswers');
+  answersDiv.innerHTML = '';
+  
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'ans';
+    btn.textContent = opt;
+    btn.onclick = () => selectMpAnswer(i);
+    answersDiv.appendChild(btn);
+  });
+
+  // Update names
+  document.getElementById('mpGameYourName').textContent = 
+    currentUserData?.nickname || 'You';
+  document.getElementById('mpGameOpponentName').textContent = 
+    mpState.opponent?.name || 'Opponent';
+
+  // Reset opponent status
+  updateOpponentStatus();
+
+  // Start timer
+  startMpTimer();
+}
+
+// Select answer in multiplayer
+async function selectMpAnswer(index) {
+  if (mpState.answered) return;
+  mpState.answered = true;
+
+  const q = mpState.questions[mpState.currentQ];
+  const isCorrect = index === q.correct;
+
+  // Highlight answer
+  const btns = document.querySelectorAll('#mpAnswers .ans');
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.correct) btn.classList.add('correct');
+    else if (i === index && !isCorrect) btn.classList.add('wrong');
+  });
+
+  // Update score
+  if (isCorrect) {
+    mpState.myScore++;
+  }
+
+  // Update Firebase
+  const myRole = mpState.isHost ? 'host' : 'guest';
+  await mpState.roomRef.child(myRole).update({
+    score: mpState.myScore,
+    answered: true
+  });
+
+  // Check if both answered
+  checkBothAnswered();
+}
+
+// Check if both players answered
+async function checkBothAnswered() {
+  const snapshot = await mpState.roomRef.once('value');
+  const room = snapshot.val();
+
+  if (room.host.answered && room.guest.answered) {
+    // Both answered - proceed
+    clearInterval(mpState.timer);
+
+    setTimeout(async () => {
+      if (mpState.currentQ + 1 >= MP_QUESTIONS_COUNT) {
+        // Game finished
+        await mpState.roomRef.update({ status: 'finished' });
+      } else {
+        // Next question (only host triggers)
+        if (mpState.isHost) {
+          await mpState.roomRef.update({
+            status: 'nextQuestion',
+            currentQuestion: mpState.currentQ + 1
+          });
+        }
+      }
+    }, 1500);
+  }
+}
+
+// Timer for multiplayer
+function startMpTimer() {
+  clearInterval(mpState.timer);
+  mpState.timeLeft = MP_TIME_PER_QUESTION;
+
+  const timerEl = document.getElementById('mpTimerCircle');
+  if (timerEl) timerEl.textContent = mpState.timeLeft;
+
+  mpState.timer = setInterval(async () => {
+    mpState.timeLeft--;
+    if (timerEl) timerEl.textContent = mpState.timeLeft;
+
+    if (mpState.timeLeft <= 0) {
+      clearInterval(mpState.timer);
+
+      // Auto-submit if not answered
+      if (!mpState.answered) {
+        mpState.answered = true;
+        const myRole = mpState.isHost ? 'host' : 'guest';
+        await mpState.roomRef.child(myRole + '/answered').set(true);
+        
+        // Show correct answer
+        const q = mpState.questions[mpState.currentQ];
+        const btns = document.querySelectorAll('#mpAnswers .ans');
+        btns.forEach((btn, i) => {
+          btn.disabled = true;
+          if (i === q.correct) btn.classList.add('correct');
+        });
+      }
+
+      checkBothAnswered();
+    }
+  }, 1000);
+}
+
+// Update opponent status display
+function updateOpponentStatus() {
+  const statusEl = document.getElementById('mpOpponentStatus');
+  if (!statusEl) return;
+
+  if (mpState.opponentAnswered) {
+    statusEl.classList.add('answered');
+    statusEl.innerHTML = `<i class="bx bx-check"></i><span>Opponent answered!</span>`;
+  } else {
+    statusEl.classList.remove('answered');
+    statusEl.innerHTML = `<i class="bx bx-loader-alt bx-spin"></i><span>Opponent is thinking...</span>`;
+  }
+}
+
+// Update score display
+function updateScoreDisplay() {
+  document.getElementById('mpYourScore').textContent = mpState.myScore;
+  document.getElementById('mpOpponentScore').textContent = mpState.opponentScore;
+}
+
+// Show multiplayer result
+function showMpResult(room) {
+  cleanupMultiplayer(false);
+  showOnly(multiplayerResult);
+
+  const myScore = mpState.isHost ? room.host.score : room.guest.score;
+  const opScore = mpState.isHost ? room.guest.score : room.host.score;
+
+  // Determine winner
+  let title, subtitle, icon, titleClass;
+  if (myScore > opScore) {
+    title = 'Victory!';
+    subtitle = 'You won the match!';
+    icon = '🏆';
+    titleClass = 'victory';
+  } else if (myScore < opScore) {
+    title = 'Defeat';
+    subtitle = 'Better luck next time!';
+    icon = '😢';
+    titleClass = 'defeat';
+  } else {
+    title = 'Draw!';
+    subtitle = "It's a tie!";
+    icon = '🤝';
+    titleClass = 'draw';
+  }
+
+  document.getElementById('mpResultIcon').textContent = icon;
+  document.getElementById('mpResultTitle').textContent = title;
+  document.getElementById('mpResultTitle').className = 'mp-result-title ' + titleClass;
+  document.getElementById('mpResultSubtitle').textContent = subtitle;
+  document.getElementById('mpResultYourScore').textContent = myScore;
+  document.getElementById('mpResultOpponentScore').textContent = opScore;
+  document.getElementById('mpResultYourName').textContent = 
+    currentUserData?.nickname || 'You';
+  document.getElementById('mpResultOpponentName').textContent = 
+    mpState.opponent?.name || 'Opponent';
+
+  // Update stats in Firebase
+  updateMpStats(myScore, opScore);
+}
+
+// Update multiplayer stats
+async function updateMpStats(myScore, opScore) {
+  if (!currentFirebaseUser) return;
+
+  try {
+    const userRef = database.ref('users/' + currentFirebaseUser.uid);
+    const snapshot = await userRef.once('value');
+    const userData = snapshot.val() || {};
+
+    const wins = (userData.mpWins || 0) + (myScore > opScore ? 1 : 0);
+    const losses = (userData.mpLosses || 0) + (myScore < opScore ? 1 : 0);
+    const draws = (userData.mpDraws || 0) + (myScore === opScore ? 1 : 0);
+
+    await userRef.update({
+      mpWins: wins,
+      mpLosses: losses,
+      mpDraws: draws,
+      mpGamesPlayed: (userData.mpGamesPlayed || 0) + 1
+    });
+  } catch (error) {
+    console.error('Error updating MP stats:', error);
+  }
+}
+
+// Handle room deleted
+function handleRoomDeleted() {
+  toast('Match ended');
+  cleanupMultiplayer();
+  showOnly(homeScreen);
+}
+
+// Reset multiplayer state
+function resetMpState() {
+  mpState = {
+    roomId: null,
+    isHost: false,
+    opponent: null,
+    questions: [],
+    currentQ: 0,
+    myScore: 0,
+    opponentScore: 0,
+    timer: null,
+    timeLeft: 15,
+    answered: false,
+    opponentAnswered: false,
+    roomRef: null,
+    listeners: []
+  };
+}
+
+// Cleanup multiplayer
+function cleanupMultiplayer(deleteRoom = true) {
+  clearInterval(mpState.timer);
+
+  // Remove listeners
+  mpState.listeners.forEach(({ ref, event, callback }) => {
+    ref.off(event, callback);
+  });
+
+  // Delete room if host
+  if (deleteRoom && mpState.roomRef && mpState.isHost) {
+    mpState.roomRef.remove();
+  }
+
+  resetMpState();
+}
+
+// Leave multiplayer
+function leaveMp() {
+  if (mpState.roomRef) {
+    mpState.roomRef.update({ status: 'abandoned' });
+  }
+  cleanupMultiplayer();
+  showOnly(homeScreen);
+}
+
+// ===== FRIENDS SYSTEM =====
+
+let friendsListeners = [];
+let currentInvite = null;
+let inviteTimeout = null;
+
+// Show friends screen
+function showFriendsScreen() {
+  showOnly(multiplayerLobby);
+  loadFriendsTabs();
+  setupFriendsListeners();
+}
+
+// Setup friends listeners
+function setupFriendsListeners() {
+  if (!currentFirebaseUser) return;
+
+  // Clean old listeners
+  friendsListeners.forEach(({ ref, event, callback }) => {
+    ref.off(event, callback);
+  });
+  friendsListeners = [];
+
+  const userId = currentFirebaseUser.uid;
+
+  // Listen for friend requests
+  const requestsRef = database.ref('friendRequests/' + userId);
+  const requestsCallback = requestsRef.on('value', (snapshot) => {
+    renderFriendRequests(snapshot.val() || {});
+  });
+  friendsListeners.push({ ref: requestsRef, event: 'value', callback: requestsCallback });
+
+  // Listen for friends list
+  const friendsRef = database.ref('friends/' + userId);
+  const friendsCallback = friendsRef.on('value', (snapshot) => {
+    renderFriendsList(snapshot.val() || {});
+  });
+  friendsListeners.push({ ref: friendsRef, event: 'value', callback: friendsCallback });
+
+  // Listen for game invites
+  const invitesRef = database.ref('gameInvites/' + userId);
+  const invitesCallback = invitesRef.on('child_added', (snapshot) => {
+    const invite = snapshot.val();
+    if (invite && invite.status === 'pending') {
+      showGameInvite(invite, snapshot.key);
+    }
+  });
+  friendsListeners.push({ ref: invitesRef, event: 'child_added', callback: invitesCallback });
+}
+
+// Load friends tabs
+function loadFriendsTabs() {
+  const tabs = document.querySelectorAll('.friends-tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      
+      const tabName = tab.dataset.tab;
+      document.getElementById('onlineFriendsList').classList.toggle('hidden', tabName !== 'online');
+      document.getElementById('allFriendsList').classList.toggle('hidden', tabName !== 'all');
+      document.getElementById('friendRequestsList').classList.toggle('hidden', tabName !== 'requests');
+    });
+  });
+}
+
+// Render friends list
+async function renderFriendsList(friends) {
+  const friendIds = Object.keys(friends);
+  const onlineList = document.getElementById('onlineFriendsList');
+  const allList = document.getElementById('allFriendsList');
+
+  if (friendIds.length === 0) {
+    onlineList.innerHTML = `
+      <div class="friends-empty">
+        <i class="bx bxs-user-x"></i>
+        <p>No friends online</p>
+        <span>Add friends to play together!</span>
+      </div>`;
+    allList.innerHTML = `
+      <div class="friends-empty">
+        <i class="bx bxs-group"></i>
+        <p>No friends yet</p>
+        <span>Search for players to add them</span>
+      </div>`;
+    document.getElementById('onlineFriendsCount').textContent = '0';
+    return;
+  }
+
+  // Get presence data
+  const presenceSnapshot = await database.ref('presence').once('value');
+  const presence = presenceSnapshot.val() || {};
+
+  let onlineHtml = '';
+  let allHtml = '';
+  let onlineCount = 0;
+
+  for (const friendId of friendIds) {
+    const friendData = friends[friendId];
+    const isOnline = !!presence[friendId];
+    if (isOnline) onlineCount++;
+
+    const avatar = friendData.avatarUrl 
+      ? `<img src="${friendData.avatarUrl}" alt="">` 
+      : '👤';
+    
+    const itemHtml = `
+      <div class="friend-item" data-user-id="${friendId}">
+        <div class="friend-avatar">
+          ${avatar}
+          <span class="friend-status-dot ${isOnline ? '' : 'offline'}"></span>
+        </div>
+        <div class="friend-info">
+          <div class="friend-name">${escapeHtml(friendData.name || 'Friend')}</div>
+          <div class="friend-status-text ${isOnline ? 'online' : ''}">${isOnline ? 'Online' : 'Offline'}</div>
+        </div>
+        <div class="friend-actions">
+          ${isOnline ? `<button class="friend-action-btn play" onclick="inviteFriendToGame('${friendId}', '${escapeHtml(friendData.name)}')"><i class="bx bxs-joystick"></i></button>` : ''}
+          <button class="friend-action-btn remove" onclick="removeFriend('${friendId}')"><i class="bx bx-user-minus"></i></button>
+        </div>
+      </div>`;
+
+    allHtml += itemHtml;
+    if (isOnline) onlineHtml += itemHtml;
+  }
+
+  onlineList.innerHTML = onlineHtml || `
+    <div class="friends-empty">
+      <i class="bx bxs-user-x"></i>
+      <p>No friends online</p>
+      <span>Invite friends to play!</span>
+    </div>`;
+
+  allList.innerHTML = allHtml;
+  document.getElementById('onlineFriendsCount').textContent = onlineCount.toString();
+}
+
+// Render friend requests
+function renderFriendRequests(requests) {
+  const list = document.getElementById('friendRequestsList');
+  const badge = document.getElementById('requestsCount');
+  const requestIds = Object.keys(requests);
+
+  if (requestIds.length === 0) {
+    list.innerHTML = `
+      <div class="friends-empty">
+        <i class="bx bxs-bell-off"></i>
+        <p>No pending requests</p>
+      </div>`;
+    badge.classList.add('hidden');
+    return;
+  }
+
+  badge.textContent = requestIds.length;
+  badge.classList.remove('hidden');
+
+  let html = '';
+  for (const requesterId of requestIds) {
+    const req = requests[requesterId];
+    const avatar = req.avatarUrl 
+      ? `<img src="${req.avatarUrl}" alt="">` 
+      : '👤';
+
+    html += `
+      <div class="friend-item" data-user-id="${requesterId}">
+        <div class="friend-avatar">${avatar}</div>
+        <div class="friend-info">
+          <div class="friend-name">${escapeHtml(req.name || 'Player')}</div>
+          <div class="friend-status-text">Wants to be friends</div>
+        </div>
+        <div class="friend-actions">
+          <button class="friend-action-btn accept" onclick="acceptFriendRequest('${requesterId}')"><i class="bx bx-check"></i></button>
+          <button class="friend-action-btn decline" onclick="declineFriendRequest('${requesterId}')"><i class="bx bx-x"></i></button>
+        </div>
+      </div>`;
+  }
+
+  list.innerHTML = html;
+}
+
+// Search for friends
+async function searchFriends() {
+  const input = document.getElementById('searchFriendInput');
+  const query = input.value.trim().toLowerCase();
+
+  if (!query || query.length < 2) {
+    toast('Enter at least 2 characters');
+    return;
+  }
+
+  // Search users by nickname
+  const usersRef = database.ref('users');
+  const snapshot = await usersRef.once('value');
+  const users = snapshot.val() || {};
+
+  const results = [];
+  const myFriendsSnapshot = await database.ref('friends/' + currentFirebaseUser.uid).once('value');
+  const myFriends = myFriendsSnapshot.val() || {};
+  const sentRequestsSnapshot = await database.ref('friendRequests').once('value');
+  const allRequests = sentRequestsSnapshot.val() || {};
+
+  Object.keys(users).forEach(userId => {
+    if (userId === currentFirebaseUser.uid) return; // Skip self
+
+    const user = users[userId];
+    const nickname = (user.nickname || user.username || '').toLowerCase();
+
+    if (nickname.includes(query)) {
+      const isFriend = !!myFriends[userId];
+      const requestSent = allRequests[userId]?.[currentFirebaseUser.uid];
+      const requestReceived = allRequests[currentFirebaseUser.uid]?.[userId];
+
+      results.push({
+        id: userId,
+        name: user.nickname || user.username,
+        avatarUrl: user.avatarUrl,
+        isFriend,
+        requestSent: !!requestSent,
+        requestReceived: !!requestReceived
+      });
+    }
+  });
+
+  showSearchResults(results);
+}
+
+// Show search results
+function showSearchResults(results) {
+  const modal = document.getElementById('searchResultsModal');
+  const list = document.getElementById('searchResultsList');
+
+  if (results.length === 0) {
+    list.innerHTML = `
+      <div class="search-no-results">
+        <i class="bx bx-search-alt"></i>
+        <p>No users found</p>
+      </div>`;
+  } else {
+    let html = '';
+    results.forEach(user => {
+      const avatar = user.avatarUrl 
+        ? `<img src="${user.avatarUrl}" alt="">` 
+        : '👤';
+
+      let actionBtn = '';
+      if (user.isFriend) {
+        actionBtn = `<span style="color:#00ff88;font-size:12px;"><i class="bx bx-check"></i> Friends</span>`;
+      } else if (user.requestSent) {
+        actionBtn = `<span style="color:#ffc107;font-size:12px;"><i class="bx bx-time"></i> Pending</span>`;
+      } else if (user.requestReceived) {
+        actionBtn = `<button class="friend-action-btn accept" onclick="acceptFriendRequest('${user.id}'); closeSearchResults();"><i class="bx bx-check"></i></button>`;
+      } else {
+        actionBtn = `<button class="friend-action-btn accept" onclick="sendFriendRequest('${user.id}', '${escapeHtml(user.name)}'); this.outerHTML='<span style=\\'color:#ffc107;font-size:12px;\\'><i class=\\'bx bx-time\\'></i> Sent</span>';"><i class="bx bx-user-plus"></i></button>`;
+      }
+
+      html += `
+        <div class="search-result-item">
+          <div class="friend-avatar">${avatar}</div>
+          <div class="friend-info">
+            <div class="friend-name">${escapeHtml(user.name)}</div>
+          </div>
+          <div class="friend-actions">${actionBtn}</div>
+        </div>`;
+    });
+    list.innerHTML = html;
+  }
+
+  modal.classList.remove('hidden');
+}
+
+function closeSearchResults() {
+  document.getElementById('searchResultsModal').classList.add('hidden');
+}
+
+// Send friend request
+async function sendFriendRequest(targetUserId, targetName) {
+  if (!currentFirebaseUser) return;
+
+  try {
+    await database.ref('friendRequests/' + targetUserId + '/' + currentFirebaseUser.uid).set({
+      name: currentUserData?.nickname || currentUserData?.username || 'Player',
+      avatarUrl: currentUserData?.avatarUrl || null,
+      timestamp: Date.now()
+    });
+    toast('Friend request sent!');
+  } catch (error) {
+    console.error('Error sending friend request:', error);
+    toast('Failed to send request');
+  }
+}
+
+// Accept friend request
+async function acceptFriendRequest(requesterId) {
+  if (!currentFirebaseUser) return;
+
+  try {
+    // Get requester data
+    const reqSnapshot = await database.ref('friendRequests/' + currentFirebaseUser.uid + '/' + requesterId).once('value');
+    const reqData = reqSnapshot.val();
+
+    if (!reqData) return;
+
+    // Add to both friends lists
+    await database.ref('friends/' + currentFirebaseUser.uid + '/' + requesterId).set({
+      name: reqData.name,
+      avatarUrl: reqData.avatarUrl,
+      addedAt: Date.now()
+    });
+
+    await database.ref('friends/' + requesterId + '/' + currentFirebaseUser.uid).set({
+      name: currentUserData?.nickname || currentUserData?.username || 'Player',
+      avatarUrl: currentUserData?.avatarUrl || null,
+      addedAt: Date.now()
+    });
+
+    // Remove request
+    await database.ref('friendRequests/' + currentFirebaseUser.uid + '/' + requesterId).remove();
+
+    toast('Friend added!');
+  } catch (error) {
+    console.error('Error accepting friend request:', error);
+    toast('Failed to accept request');
+  }
+}
+
+// Decline friend request
+async function declineFriendRequest(requesterId) {
+  if (!currentFirebaseUser) return;
+
+  try {
+    await database.ref('friendRequests/' + currentFirebaseUser.uid + '/' + requesterId).remove();
+    toast('Request declined');
+  } catch (error) {
+    console.error('Error declining request:', error);
+  }
+}
+
+// Remove friend
+async function removeFriend(friendId) {
+  if (!currentFirebaseUser) return;
+  if (!confirm('Remove this friend?')) return;
+
+  try {
+    await database.ref('friends/' + currentFirebaseUser.uid + '/' + friendId).remove();
+    await database.ref('friends/' + friendId + '/' + currentFirebaseUser.uid).remove();
+    toast('Friend removed');
+  } catch (error) {
+    console.error('Error removing friend:', error);
+  }
+}
+
+// Invite friend to game
+async function inviteFriendToGame(friendId, friendName) {
+  if (!currentFirebaseUser) return;
+
+  // Show waiting modal
+  const waitingModal = document.getElementById('waitingModal');
+  document.getElementById('waitingForName').textContent = friendName;
+  waitingModal.classList.remove('hidden');
+
+  try {
+    // Create game invite
+    const inviteRef = database.ref('gameInvites/' + friendId).push();
+    currentInvite = {
+      id: inviteRef.key,
+      friendId: friendId,
+      friendName: friendName
+    };
+
+    await inviteRef.set({
+      from: currentFirebaseUser.uid,
+      fromName: currentUserData?.nickname || currentUserData?.username || 'Player',
+      fromAvatar: currentUserData?.avatarUrl || null,
+      category: currentCategory,
+      status: 'pending',
+      timestamp: Date.now()
+    });
+
+    // Listen for response
+    inviteRef.on('value', (snapshot) => {
+      const invite = snapshot.val();
+      if (!invite) {
+        // Invite was deleted (declined)
+        waitingModal.classList.add('hidden');
+        toast('Invite declined');
+        currentInvite = null;
+      } else if (invite.status === 'accepted') {
+        // Start game!
+        waitingModal.classList.add('hidden');
+        inviteRef.off();
+        startGameWithFriend(friendId, friendName, invite.roomId);
+      }
+    });
+
+    // Timeout after 30 seconds
+    inviteTimeout = setTimeout(() => {
+      if (currentInvite) {
+        inviteRef.remove();
+        waitingModal.classList.add('hidden');
+        toast('Invite expired');
+        currentInvite = null;
+      }
+    }, 30000);
+
+  } catch (error) {
+    console.error('Error sending invite:', error);
+    waitingModal.classList.add('hidden');
+    toast('Failed to send invite');
+  }
+}
+
+// Cancel waiting for friend
+function cancelWaiting() {
+  const waitingModal = document.getElementById('waitingModal');
+  waitingModal.classList.add('hidden');
+
+  if (currentInvite) {
+    database.ref('gameInvites/' + currentInvite.friendId + '/' + currentInvite.id).remove();
+    currentInvite = null;
+  }
+
+  if (inviteTimeout) {
+    clearTimeout(inviteTimeout);
+    inviteTimeout = null;
+  }
+}
+
+// Show game invite
+function showGameInvite(invite, inviteKey) {
+  const modal = document.getElementById('gameInviteModal');
+  document.getElementById('inviterName').textContent = invite.fromName;
+
+  currentInvite = {
+    key: inviteKey,
+    from: invite.from,
+    fromName: invite.fromName,
+    category: invite.category
+  };
+
+  modal.classList.remove('hidden');
+
+  // Animate timer bar
+  const timerBar = document.getElementById('inviteTimerBar');
+  timerBar.style.width = '100%';
+  setTimeout(() => {
+    timerBar.style.width = '0%';
+    timerBar.style.transition = 'width 30s linear';
+  }, 100);
+
+  // Auto-decline after 30 seconds
+  inviteTimeout = setTimeout(() => {
+    declineGameInvite();
+  }, 30000);
+}
+
+// Accept game invite
+async function acceptGameInvite() {
+  if (!currentInvite) return;
+
+  const modal = document.getElementById('gameInviteModal');
+  modal.classList.add('hidden');
+
+  if (inviteTimeout) {
+    clearTimeout(inviteTimeout);
+    inviteTimeout = null;
+  }
+
+  try {
+    // Create room
+    const roomRef = database.ref('multiplayer/rooms').push();
+
+    // Update category
+    currentCategory = currentInvite.category || 'actors_photo';
+
+    // Prepare questions
+    const questions = prepareMultiplayerQuestions();
+
+    await roomRef.set({
+      host: {
+        id: currentInvite.from,
+        name: currentInvite.fromName,
+        avatar: null,
+        score: 0,
+        answered: false
+      },
+      guest: {
+        id: currentFirebaseUser.uid,
+        name: currentUserData?.nickname || currentUserData?.username || 'Player',
+        avatar: currentUserData?.avatarUrl || null,
+        score: 0,
+        answered: false
+      },
+      status: 'matched',
+      questions: questions,
+      currentQuestion: 0,
+      createdAt: Date.now()
+    });
+
+    // Update invite with room ID
+    await database.ref('gameInvites/' + currentFirebaseUser.uid + '/' + currentInvite.key).update({
+      status: 'accepted',
+      roomId: roomRef.key
+    });
+
+    // Join as guest
+    mpState.roomId = roomRef.key;
+    mpState.isHost = false;
+    mpState.roomRef = roomRef;
+    mpState.questions = questions;
+    mpState.opponent = {
+      id: currentInvite.from,
+      name: currentInvite.fromName
+    };
+
+    // Show VS screen
+    showMatchFound();
+    setupRoomListeners();
+
+  } catch (error) {
+    console.error('Error accepting invite:', error);
+    toast('Failed to join game');
+  }
+
+  currentInvite = null;
+}
+
+// Decline game invite
+function declineGameInvite() {
+  const modal = document.getElementById('gameInviteModal');
+  modal.classList.add('hidden');
+
+  if (inviteTimeout) {
+    clearTimeout(inviteTimeout);
+    inviteTimeout = null;
+  }
+
+  if (currentInvite) {
+    database.ref('gameInvites/' + currentFirebaseUser.uid + '/' + currentInvite.key).remove();
+    currentInvite = null;
+  }
+}
+
+// Start game with friend (for inviter)
+function startGameWithFriend(friendId, friendName, roomId) {
+  mpState.roomId = roomId;
+  mpState.isHost = true;
+  mpState.roomRef = database.ref('multiplayer/rooms/' + roomId);
+  mpState.opponent = { id: friendId, name: friendName };
+
+  // Get room data and start
+  mpState.roomRef.once('value').then(snapshot => {
+    const room = snapshot.val();
+    if (room) {
+      mpState.questions = room.questions;
+      showMatchFound();
+      setupRoomListeners();
+
+      // Start countdown after a delay
+      setTimeout(() => startCountdown(), 1500);
+    }
+  });
+}
+
+// Show match found screen
+function showMatchFound() {
+  const mpMatchFound = document.getElementById('mpMatchFound');
+  showOnly(mpMatchFound);
+
+  document.getElementById('mpYourName').textContent = 
+    currentUserData?.nickname || currentUserData?.username || 'You';
+  document.getElementById('mpOpponentName').textContent = 
+    mpState.opponent?.name || 'Opponent';
+}
+
+// Update user profile modal with friend buttons
+function updateProfileFriendButtons(userId) {
+  if (!currentFirebaseUser || userId === currentFirebaseUser.uid) {
+    // Hide all buttons for own profile
+    document.getElementById('addFriendBtn')?.classList.add('hidden');
+    document.getElementById('removeFriendBtn')?.classList.add('hidden');
+    document.getElementById('inviteGameBtn')?.classList.add('hidden');
+    document.getElementById('pendingRequestLabel')?.classList.add('hidden');
+    return;
+  }
+
+  const addBtn = document.getElementById('addFriendBtn');
+  const removeBtn = document.getElementById('removeFriendBtn');
+  const inviteBtn = document.getElementById('inviteGameBtn');
+  const pendingLabel = document.getElementById('pendingRequestLabel');
+
+  // Check friendship status
+  Promise.all([
+    database.ref('friends/' + currentFirebaseUser.uid + '/' + userId).once('value'),
+    database.ref('friendRequests/' + userId + '/' + currentFirebaseUser.uid).once('value'),
+    database.ref('presence/' + userId).once('value')
+  ]).then(([friendSnap, requestSnap, presenceSnap]) => {
+    const isFriend = friendSnap.exists();
+    const requestPending = requestSnap.exists();
+    const isOnline = presenceSnap.exists();
+
+    addBtn?.classList.toggle('hidden', isFriend || requestPending);
+    removeBtn?.classList.toggle('hidden', !isFriend);
+    inviteBtn?.classList.toggle('hidden', !isFriend || !isOnline);
+    pendingLabel?.classList.toggle('hidden', !requestPending || isFriend);
+
+    // Set up button handlers
+    if (addBtn) {
+      addBtn.onclick = () => {
+        sendFriendRequest(userId);
+        addBtn.classList.add('hidden');
+        pendingLabel?.classList.remove('hidden');
+      };
+    }
+
+    if (removeBtn) {
+      removeBtn.onclick = () => removeFriend(userId);
+    }
+
+    if (inviteBtn) {
+      const userName = document.getElementById('userProfileName')?.textContent || 'Friend';
+      inviteBtn.onclick = () => {
+        closeUserProfileModal();
+        inviteFriendToGame(userId, userName);
+      };
+    }
+  });
+}
+
+// Modified start1v1 - now shows friends screen
+function start1v1() {
+  if (!currentFirebaseUser) {
+    toast('Please login first');
+    return;
+  }
+  showFriendsScreen();
+}
+
+// ===== NOTIFICATION SYSTEM =====
+async function initializeMessaging() {
+  try {
+    // Check if messaging is supported
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+      console.log('Push notifications not supported');
+      return false;
+    }
+    
+    // Register service worker
+    const registration = await navigator.serviceWorker.register('/sw.js');
+    console.log('Service Worker registered:', registration);
+    
+    // Initialize Firebase Messaging
+    messaging = firebase.messaging();
+    
+    return true;
+  } catch (error) {
+    console.error('Failed to initialize messaging:', error);
+    return false;
+  }
+}
+
+async function requestNotificationPermission() {
+  if (!('Notification' in window)) {
+    console.log('Notifications not supported');
+    return false;
+  }
+  
+  if (Notification.permission === 'granted') {
+    notificationsEnabled = true;
+    await subscribeToPush();
+    return true;
+  }
+  
+  if (Notification.permission !== 'denied') {
+    const permission = await Notification.requestPermission();
+    notificationsEnabled = permission === 'granted';
+    if (notificationsEnabled) {
+      await subscribeToPush();
+    }
+    return notificationsEnabled;
+  }
+  
+  return false;
+}
+
+async function subscribeToPush() {
+  try {
+    if (!messaging) {
+      const initialized = await initializeMessaging();
+      if (!initialized) return null;
+    }
+    
+    // Get FCM token
+    const token = await messaging.getToken({ vapidKey: VAPID_KEY });
+    
+    if (token && currentFirebaseUser) {
+      console.log('FCM Token:', token);
+      
+      // Save token to user's data in Firebase
+      await database.ref('users/' + currentFirebaseUser.uid + '/fcmTokens/' + token.substring(0, 20)).set({
+        token: token,
+        createdAt: Date.now(),
+        platform: navigator.userAgent.includes('Mobile') ? 'mobile' : 'desktop'
+      });
+      
+      console.log('FCM token saved to database');
+      return token;
+    }
+  } catch (error) {
+    console.error('Failed to get FCM token:', error);
+  }
+  return null;
+}
+
+// Handle foreground messages
+function setupForegroundMessaging() {
+  if (!messaging) return;
+  
+  messaging.onMessage((payload) => {
+    console.log('Foreground message received:', payload);
+    
+    // Show notification if chat is not focused
+    const isChatOpen = !chatScreen?.classList.contains('hidden');
+    if (!isChatOpen || !document.hasFocus()) {
+      showNotification(
+        payload.notification?.title || 'New Message',
+        payload.notification?.body || '',
+        payload.notification?.icon
+      );
+    }
+  });
+}
+
+function showNotification(title, body, icon) {
+  if (!notificationsEnabled || Notification.permission !== 'granted') {
+    return;
+  }
+  
+  // Only show if page is not focused
+  if (document.hasFocus()) {
+    return;
+  }
+  
+  const notification = new Notification(title, {
+    body: body,
+    icon: icon || 'images/icons/logo-192.png',
+    badge: 'images/icons/logo-192.png',
+    tag: 'chat-message',
+    renotify: true,
+    vibrate: [200, 100, 200]
+  });
+  
+  notification.onclick = () => {
+    window.focus();
+    const chatBtn = document.querySelector('[data-nav="chat"]');
+    if (chatBtn) chatBtn.click();
+    notification.close();
+  };
+  
+  setTimeout(() => notification.close(), 5000);
+}
+
+// Listen for messages from service worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message', (event) => {
+    if (event.data?.type === 'openChat') {
+      const chatBtn = document.querySelector('[data-nav="chat"]');
+      if (chatBtn) chatBtn.click();
+    }
+  });
+}
 
 // ===== FIREBASE AUTH FUNCTIONS =====
 async function registerWithFirebase(email, password, username, birthdate, country, firstName, lastName) {
@@ -88,6 +1403,11 @@ auth.onAuthStateChanged(async (user) => {
       
       // Setup chat listeners
       setupChatListeners();
+      
+      // Initialize push notifications
+      await initializeMessaging();
+      await requestNotificationPermission();
+      setupForegroundMessaging();
       
       // Render home screen
       showOnly(homeScreen);
@@ -173,6 +1493,13 @@ function startChatMessageListener() {
       const isChatOpen = !chatScreen.classList.contains('hidden');
       if (!isChatOpen && message.userId !== currentFirebaseUser?.uid) {
         showChatBadge();
+        
+        // Show push notification
+        showNotification(
+          message.username || 'New Message',
+          message.text,
+          message.avatarUrl
+        );
       }
     }
   });
@@ -569,6 +1896,9 @@ async function openUserProfile(userId) {
       `;
       achList.appendChild(achEl);
     });
+
+    // Update friend buttons
+    updateProfileFriendButtons(userId);
     
     // Show modal
     modal.classList.remove('hidden');
@@ -709,7 +2039,8 @@ async function loadDB() {
 
 function showOnly(section) {
   console.log('showOnly called for:', section?.id);
-  [authScreen, homeScreen, levelScreen, quizScreen, leaderboardScreen, chatScreen].forEach(s => {
+  const mpMatchFound = document.getElementById('mpMatchFound');
+  [authScreen, homeScreen, levelScreen, quizScreen, leaderboardScreen, chatScreen, multiplayerLobby, multiplayerGame, multiplayerResult, mpMatchFound].forEach(s => {
     if (s) s.classList.add("hidden");
   });
   if (section) {
@@ -720,7 +2051,7 @@ function showOnly(section) {
     // Скрыть/показать навигацию в зависимости от экрана
     const navGlass = document.querySelector('.nav-glass');
     if (navGlass) {
-      if (section.id === 'authScreen') {
+      if (section.id === 'authScreen' || section.id === 'multiplayerLobby' || section.id === 'multiplayerGame') {
         navGlass.classList.add('nav-hidden');
       } else {
         navGlass.classList.remove('nav-hidden');
@@ -1241,6 +2572,44 @@ function wireEvents() {
       startQuiz();
     }
   });
+  
+  // Multiplayer 1v1
+  document.getElementById("start1v1")?.addEventListener("click", () => {
+    if (selectedLevel) {
+      currentCategory = selectedLevel.id;
+      start1v1();
+    }
+  });
+  
+  document.getElementById("backFromLobby")?.addEventListener("click", () => {
+    cleanupMultiplayer();
+    showOnly(homeScreen);
+    renderHome();
+  });
+  
+  document.getElementById("mpPlayAgain")?.addEventListener("click", () => {
+    start1v1();
+  });
+  
+  document.getElementById("mpBackHome")?.addEventListener("click", () => {
+    showOnly(homeScreen);
+    renderHome();
+  });
+
+  // Friends system
+  document.getElementById("searchFriendBtn")?.addEventListener("click", searchFriends);
+  document.getElementById("searchFriendInput")?.addEventListener("keypress", (e) => {
+    if (e.key === 'Enter') searchFriends();
+  });
+  document.getElementById("closeSearchResults")?.addEventListener("click", closeSearchResults);
+  document.getElementById("searchResultsModal")?.addEventListener("click", (e) => {
+    if (e.target.id === 'searchResultsModal') closeSearchResults();
+  });
+
+  // Game invites
+  document.getElementById("acceptInvite")?.addEventListener("click", acceptGameInvite);
+  document.getElementById("declineInvite")?.addEventListener("click", declineGameInvite);
+  document.getElementById("cancelWaiting")?.addEventListener("click", cancelWaiting);
   
   document.getElementById("backToHome")?.addEventListener("click", () => {
     showOnly(homeScreen);

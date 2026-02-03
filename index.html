@@ -18,6 +18,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js"></script>
 </head>
 
 <body>
@@ -200,7 +201,208 @@
     <button id="modeHard" class="mode-btn" onclick="setMode('hard')">Hard</button>
   </div>
 </div>
-      <button id="startGame" class="big-btn" type="button">Start</button>
+      <button id="startGame" class="big-btn" type="button">Start Solo</button>
+      <button id="start1v1" class="big-btn btn-1v1" type="button">
+        <i class="bx bxs-user-plus"></i> Play 1v1
+      </button>
+    </div>
+  </section>
+
+  <!-- MULTIPLAYER LOBBY - FRIENDS LIST -->
+  <section id="multiplayerLobby" class="screen hidden">
+    <div class="phone blue">
+      <header class="mp-header">
+        <button id="backFromLobby" class="icon-x" type="button"><i class="bx bx-x"></i></button>
+        <h2>Play with Friends</h2>
+        <div style="width:40px"></div>
+      </header>
+
+      <div class="mp-lobby-content">
+        <!-- Tabs -->
+        <div class="friends-tabs">
+          <button class="friends-tab active" data-tab="online">
+            <i class="bx bxs-circle"></i> Online
+            <span class="friends-count" id="onlineFriendsCount">0</span>
+          </button>
+          <button class="friends-tab" data-tab="all">
+            <i class="bx bxs-group"></i> All Friends
+          </button>
+          <button class="friends-tab" data-tab="requests">
+            <i class="bx bxs-bell"></i> Requests
+            <span class="friends-count friends-badge hidden" id="requestsCount">0</span>
+          </button>
+        </div>
+
+        <!-- Online Friends -->
+        <div class="friends-list" id="onlineFriendsList">
+          <div class="friends-empty">
+            <i class="bx bxs-user-x"></i>
+            <p>No friends online</p>
+            <span>Add friends to play together!</span>
+          </div>
+        </div>
+
+        <!-- All Friends -->
+        <div class="friends-list hidden" id="allFriendsList">
+          <div class="friends-empty">
+            <i class="bx bxs-group"></i>
+            <p>No friends yet</p>
+            <span>Search for players to add them</span>
+          </div>
+        </div>
+
+        <!-- Friend Requests -->
+        <div class="friends-list hidden" id="friendRequestsList">
+          <div class="friends-empty">
+            <i class="bx bxs-bell-off"></i>
+            <p>No pending requests</p>
+          </div>
+        </div>
+
+        <!-- Add Friend Section -->
+        <div class="add-friend-section">
+          <div class="add-friend-input">
+            <input type="text" id="searchFriendInput" placeholder="Search by nickname...">
+            <button id="searchFriendBtn" class="add-friend-btn">
+              <i class="bx bx-search"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH RESULTS MODAL -->
+  <div id="searchResultsModal" class="modal hidden">
+    <div class="modal-card search-results-card">
+      <div class="modal-header">
+        <h3>Search Results</h3>
+        <button id="closeSearchResults" class="icon-x" type="button">
+          <i class="bx bx-x"></i>
+        </button>
+      </div>
+      <div class="search-results-list" id="searchResultsList">
+        <!-- Results will be added here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME INVITE MODAL -->
+  <div id="gameInviteModal" class="modal hidden">
+    <div class="modal-card invite-card">
+      <div class="invite-icon">🎮</div>
+      <h3>Game Invite!</h3>
+      <p><span id="inviterName">Player</span> wants to play 1v1 with you!</p>
+      <div class="invite-buttons">
+        <button id="acceptInvite" class="big-btn">Accept</button>
+        <button id="declineInvite" class="big-btn btn-secondary">Decline</button>
+      </div>
+      <div class="invite-timer">
+        <div class="invite-timer-bar" id="inviteTimerBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WAITING FOR FRIEND MODAL -->
+  <div id="waitingModal" class="modal hidden">
+    <div class="modal-card waiting-card">
+      <div class="mp-loader"></div>
+      <h3>Waiting for <span id="waitingForName">Friend</span>...</h3>
+      <p>Invitation sent!</p>
+      <button id="cancelWaiting" class="big-btn btn-secondary">Cancel</button>
+    </div>
+  </div>
+
+  <!-- MATCH FOUND - VS SCREEN -->
+  <section id="mpMatchFound" class="screen hidden">
+    <div class="phone blue">
+      <div class="mp-lobby-content">
+        <div class="mp-players" id="mpPlayers">
+          <div class="mp-player mp-player-you">
+            <div class="mp-avatar" id="mpYourAvatar">👤</div>
+            <span class="mp-name" id="mpYourName">You</span>
+          </div>
+          <div class="mp-vs">VS</div>
+          <div class="mp-player mp-player-opponent">
+            <div class="mp-avatar" id="mpOpponentAvatar">👤</div>
+            <span class="mp-name" id="mpOpponentName">Opponent</span>
+          </div>
+        </div>
+
+        <div class="mp-countdown" id="mpCountdown">
+          <span class="mp-countdown-num">3</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MULTIPLAYER GAME -->
+  <section id="multiplayerGame" class="screen hidden">
+    <div class="phone blue">
+      <header class="mp-game-header">
+        <div class="mp-score-panel">
+          <div class="mp-score-you">
+            <span class="mp-score-name" id="mpGameYourName">You</span>
+            <span class="mp-score-num" id="mpYourScore">0</span>
+          </div>
+          <div class="mp-game-timer">
+            <div class="circle" id="mpTimerCircle">15</div>
+          </div>
+          <div class="mp-score-opponent">
+            <span class="mp-score-name" id="mpGameOpponentName">Opponent</span>
+            <span class="mp-score-num" id="mpOpponentScore">0</span>
+          </div>
+        </div>
+        <div class="mp-progress-bar">
+          <div class="mp-progress-fill" id="mpProgressFill"></div>
+          <span class="mp-progress-text" id="mpProgressText">1/10</span>
+        </div>
+      </header>
+
+      <div class="mp-game-body">
+        <div id="mpQuestionImageContainer" class="hidden">
+          <img id="mpQuestionImage" src="" alt="Question Image">
+        </div>
+
+        <h2 class="qtext" id="mpQuestionText">Question</h2>
+
+        <div class="answers" id="mpAnswers"></div>
+
+        <div class="mp-opponent-status" id="mpOpponentStatus">
+          <i class="bx bx-loader-alt bx-spin"></i>
+          <span>Opponent is thinking...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MULTIPLAYER RESULT -->
+  <section id="multiplayerResult" class="screen hidden">
+    <div class="phone mp-result-phone">
+      <div class="mp-result-content">
+        <div class="mp-result-icon" id="mpResultIcon">🏆</div>
+        <h1 class="mp-result-title" id="mpResultTitle">Victory!</h1>
+        <p class="mp-result-subtitle" id="mpResultSubtitle">You won the match!</p>
+
+        <div class="mp-result-scores">
+          <div class="mp-result-player mp-result-you">
+            <div class="mp-result-avatar" id="mpResultYourAvatar">👤</div>
+            <span class="mp-result-name" id="mpResultYourName">You</span>
+            <span class="mp-result-score" id="mpResultYourScore">5</span>
+          </div>
+          <div class="mp-result-divider">-</div>
+          <div class="mp-result-player mp-result-opponent">
+            <span class="mp-result-score" id="mpResultOpponentScore">3</span>
+            <span class="mp-result-name" id="mpResultOpponentName">Opponent</span>
+            <div class="mp-result-avatar" id="mpResultOpponentAvatar">👤</div>
+          </div>
+        </div>
+
+        <div class="mp-result-buttons">
+          <button id="mpPlayAgain" class="big-btn">Play Again</button>
+          <button id="mpBackHome" class="big-btn btn-secondary">Back to Home</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -355,6 +557,22 @@
         </div>
         <h2 id="userProfileName">Username</h2>
         <p id="userProfileJoined" class="user-profile-joined">Member since 2024</p>
+      </div>
+
+      <!-- Friend Action Buttons -->
+      <div class="user-profile-actions" id="userProfileActions">
+        <button id="addFriendBtn" class="profile-action-btn add-friend hidden">
+          <i class="bx bx-user-plus"></i> Add Friend
+        </button>
+        <button id="removeFriendBtn" class="profile-action-btn remove-friend hidden">
+          <i class="bx bx-user-minus"></i> Remove Friend
+        </button>
+        <button id="inviteGameBtn" class="profile-action-btn invite-game hidden">
+          <i class="bx bxs-joystick"></i> Invite to Game
+        </button>
+        <span id="pendingRequestLabel" class="pending-label hidden">
+          <i class="bx bx-time"></i> Request Pending
+        </span>
       </div>
       
       <div class="user-profile-stats">

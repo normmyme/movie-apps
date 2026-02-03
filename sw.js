@@ -45,3 +45,72 @@ self.addEventListener('fetch', (event) => {
       .then(response => response || fetch(event.request))
   );
 });
+
+// ===== PUSH NOTIFICATIONS =====
+self.addEventListener('push', (event) => {
+  console.log('Push received:', event);
+  
+  let data = {
+    title: 'Movie Quiz',
+    body: 'You have a new message!',
+    icon: '/images/icons/logo-192.png',
+    badge: '/images/icons/logo-192.png'
+  };
+  
+  if (event.data) {
+    try {
+      data = { ...data, ...event.data.json() };
+    } catch (e) {
+      data.body = event.data.text();
+    }
+  }
+  
+  const options = {
+    body: data.body,
+    icon: data.icon || '/images/icons/logo-192.png',
+    badge: data.badge || '/images/icons/logo-192.png',
+    vibrate: [200, 100, 200],
+    tag: 'chat-notification',
+    renotify: true,
+    data: {
+      url: data.url || '/',
+      userId: data.userId
+    },
+    actions: [
+      { action: 'open', title: 'Open Chat' },
+      { action: 'close', title: 'Dismiss' }
+    ]
+  };
+  
+  event.waitUntil(
+    self.registration.showNotification(data.title, options)
+  );
+});
+
+// Handle notification click
+self.addEventListener('notificationclick', (event) => {
+  console.log('Notification clicked:', event);
+  event.notification.close();
+  
+  if (event.action === 'close') {
+    return;
+  }
+  
+  // Open or focus the app
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true })
+      .then((clientList) => {
+        // If app is open, focus it
+        for (const client of clientList) {
+          if (client.url.includes('index.html') && 'focus' in client) {
+            client.postMessage({ type: 'openChat' });
+            return client.focus();
+          }
+        }
+        // Otherwise open new window
+        if (clients.openWindow) {
+          return clients.openWindow('/index.html#chat');
+        }
+      })
+  );
+});
