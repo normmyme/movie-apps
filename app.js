@@ -213,13 +213,32 @@ function displayChatMessage(message) {
     minute: '2-digit' 
   });
   
-  messageDiv.innerHTML = `
-    ${!isOwn ? `<div class="message-sender">${escapeHtml(message.username)}</div>` : ''}
-    <div class="message-bubble">
-      <p class="message-text">${escapeHtml(message.text)}</p>
-      <span class="message-time">${time}</span>
-    </div>
-  `;
+  // Default avatar SVG
+  const defaultAvatar = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23667eea'/%3E%3Ctext x='20' y='26' text-anchor='middle' fill='white' font-size='16' font-family='Arial'%3E👤%3C/text%3E%3C/svg%3E";
+  const avatarSrc = message.avatarUrl || defaultAvatar;
+  
+  if (isOwn) {
+    // Моё сообщение - аватарка справа
+    messageDiv.innerHTML = `
+      <div class="message-bubble">
+        <p class="message-text">${escapeHtml(message.text)}</p>
+        <span class="message-time">${time}</span>
+      </div>
+      <img class="chat-avatar" src="${avatarSrc}" alt="avatar">
+    `;
+  } else {
+    // Сообщение собеседника - аватарка слева
+    messageDiv.innerHTML = `
+      <img class="chat-avatar" src="${avatarSrc}" alt="avatar">
+      <div class="message-content">
+        <div class="message-sender">${escapeHtml(message.username)}</div>
+        <div class="message-bubble">
+          <p class="message-text">${escapeHtml(message.text)}</p>
+          <span class="message-time">${time}</span>
+        </div>
+      </div>
+    `;
+  }
   
   messagesContainer.appendChild(messageDiv);
   messagesContainer.scrollTop = messagesContainer.scrollHeight;
@@ -238,6 +257,7 @@ async function sendChatMessage(text) {
       text: text.trim(),
       username: currentUserData?.username || 'Anonymous',
       userId: currentFirebaseUser.uid,
+      avatarUrl: currentUserData?.avatarUrl || null,
       timestamp: Date.now()
     };
     

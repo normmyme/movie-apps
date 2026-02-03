@@ -2119,8 +2119,9 @@ body{
 
 .chat-message {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 8px;
   animation: messageSlide 0.3s ease-out;
 }
 
@@ -2136,11 +2137,29 @@ body{
 }
 
 .chat-message.own {
-  align-items: flex-end;
+  flex-direction: row;
+  justify-content: flex-end;
 }
 
 .chat-message.other {
-  align-items: flex-start;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.chat-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.message-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 70%;
 }
 
 .message-sender {
