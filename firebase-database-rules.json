@@ -1,0 +1,26 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": true,
+        ".write": "$uid === auth.uid"
+      }
+    },
+    "chat": {
+      "messages": {
+        ".read": "auth != null",
+        ".write": "auth != null && newData.child('text').val().length <= 500",
+        "$messageId": {
+          ".validate": "newData.hasChildren(['text', 'username', 'userId', 'timestamp'])"
+        },
+        ".indexOn": ["timestamp"]
+      }
+    },
+    "presence": {
+      "$uid": {
+        ".read": true,
+        ".write": "$uid === auth.uid"
+      }
+    }
+  }
+}

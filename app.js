@@ -116,15 +116,13 @@ function setupUserPresence(userId) {
 }
 
 // ===== CHAT FUNCTIONS =====
+let chatListenersActive = false;
+
 function setupChatListeners() {
+  if (chatListenersActive) return; // Avoid duplicate listeners
+  
   chatMessagesRef = database.ref('chat/messages').limitToLast(50);
   onlineUsersRef = database.ref('presence');
-  
-  // Listen for new messages
-  chatMessagesRef.on('child_added', (snapshot) => {
-    const message = snapshot.val();
-    displayChatMessage(message);
-  });
   
   // Update online count
   onlineUsersRef.on('value', (snapshot) => {
@@ -134,11 +132,49 @@ function setupChatListeners() {
       countEl.textContent = count + ' online';
     }
   });
+  
+  chatListenersActive = true;
+}
+
+function startChatMessageListener() {
+  if (!chatMessagesRef) return;
+  
+  // Remove old listener
+  chatMessagesRef.off('child_added');
+  
+  // Track last timestamp to only show new messages
+  let initialLoad = true;
+  let lastTimestamp = Date.now();
+  
+  chatMessagesRef.on('child_added', (snapshot) => {
+    const message = snapshot.val();
+    
+    // On initial load, don't auto-display (we'll load them manually)
+    if (initialLoad) {
+      return;
+    }
+    
+    // Only display new messages after initial load
+    if (message.timestamp > lastTimestamp) {
+      displayChatMessage(message);
+    }
+  });
+  
+  // After a short delay, start showing new messages
+  setTimeout(() => {
+    initialLoad = false;
+    lastTimestamp = Date.now();
+  }, 500);
 }
 
 function displayChatMessage(message) {
   const messagesContainer = document.getElementById('chatMessages');
-  if (!messagesContainer) return;
+  if (!messagesContainer) {
+    console.log('No messages container found');
+    return;
+  }
+  
+  console.log('Displaying message:', message);
   
   // Remove empty state if exists
   const emptyState = messagesContainer.querySelector('.chat-empty');
@@ -146,9 +182,17 @@ function displayChatMessage(message) {
     emptyState.remove();
   }
   
+  // Check if message already exists (prevent duplicates)
+  const messageId = `msg-${message.userId}-${message.timestamp}`;
+  if (messagesContainer.querySelector(`[data-message-id="${messageId}"]`)) {
+    console.log('Message already exists, skipping');
+    return; // Message already displayed
+  }
+  
   const messageDiv = document.createElement('div');
   const isOwn = message.userId === currentFirebaseUser?.uid;
   messageDiv.className = `chat-message ${isOwn ? 'own' : 'other'}`;
+  messageDiv.setAttribute('data-message-id', messageId);
   
   const time = new Date(message.timestamp).toLocaleTimeString('en-US', { 
     hour: '2-digit', 
@@ -165,21 +209,37 @@ function displayChatMessage(message) {
   
   messagesContainer.appendChild(messageDiv);
   messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  
+  console.log('Message displayed successfully');
 }
 
 async function sendChatMessage(text) {
-  if (!text.trim() || !currentFirebaseUser) return;
+  if (!text.trim() || !currentFirebaseUser) {
+    console.log('Cannot send: empty text or no user');
+    return;
+  }
   
   try {
-    await database.ref('chat/messages').push({
+    const messageData = {
       text: text.trim(),
       username: currentUserData?.username || 'Anonymous',
       userId: currentFirebaseUser.uid,
       timestamp: Date.now()
-    });
+    };
+    
+    console.log('Sending message:', messageData);
+    
+    await database.ref('chat/messages').push(messageData);
+    
+    console.log('Message sent successfully');
+    
+    // Clear input
+    const chatInput = document.getElementById('chatInput');
+    if (chatInput) chatInput.value = '';
+    
   } catch (error) {
     console.error('Error sending message:', error);
-    toast('Failed to send message');
+    toast('Failed to send message: ' + error.message);
   }
 }
 
@@ -190,24 +250,66 @@ function escapeHtml(text) {
 }
 
 function showChatScreen() {
+  console.log('Opening chat screen...');
   showOnly(chatScreen);
   
-  // Clear and setup messages
+  // Clear messages container first
   const messagesContainer = document.getElementById('chatMessages');
   if (messagesContainer) {
     messagesContainer.innerHTML = `
       <div class="chat-empty">
         <i class="bx bxs-message-rounded-dots"></i>
-        <p>No messages yet<br>Be the first to say hi!</p>
+        <p>Loading messages...</p>
       </div>
     `;
+  }
+  
+  // Load existing messages
+  if (chatMessagesRef) {
+    console.log('Loading existing messages...');
+    chatMessagesRef.once('value', (snapshot) => {
+      const container = document.getElementById('chatMessages');
+      if (!container) {
+        console.log('Container not found!');
+        return;
+      }
+      
+      console.log('Messages count:', snapshot.numChildren());
+      
+      // Clear container
+      container.innerHTML = '';
+      
+      if (!snapshot.exists() || snapshot.numChildren() === 0) {
+        console.log('No messages found');
+        container.innerHTML = `
+          <div class="chat-empty">
+            <i class="bx bxs-message-rounded-dots"></i>
+            <p>No messages yet<br>Be the first to say hi!</p>
+          </div>
+        `;
+      } else {
+        // Display all existing messages
+        console.log('Displaying messages...');
+        snapshot.forEach((childSnapshot) => {
+          displayChatMessage(childSnapshot.val());
+        });
+      }
+      
+      // Now start listening for new messages
+      console.log('Starting message listener...');
+      startChatMessageListener();
+    }).catch(error => {
+      console.error('Error loading messages:', error);
+    });
+  } else {
+    console.error('chatMessagesRef is not initialized!');
   }
   
   // Input field
   const chatInput = document.getElementById('chatInput');
   if (chatInput) {
     chatInput.value = '';
-    chatInput.focus();
+    setTimeout(() => chatInput.focus(), 100);
   }
 }
 
