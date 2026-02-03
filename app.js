@@ -345,6 +345,35 @@ function hideChatBadge() {
   }
 }
 
+async function clearChatMessages() {
+  if (!currentFirebaseUser) {
+    alert('Вы должны быть авторизованы');
+    return;
+  }
+  
+  const confirmed = confirm('Удалить все сообщения из чата? Это действие нельзя отменить.');
+  if (!confirmed) return;
+  
+  try {
+    await database.ref('chat/messages').remove();
+    
+    const messagesContainer = document.getElementById('chatMessages');
+    if (messagesContainer) {
+      messagesContainer.innerHTML = `
+        <div class="chat-empty">
+          <i class="bx bxs-message-rounded-dots"></i>
+          <p>No messages yet<br>Be the first to say hi!</p>
+        </div>
+      `;
+    }
+    
+    toast('Чат очищен');
+  } catch (error) {
+    console.error('Error clearing chat:', error);
+    alert('Ошибка при очистке чата: ' + error.message);
+  }
+}
+
 // ===== ORIGINAL CODE BELOW (MODIFIED FOR FIREBASE) =====
 
 const STORE_KEY = "movieQuiz_v3";
@@ -833,6 +862,8 @@ function wireEvents() {
   document.getElementById("backFromChat")?.addEventListener("click", () => {
     showOnly(homeScreen);
   });
+  
+  document.getElementById("clearChat")?.addEventListener("click", clearChatMessages);
   
   document.getElementById("quitQuiz")?.addEventListener("click", () => {
     if (confirm("Quit this game?")) {
