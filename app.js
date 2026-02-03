@@ -716,6 +716,16 @@ function showOnly(section) {
     section.classList.remove("hidden");
     console.log('Section', section.id, 'is now visible');
     updateNavigation(section.id);
+    
+    // Скрыть/показать навигацию в зависимости от экрана
+    const navGlass = document.querySelector('.nav-glass');
+    if (navGlass) {
+      if (section.id === 'authScreen') {
+        navGlass.classList.add('nav-hidden');
+      } else {
+        navGlass.classList.remove('nav-hidden');
+      }
+    }
   }
 }
 

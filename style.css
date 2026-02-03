@@ -277,6 +277,7 @@ input, textarea, select {
   width: calc(100% - 36px);
   max-width: 360px;
   height: 64px;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 
   padding: 0 14px;
   border-radius: 999px;
@@ -299,6 +300,12 @@ input, textarea, select {
     inset 0 1px 0 rgba(255,255,255,.22);
 
   z-index: 300;
+}
+
+.nav-glass.nav-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* кнопки */
@@ -1141,11 +1148,14 @@ body{
   background: linear-gradient(120deg,#d7e6ff,#f3f3ff);
 }
 .auth-card{
-  width:min(420px, 100%);
+  width: 100%;
+  max-width: 420px;
   background:#fff;
   border-radius:22px;
   box-shadow:0 20px 60px rgba(0,0,0,.12);
-  padding:16px;
+  padding:20px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 .auth-tabs{
   display:flex;
@@ -1646,10 +1656,22 @@ body{
 .field-row {
   display: flex;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .field-half {
   flex: 1;
+  min-width: 120px;
+}
+
+@media (max-width: 360px) {
+  .field-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  .field-half {
+    width: 100%;
+  }
 }
 
 /* Legacy styles - keep for compatibility */
