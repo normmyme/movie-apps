@@ -2,7 +2,7 @@
 const firebaseConfig = {
   apiKey: "AIzaSyBioRAij6OlwcL1Uz1UYQnvoFtAs_g4lLw",
   authDomain: "movie-quiz-c7919.firebaseapp.com",
-  databaseURL: "https://movie-quiz-c7919-default-rtdb.firebaseio.com",
+  databaseURL: "https://movie-quiz-c7919-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "movie-quiz-c7919",
   storageBucket: "movie-quiz-c7919.firebasestorage.app",
   messagingSenderId: "927652239463",
@@ -70,23 +70,31 @@ async function logoutFromFirebase() {
 
 // Listen for auth state changes
 auth.onAuthStateChanged(async (user) => {
+  console.log('Auth state changed. User:', user);
   if (user) {
     currentFirebaseUser = user;
     
     // Load user data
-    const snapshot = await database.ref('users/' + user.uid).once('value');
-    currentUserData = snapshot.val();
-    
-    // Setup presence
-    setupUserPresence(user.uid);
-    
-    // Setup chat listeners
-    setupChatListeners();
-    
-    // Render home screen
-    showOnly(homeScreen);
-    renderHome();
+    try {
+      const snapshot = await database.ref('users/' + user.uid).once('value');
+      currentUserData = snapshot.val();
+      console.log('User data loaded:', currentUserData);
+      
+      // Setup presence
+      setupUserPresence(user.uid);
+      
+      // Setup chat listeners
+      setupChatListeners();
+      
+      // Render home screen
+      showOnly(homeScreen);
+      renderHome();
+    } catch (error) {
+      console.error('Error loading user data:', error);
+      alert('Failed to load user data: ' + error.message);
+    }
   } else {
+    console.log('User not authenticated, showing auth screen');
     currentFirebaseUser = null;
     currentUserData = null;
     showOnly(authScreen);
@@ -414,10 +422,14 @@ async function loadDB() {
 }
 
 function showOnly(section) {
+  console.log('showOnly called for:', section?.id);
   [authScreen, homeScreen, levelScreen, quizScreen, leaderboardScreen, chatScreen].forEach(s => {
     if (s) s.classList.add("hidden");
   });
-  if (section) section.classList.remove("hidden");
+  if (section) {
+    section.classList.remove("hidden");
+    console.log('Section', section.id, 'is now visible');
+  }
 }
 
 function toast(msg) {
@@ -692,11 +704,19 @@ async function onAvatarPicked(file) {
 
 // ===== RENDER & NAVIGATION =====
 function renderHome() {
-  if (!currentUserData) return;
+  console.log('renderHome called. currentUserData:', currentUserData);
+  if (!currentUserData) {
+    console.log('No user data, skipping render');
+    return;
+  }
   
   const cards = document.getElementById("levelCards");
-  if (!cards) return;
+  if (!cards) {
+    console.log('levelCards element not found!');
+    return;
+  }
   
+  console.log('Rendering', LEVELS.length, 'level cards');
   cards.innerHTML = "";
   
   LEVELS.forEach(lv => {
@@ -723,6 +743,8 @@ function renderHome() {
     
     cards.appendChild(el);
   });
+  
+  console.log('Cards rendered successfully');
 }
 
 // ===== EVENT WIRING =====
@@ -1113,7 +1135,7 @@ document.addEventListener("click", (e) => {
 // ===== INITIALIZATION =====
 let selectedLevel = null;
 
-(async () => {
+document.addEventListener('DOMContentLoaded', async () => {
   await loadDB();
   wireEvents();
-})();
+});

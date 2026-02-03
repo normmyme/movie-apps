@@ -31,9 +31,17 @@ self.addEventListener('activate', (event) => {
 
 // Стратегия: сначала лезем в сеть, если нет — берем из кеша
 self.addEventListener('fetch', (event) => {
+  // Игнорируем внешние ресурсы типа placeholder.com
+  if (!event.request.url.startsWith(self.location.origin) && 
+      !event.request.url.includes('unpkg.com') &&
+      !event.request.url.includes('firebasedatabase.app') &&
+      !event.request.url.includes('gstatic.com')) {
+    return;
+  }
+  
   event.respondWith(
-    fetch(event.request).catch(() => {
-      return caches.match(event.request);
-    })
+    fetch(event.request)
+      .catch(() => caches.match(event.request))
+      .then(response => response || fetch(event.request))
   );
 });
