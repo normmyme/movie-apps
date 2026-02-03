@@ -2169,6 +2169,8 @@ body{
   min-height: 400px;
   max-height: 500px;
   background: linear-gradient(180deg, #f8f9fc 0%, #f1f3f8 100%);
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
 }
 
 .chat-messages-new::-webkit-scrollbar {
