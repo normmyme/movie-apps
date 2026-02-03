@@ -687,6 +687,15 @@
       </div>
     </div>
 
+    <!-- Game History Section -->
+    <div class="profile-card profile-history-card" onclick="showGameHistory()">
+      <div class="history-header">
+        <i class="bx bxs-bar-chart-alt-2"></i>
+        <span>Game History</span>
+        <i class="bx bx-chevron-right history-arrow"></i>
+      </div>
+    </div>
+
     <!-- Achievements Section -->
     <div class="profile-card profile-achievements-card">
       <div class="achievements-header">
@@ -721,6 +730,66 @@
         <i class="bx bxs-user-x"></i>
         <p>No friends yet</p>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- GAME HISTORY MODAL -->
+<div id="gameHistoryModal" class="modal hidden">
+  <div class="modal-card history-modal-card">
+    <div class="modal-header">
+      <h3><i class="bx bxs-bar-chart-alt-2"></i> Game History</h3>
+      <button id="closeGameHistory" class="icon-x" type="button">
+        <i class="bx bx-x"></i>
+      </button>
+    </div>
+    
+    <!-- Stats Summary -->
+    <div class="history-stats">
+      <div class="history-stat">
+        <span class="history-stat-value" id="historyTotalGames">0</span>
+        <span class="history-stat-label">Games</span>
+      </div>
+      <div class="history-stat">
+        <span class="history-stat-value" id="historyWins">0</span>
+        <span class="history-stat-label">Wins</span>
+      </div>
+      <div class="history-stat">
+        <span class="history-stat-value" id="historyWinRate">0%</span>
+        <span class="history-stat-label">Win Rate</span>
+      </div>
+    </div>
+    
+    <!-- Games List -->
+    <div class="history-list" id="gameHistoryList">
+      <div class="history-empty">
+        <i class="bx bxs-game"></i>
+        <p>No games yet</p>
+        <span>Play 1v1 games to see your match history!</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MATCH DETAILS MODAL -->
+<div id="matchDetailsModal" class="modal hidden">
+  <div class="modal-card match-details-card">
+    <div class="modal-header">
+      <button class="icon-btn back-btn" onclick="closeMatchDetails()">
+        <i class="bx bx-arrow-left"></i>
+      </button>
+      <h3>Match Details</h3>
+      <div style="width:40px"></div>
+    </div>
+    
+    <!-- Match Header -->
+    <div class="match-header" id="matchHeader">
+      <!-- Will be filled dynamically -->
+    </div>
+    
+    <!-- Questions Breakdown -->
+    <div class="match-questions" id="matchQuestions">
+      <!-- Will be filled dynamically -->
     </div>
   </div>
 </div>

@@ -38,7 +38,9 @@ let mpState = {
   answered: false,
   opponentAnswered: false,
   roomRef: null,
-  listeners: []
+  listeners: [],
+  myAnswers: [], // Track my answers for each question
+  opponentAnswers: [] // Track opponent answers for each question
 };
 
 const MP_QUESTIONS_COUNT = 10;
@@ -193,6 +195,17 @@ function handleRoomUpdate(room) {
       const opponentData = mpState.isHost ? room.guest : room.host;
       mpState.opponentAnswered = opponentData?.answered || false;
       updateOpponentStatus();
+      
+      // Save opponent's answer if they answered
+      if (opponentData?.lastAnswer && opponentData.lastAnswer.questionIndex !== undefined) {
+        const qIdx = opponentData.lastAnswer.questionIndex;
+        if (!mpState.opponentAnswers[qIdx]) {
+          mpState.opponentAnswers[qIdx] = {
+            answerText: opponentData.lastAnswer.answerText,
+            correct: opponentData.lastAnswer.correct
+          };
+        }
+      }
 
       // Update scores
       mpState.myScore = mpState.isHost ? room.host.score : room.guest.score;
@@ -207,6 +220,18 @@ function handleRoomUpdate(room) {
       break;
 
     case 'nextQuestion':
+      // Save opponent's previous answer before moving to next question
+      const opponentPrevData = mpState.isHost ? room.guest : room.host;
+      if (opponentPrevData?.lastAnswer && opponentPrevData.lastAnswer.questionIndex !== undefined) {
+        const prevIdx = opponentPrevData.lastAnswer.questionIndex;
+        if (!mpState.opponentAnswers[prevIdx]) {
+          mpState.opponentAnswers[prevIdx] = {
+            answerText: opponentPrevData.lastAnswer.answerText,
+            correct: opponentPrevData.lastAnswer.correct
+          };
+        }
+      }
+      
       mpState.currentQ = room.currentQuestion;
       mpState.answered = false;
       mpState.opponentAnswered = false;
@@ -220,6 +245,17 @@ function handleRoomUpdate(room) {
       break;
 
     case 'finished':
+      // Capture final opponent answer before showing result
+      const opponentFinalData = mpState.isHost ? room.guest : room.host;
+      if (opponentFinalData?.lastAnswer && opponentFinalData.lastAnswer.questionIndex !== undefined) {
+        const qIdx = opponentFinalData.lastAnswer.questionIndex;
+        if (!mpState.opponentAnswers[qIdx]) {
+          mpState.opponentAnswers[qIdx] = {
+            answerText: opponentFinalData.lastAnswer.answerText,
+            correct: opponentFinalData.lastAnswer.correct
+          };
+        }
+      }
       showMpResult(room);
       break;
 
@@ -355,12 +391,25 @@ async function selectMpAnswer(index) {
   if (isCorrect) {
     mpState.myScore++;
   }
+  
+  // Save answer for history
+  mpState.myAnswers[mpState.currentQ] = {
+    answerIndex: index,
+    answerText: q.answers[index],
+    correct: isCorrect
+  };
 
   // Update Firebase
   const myRole = mpState.isHost ? 'host' : 'guest';
   await mpState.roomRef.child(myRole).update({
     score: mpState.myScore,
-    answered: true
+    answered: true,
+    lastAnswer: {
+      questionIndex: mpState.currentQ,
+      answerIndex: index,
+      answerText: q.answers[index],
+      correct: isCorrect
+    }
   });
 
   // Check if both answered
@@ -488,6 +537,54 @@ function showMpResult(room) {
 
   // Update stats in Firebase
   updateMpStats(myScore, opScore);
+  
+  // Save detailed match history
+  saveDetailedMatchHistory(room, myScore, opScore);
+}
+
+// Save detailed match history with all questions and answers
+async function saveDetailedMatchHistory(room, myScore, opScore) {
+  if (!currentFirebaseUser) return;
+  
+  try {
+    // Build questions array with both players' answers
+    const questions = [];
+    
+    for (let i = 0; i < mpState.questions.length; i++) {
+      const q = mpState.questions[i];
+      const myAnswerData = mpState.myAnswers[i] || { answerText: 'Нет ответа', correct: false };
+      const opponentAnswerData = mpState.opponentAnswers[i] || { answerText: 'Нет ответа', correct: false };
+      
+      questions.push({
+        question: q.question || q.text || 'Вопрос',
+        correctAnswer: q.answers[q.correct],
+        myAnswer: myAnswerData.answerText || 'Нет ответа',
+        myCorrect: myAnswerData.correct || false,
+        opponentAnswer: opponentAnswerData.answerText || 'Нет ответа',
+        opponentCorrect: opponentAnswerData.correct || false
+      });
+    }
+    
+    // Determine result
+    let result = 'draw';
+    if (myScore > opScore) result = 'win';
+    else if (myScore < opScore) result = 'loss';
+    
+    const matchData = {
+      opponentName: mpState.opponent?.name || 'Игрок',
+      opponentId: mpState.opponent?.id || null,
+      myScore: myScore,
+      opponentScore: opScore,
+      result: result,
+      questions: questions,
+      timestamp: firebase.database.ServerValue.TIMESTAMP
+    };
+    
+    await saveMatchHistory(matchData);
+    console.log('Detailed match history saved');
+  } catch (error) {
+    console.error('Error saving detailed match history:', error);
+  }
 }
 
 // Update multiplayer stats
@@ -536,7 +633,9 @@ function resetMpState() {
     answered: false,
     opponentAnswered: false,
     roomRef: null,
-    listeners: []
+    listeners: [],
+    myAnswers: [],
+    opponentAnswers: []
   };
 }
 
@@ -781,6 +880,245 @@ async function showFriendsListModal() {
 function closeFriendsListModal() {
   const modal = document.getElementById('friendsListModal');
   if (modal) modal.classList.add('hidden');
+}
+
+// ===== GAME HISTORY =====
+async function showGameHistory() {
+  const modal = document.getElementById('gameHistoryModal');
+  const list = document.getElementById('gameHistoryList');
+  if (!modal || !list || !currentFirebaseUser) return;
+  
+  // Load game history from Firebase
+  try {
+    const historyRef = database.ref('users/' + currentFirebaseUser.uid + '/matchHistory');
+    const snapshot = await historyRef.orderByChild('timestamp').limitToLast(30).once('value');
+    const matches = [];
+    snapshot.forEach(child => {
+      matches.push({ id: child.key, ...child.val() });
+    });
+    matches.reverse(); // Newest first
+    
+    const totalGames = currentUserData?.gamesPlayed || 0;
+    const wins = currentUserData?.multiplayerWins || 0;
+    const winRate = totalGames > 0 ? Math.round((wins / totalGames) * 100) : 0;
+    
+    // Update stats
+    document.getElementById('historyTotalGames').textContent = totalGames;
+    document.getElementById('historyWins').textContent = wins;
+    document.getElementById('historyWinRate').textContent = winRate + '%';
+    
+    // Render games list
+    if (matches.length === 0) {
+      list.innerHTML = `
+        <div class="history-empty">
+          <i class="bx bxs-game"></i>
+          <p>Нет игр</p>
+          <span>Сыграйте 1v1 с другом чтобы увидеть историю!</span>
+        </div>
+      `;
+    } else {
+      list.innerHTML = '';
+      
+      for (const match of matches) {
+        const item = document.createElement('div');
+        const isWin = match.result === 'win';
+        const isDraw = match.result === 'draw';
+        
+        let className = 'history-item clickable';
+        let icon = '';
+        let resultText = '';
+        
+        if (isDraw) {
+          className += ' draw';
+          icon = 'bxs-minus-circle';
+          resultText = 'Ничья';
+        } else if (isWin) {
+          className += ' win';
+          icon = 'bxs-trophy';
+          resultText = 'Победа';
+        } else {
+          className += ' loss';
+          icon = 'bxs-sad';
+          resultText = 'Поражение';
+        }
+        
+        const date = match.timestamp ? new Date(match.timestamp) : new Date();
+        const dateStr = date.toLocaleDateString('ru-RU', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        
+        const opponentName = match.opponentName || 'Игрок';
+        const myScore = match.myScore || 0;
+        const opponentScore = match.opponentScore || 0;
+        
+        item.className = className;
+        item.innerHTML = `
+          <div class="history-icon">
+            <i class="bx ${icon}"></i>
+          </div>
+          <div class="history-info">
+            <div class="history-title">vs ${escapeHtml(opponentName)}</div>
+            <div class="history-subtitle">${dateStr}</div>
+          </div>
+          <div class="history-score">
+            <div class="history-score-value">${myScore} : ${opponentScore}</div>
+            <div class="history-score-label">${resultText}</div>
+          </div>
+          <div class="history-arrow">
+            <i class="bx bx-chevron-right"></i>
+          </div>
+        `;
+        
+        // Add click handler
+        item.addEventListener('click', () => showMatchDetails(match));
+        
+        list.appendChild(item);
+      }
+    }
+    
+    modal.classList.remove('hidden');
+  } catch (error) {
+    console.error('Error loading game history:', error);
+    list.innerHTML = `
+      <div class="history-empty">
+        <i class="bx bxs-error"></i>
+        <p>Ошибка загрузки</p>
+        <span>Попробуйте снова</span>
+      </div>
+    `;
+    modal.classList.remove('hidden');
+  }
+}
+
+// Close game history modal
+function closeGameHistory() {
+  const modal = document.getElementById('gameHistoryModal');
+  if (modal) modal.classList.add('hidden');
+}
+
+// Show detailed match info
+function showMatchDetails(match) {
+  const modal = document.getElementById('matchDetailsModal');
+  if (!modal) return;
+  
+  const myName = currentUserData?.username || 'Я';
+  const opponentName = match.opponentName || 'Игрок';
+  const myScore = match.myScore || 0;
+  const opponentScore = match.opponentScore || 0;
+  const isWin = match.result === 'win';
+  const isDraw = match.result === 'draw';
+  
+  let resultClass = isDraw ? 'draw' : (isWin ? 'winner' : 'loser');
+  let opponentClass = isDraw ? 'draw' : (isWin ? 'loser' : 'winner');
+  
+  // Build header
+  const headerHtml = `
+    <div class="match-players">
+      <div class="match-player ${resultClass}">
+        <div class="match-player-avatar">${myName.charAt(0).toUpperCase()}</div>
+        <div class="match-player-name">${escapeHtml(myName)}</div>
+        <div class="match-player-score">${myScore}</div>
+        ${isWin ? '<div class="match-player-badge">🏆</div>' : ''}
+      </div>
+      <div class="match-vs">VS</div>
+      <div class="match-player ${opponentClass}">
+        <div class="match-player-avatar">${opponentName.charAt(0).toUpperCase()}</div>
+        <div class="match-player-name">${escapeHtml(opponentName)}</div>
+        <div class="match-player-score">${opponentScore}</div>
+        ${!isWin && !isDraw ? '<div class="match-player-badge">🏆</div>' : ''}
+      </div>
+    </div>
+  `;
+  
+  document.querySelector('.match-header').innerHTML = headerHtml;
+  
+  // Build questions list
+  const questionsContainer = document.querySelector('.match-questions');
+  const questions = match.questions || [];
+  
+  if (questions.length === 0) {
+    questionsContainer.innerHTML = `
+      <div class="no-questions">
+        <p>Детали вопросов недоступны</p>
+      </div>
+    `;
+  } else {
+    let questionsHtml = '';
+    
+    questions.forEach((q, index) => {
+      const myAnswer = q.myAnswer || 'Нет ответа';
+      const opponentAnswer = q.opponentAnswer || 'Нет ответа';
+      const correctAnswer = q.correctAnswer || '';
+      const myCorrect = q.myCorrect ? 'correct' : 'wrong';
+      const opponentCorrect = q.opponentCorrect ? 'correct' : 'wrong';
+      
+      questionsHtml += `
+        <div class="match-question-item">
+          <div class="match-question-number">Вопрос ${index + 1}</div>
+          <div class="match-question-text">${escapeHtml(q.question || 'Вопрос')}</div>
+          <div class="match-correct-answer">
+            <i class="bx bxs-check-circle"></i> Правильный ответ: ${escapeHtml(correctAnswer)}
+          </div>
+          <div class="match-answers">
+            <div class="match-answer ${myCorrect}">
+              <div class="match-answer-player">${escapeHtml(myName)}</div>
+              <div class="match-answer-text">${escapeHtml(myAnswer)}</div>
+              <div class="match-answer-icon">
+                <i class="bx ${q.myCorrect ? 'bxs-check-circle' : 'bxs-x-circle'}"></i>
+              </div>
+            </div>
+            <div class="match-answer ${opponentCorrect}">
+              <div class="match-answer-player">${escapeHtml(opponentName)}</div>
+              <div class="match-answer-text">${escapeHtml(opponentAnswer)}</div>
+              <div class="match-answer-icon">
+                <i class="bx ${q.opponentCorrect ? 'bxs-check-circle' : 'bxs-x-circle'}"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    
+    questionsContainer.innerHTML = questionsHtml;
+  }
+  
+  modal.classList.remove('hidden');
+}
+
+// Close match details modal
+function closeMatchDetails() {
+  const modal = document.getElementById('matchDetailsModal');
+  if (modal) modal.classList.add('hidden');
+}
+
+// Save detailed match history
+async function saveMatchHistory(matchData) {
+  if (!currentFirebaseUser) return;
+  
+  try {
+    const historyRef = database.ref('users/' + currentFirebaseUser.uid + '/matchHistory');
+    await historyRef.push({
+      ...matchData,
+      timestamp: firebase.database.ServerValue.TIMESTAMP
+    });
+    console.log('Match history saved successfully');
+  } catch (error) {
+    console.error('Error saving match history:', error);
+  }
+}
+
+// Legacy save game to history (for solo games)
+async function saveGameToHistory(gameData) {
+  if (!currentFirebaseUser) return;
+  
+  try {
+    const historyRef = database.ref('users/' + currentFirebaseUser.uid + '/gameHistory');
+    await historyRef.push(gameData);
+    
+    // Also update local cache
+    if (!currentUserData.gameHistory) currentUserData.gameHistory = [];
+    currentUserData.gameHistory.push(gameData);
+  } catch (error) {
+    console.error('Error saving game history:', error);
+  }
 }
 
 // Show friends screen
@@ -2831,6 +3169,18 @@ function wireEvents() {
   document.getElementById("closeFriendsList")?.addEventListener("click", closeFriendsListModal);
   document.getElementById("friendsListModal")?.addEventListener("click", (e) => {
     if (e.target.id === 'friendsListModal') closeFriendsListModal();
+  });
+  
+  // Game history modal
+  document.getElementById("closeGameHistory")?.addEventListener("click", closeGameHistory);
+  document.getElementById("gameHistoryModal")?.addEventListener("click", (e) => {
+    if (e.target.id === 'gameHistoryModal') closeGameHistory();
+  });
+  
+  // Match details modal
+  document.getElementById("closeMatchDetails")?.addEventListener("click", closeMatchDetails);
+  document.getElementById("matchDetailsModal")?.addEventListener("click", (e) => {
+    if (e.target.id === 'matchDetailsModal') closeMatchDetails();
   });
 
   // Game invites
