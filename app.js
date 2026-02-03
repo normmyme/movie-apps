@@ -217,12 +217,18 @@ function displayChatMessage(message) {
   const defaultAvatar = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23667eea'/%3E%3Ctext x='20' y='26' text-anchor='middle' fill='white' font-size='16' font-family='Arial'%3E👤%3C/text%3E%3C/svg%3E";
   const avatarSrc = message.avatarUrl || defaultAvatar;
   
+  // Message status indicator (only for own messages)
+  const statusIndicator = isOwn ? getStatusIndicator(message) : '';
+  
   if (isOwn) {
     // Моё сообщение - аватарка справа
     messageDiv.innerHTML = `
       <div class="message-bubble">
         <p class="message-text">${escapeHtml(message.text)}</p>
-        <span class="message-time">${time}</span>
+        <div class="message-meta">
+          <span class="message-time">${time}</span>
+          ${statusIndicator}
+        </div>
       </div>
       <img class="chat-avatar" src="${avatarSrc}" alt="avatar" data-user-id="${message.userId}">
     `;
@@ -265,7 +271,9 @@ async function sendChatMessage(text) {
       username: currentUserData?.username || 'Anonymous',
       userId: currentFirebaseUser.uid,
       avatarUrl: currentUserData?.avatarUrl || null,
-      timestamp: Date.now()
+      timestamp: Date.now(),
+      status: 'sent', // sent -> delivered -> read
+      readBy: {}
     };
     
     console.log('Sending message:', messageData);
@@ -290,12 +298,50 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
+// ===== MESSAGE STATUS INDICATORS =====
+function getStatusIndicator(message) {
+  const readBy = message.readBy || {};
+  const readCount = Object.keys(readBy).filter(uid => uid !== message.userId).length;
+  
+  if (readCount > 0) {
+    // Read - two bright dots
+    return `<span class="msg-status read" title="Seen">
+      <span class="status-dot"></span>
+      <span class="status-dot"></span>
+    </span>`;
+  } else {
+    // Delivered - one dim dot
+    return `<span class="msg-status delivered" title="Delivered">
+      <span class="status-dot"></span>
+    </span>`;
+  }
+}
+
+// Mark messages as read when viewing chat
+function markMessagesAsRead() {
+  if (!chatMessagesRef || !currentFirebaseUser) return;
+  
+  chatMessagesRef.once('value', (snapshot) => {
+    snapshot.forEach((child) => {
+      const msg = child.val();
+      // Only mark other users' messages as read
+      if (msg.userId !== currentFirebaseUser.uid) {
+        const readPath = `chat/messages/${child.key}/readBy/${currentFirebaseUser.uid}`;
+        database.ref(readPath).set(Date.now());
+      }
+    });
+  });
+}
+
 function showChatScreen() {
   console.log('Opening chat screen...');
   showOnly(chatScreen);
   
   // Hide badge when opening chat
   hideChatBadge();
+  
+  // Mark messages as read
+  markMessagesAsRead();
   
   // Clear messages container first
   const messagesContainer = document.getElementById('chatMessages');

@@ -2536,3 +2536,52 @@ body{
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ===== MESSAGE STATUS INDICATORS ===== */
+.message-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.msg-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+/* Delivered - one dim dot */
+.msg-status.delivered .status-dot {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Read - two bright glowing dots */
+.msg-status.read .status-dot {
+  background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+  box-shadow: 0 0 6px rgba(0, 255, 136, 0.6);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+.msg-status.read .status-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+@keyframes dotPulse {
+  0%, 100% { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+  50% { 
+    opacity: 0.7; 
+    transform: scale(0.9); 
+  }
+}
