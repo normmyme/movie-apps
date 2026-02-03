@@ -167,7 +167,7 @@ function setupRoomListeners() {
 }
 
 // Handle room updates
-function handleRoomUpdate(room) {
+async function handleRoomUpdate(room) {
   switch (room.status) {
     case 'waiting':
       updateLobbyUI('searching');
@@ -193,6 +193,7 @@ function handleRoomUpdate(room) {
       
       // Update opponent's answer status
       const opponentData = mpState.isHost ? room.guest : room.host;
+      const wasOpponentAnswered = mpState.opponentAnswered;
       mpState.opponentAnswered = opponentData?.answered || false;
       updateOpponentStatus();
       
@@ -217,6 +218,12 @@ function handleRoomUpdate(room) {
         showOnly(multiplayerGame);
         renderMpQuestion();
       }
+      
+      // Check if both answered - opponent just answered while we already answered
+      if (!wasOpponentAnswered && mpState.opponentAnswered && mpState.answered) {
+        console.log('Both players answered, moving to next question');
+        checkBothAnswered();
+      }
       break;
 
     case 'nextQuestion':
@@ -236,9 +243,16 @@ function handleRoomUpdate(room) {
       mpState.answered = false;
       mpState.opponentAnswered = false;
       
-      // Reset answer status in DB
+      console.log('Next question:', mpState.currentQ, 'answered reset to:', mpState.answered);
+      
+      // Reset answer status in DB and switch back to playing
       const myRole = mpState.isHost ? 'host' : 'guest';
-      mpState.roomRef.child(myRole + '/answered').set(false);
+      await mpState.roomRef.child(myRole + '/answered').set(false);
+      
+      // Host switches status back to playing
+      if (mpState.isHost) {
+        await mpState.roomRef.update({ status: 'playing' });
+      }
       
       renderMpQuestion();
       startMpTimer();
@@ -327,6 +341,11 @@ function renderMpQuestion() {
   const q = mpState.questions[mpState.currentQ];
   if (!q) return;
 
+  // Reset answer state for new question
+  mpState.answered = false;
+  mpState.opponentAnswered = false;
+  console.log('renderMpQuestion - answered reset to false, question:', mpState.currentQ);
+
   // Update progress
   document.getElementById('mpProgressText').textContent = 
     `${mpState.currentQ + 1}/${MP_QUESTIONS_COUNT}`;
@@ -373,10 +392,18 @@ function renderMpQuestion() {
 
 // Select answer in multiplayer
 async function selectMpAnswer(index) {
-  if (mpState.answered) return;
+  console.log('selectMpAnswer called, index:', index, 'mpState.answered:', mpState.answered);
+  if (mpState.answered) {
+    console.log('Already answered, returning');
+    return;
+  }
   mpState.answered = true;
 
   const q = mpState.questions[mpState.currentQ];
+  if (!q) {
+    console.error('No question found at index:', mpState.currentQ);
+    return;
+  }
   const isCorrect = index === q.correct;
 
   // Highlight answer
@@ -393,9 +420,10 @@ async function selectMpAnswer(index) {
   }
   
   // Save answer for history
+  const answerOptions = q.options || q.answers || [];
   mpState.myAnswers[mpState.currentQ] = {
     answerIndex: index,
-    answerText: q.answers[index],
+    answerText: answerOptions[index] || 'Ответ ' + (index + 1),
     correct: isCorrect
   };
 
@@ -407,7 +435,7 @@ async function selectMpAnswer(index) {
     lastAnswer: {
       questionIndex: mpState.currentQ,
       answerIndex: index,
-      answerText: q.answers[index],
+      answerText: answerOptions[index] || 'Ответ ' + (index + 1),
       correct: isCorrect
     }
   });
@@ -499,7 +527,15 @@ function updateScoreDisplay() {
 
 // Show multiplayer result
 function showMpResult(room) {
-  cleanupMultiplayer(false);
+  // Stop timer but DON'T cleanup yet - we need mpState data for saving history
+  clearInterval(mpState.timer);
+  
+  // Remove listeners
+  mpState.listeners.forEach(({ ref, event, callback }) => {
+    ref.off(event, callback);
+  });
+  mpState.listeners = [];
+  
   showOnly(multiplayerResult);
 
   const myScore = mpState.isHost ? room.host.score : room.guest.score;
@@ -538,32 +574,49 @@ function showMpResult(room) {
   // Update stats in Firebase
   updateMpStats(myScore, opScore);
   
-  // Save detailed match history
-  saveDetailedMatchHistory(room, myScore, opScore);
+  // Save detailed match history (needs mpState data, so call before reset)
+  saveDetailedMatchHistory(room, myScore, opScore).then(() => {
+    // Now we can reset mpState after saving
+    resetMpState();
+  });
 }
 
 // Save detailed match history with all questions and answers
 async function saveDetailedMatchHistory(room, myScore, opScore) {
   if (!currentFirebaseUser) return;
   
+  console.log('Saving match history...');
+  console.log('mpState.questions:', mpState.questions?.length);
+  console.log('mpState.myAnswers:', mpState.myAnswers);
+  console.log('mpState.opponentAnswers:', mpState.opponentAnswers);
+  
   try {
     // Build questions array with both players' answers
     const questions = [];
+    
+    if (!mpState.questions || mpState.questions.length === 0) {
+      console.warn('No questions to save!');
+    }
     
     for (let i = 0; i < mpState.questions.length; i++) {
       const q = mpState.questions[i];
       const myAnswerData = mpState.myAnswers[i] || { answerText: 'Нет ответа', correct: false };
       const opponentAnswerData = mpState.opponentAnswers[i] || { answerText: 'Нет ответа', correct: false };
+      const answerOptions = q.options || q.answers || [];
       
       questions.push({
-        question: q.question || q.text || 'Вопрос',
-        correctAnswer: q.answers[q.correct],
+        question: q.q || q.question || q.text || 'Вопрос ' + (i + 1),
+        correctAnswer: answerOptions[q.correct] || 'Правильный ответ',
         myAnswer: myAnswerData.answerText || 'Нет ответа',
         myCorrect: myAnswerData.correct || false,
         opponentAnswer: opponentAnswerData.answerText || 'Нет ответа',
         opponentCorrect: opponentAnswerData.correct || false
       });
     }
+    
+    console.log('Questions to save:', questions.length);
+    console.log('Opponent data:', mpState.opponent);
+    console.log('Opponent avatar:', mpState.opponent?.avatar);
     
     // Determine result
     let result = 'draw';
@@ -573,12 +626,16 @@ async function saveDetailedMatchHistory(room, myScore, opScore) {
     const matchData = {
       opponentName: mpState.opponent?.name || 'Игрок',
       opponentId: mpState.opponent?.id || null,
+      opponentAvatar: mpState.opponent?.avatar || null,
+      myAvatar: currentUserData?.avatarUrl || null,
       myScore: myScore,
       opponentScore: opScore,
       result: result,
       questions: questions,
       timestamp: firebase.database.ServerValue.TIMESTAMP
     };
+    
+    console.log('Match data to save:', matchData);
     
     await saveMatchHistory(matchData);
     console.log('Detailed match history saved');
@@ -995,7 +1052,7 @@ function closeGameHistory() {
 }
 
 // Show detailed match info
-function showMatchDetails(match) {
+async function showMatchDetails(match) {
   const modal = document.getElementById('matchDetailsModal');
   if (!modal) return;
   
@@ -1006,6 +1063,22 @@ function showMatchDetails(match) {
   const isWin = match.result === 'win';
   const isDraw = match.result === 'draw';
   
+  // Avatar URLs
+  const defaultAvatar = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23667eea'/%3E%3Ctext x='50' y='65' text-anchor='middle' fill='white' font-size='40' font-family='Arial'%3E👤%3C/text%3E%3C/svg%3E";
+  const myAvatar = match.myAvatar || currentUserData?.avatarUrl || defaultAvatar;
+  
+  // Try to load opponent avatar if not saved
+  let opponentAvatar = match.opponentAvatar;
+  if (!opponentAvatar && match.opponentId) {
+    try {
+      const opponentSnapshot = await database.ref('users/' + match.opponentId + '/avatarUrl').once('value');
+      opponentAvatar = opponentSnapshot.val();
+    } catch (e) {
+      console.log('Could not load opponent avatar');
+    }
+  }
+  opponentAvatar = opponentAvatar || defaultAvatar;
+  
   let resultClass = isDraw ? 'draw' : (isWin ? 'winner' : 'loser');
   let opponentClass = isDraw ? 'draw' : (isWin ? 'loser' : 'winner');
   
@@ -1013,17 +1086,15 @@ function showMatchDetails(match) {
   const headerHtml = `
     <div class="match-players">
       <div class="match-player ${resultClass}">
-        <div class="match-player-avatar">${myName.charAt(0).toUpperCase()}</div>
+        <img src="${myAvatar}" class="match-player-avatar" alt="" onerror="this.src='${defaultAvatar}'">
         <div class="match-player-name">${escapeHtml(myName)}</div>
         <div class="match-player-score">${myScore}</div>
-        ${isWin ? '<div class="match-player-badge">🏆</div>' : ''}
       </div>
       <div class="match-vs">VS</div>
       <div class="match-player ${opponentClass}">
-        <div class="match-player-avatar">${opponentName.charAt(0).toUpperCase()}</div>
+        <img src="${opponentAvatar}" class="match-player-avatar" alt="" onerror="this.src='${defaultAvatar}'">
         <div class="match-player-name">${escapeHtml(opponentName)}</div>
         <div class="match-player-score">${opponentScore}</div>
-        ${!isWin && !isDraw ? '<div class="match-player-badge">🏆</div>' : ''}
       </div>
     </div>
   `;

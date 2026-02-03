@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
 /* ===== DISABLE ALL ZOOM ===== */
 * {
   -webkit-tap-highlight-color: transparent;
@@ -629,7 +631,6 @@ input, textarea, select {
   font-size: 13px;
   opacity: 0.8;
 }
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
 *{ box-sizing:border-box; }
 body{
@@ -4651,26 +4652,37 @@ body{
 .match-details-card .back-btn {
   background: rgba(255,255,255,0.1);
   border: none;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   color: #fff;
   cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.match-details-card .back-btn:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.1);
 }
 
 /* Match Header */
 .match-header {
-  padding: 16px;
-  background: rgba(102, 126, 234, 0.1);
+  padding: 24px 20px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
   margin: 0 16px;
-  border-radius: 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
 }
 
 .match-players {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
 }
 
 .match-player {
@@ -4679,12 +4691,13 @@ body{
 }
 
 .match-player-avatar {
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  margin: 0 auto 8px;
+  margin: 0 auto 10px;
   object-fit: cover;
   border: 3px solid #667eea;
+  background: #1a1a2e;
 }
 
 .match-player.winner .match-player-avatar {
@@ -4699,26 +4712,50 @@ body{
   font-weight: 600;
   color: #fff;
   font-size: 14px;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 
 .match-player-score {
-  font-size: 28px;
-  font-weight: 700;
+  font-size: 36px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff, #ccc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .match-player.winner .match-player-score {
-  color: #00ff88;
+  background: linear-gradient(135deg, #00ff88, #00d970);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .match-player.loser .match-player-score {
-  color: #ff6b6b;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.match-player-badge {
+  font-size: 24px;
+  margin-top: 4px;
+  animation: bounce 1s ease infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
 .match-vs {
-  font-size: 14px;
-  color: #888;
-  font-weight: 600;
+  font-size: 16px;
+  color: rgba(255,255,255,0.5);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
 
 .match-result-badge {
@@ -4744,75 +4781,134 @@ body{
 /* Questions Breakdown */
 .match-questions {
   padding: 16px;
-  max-height: 45vh;
+  max-height: 50vh;
   overflow-y: auto;
 }
 
+.match-questions::-webkit-scrollbar {
+  width: 4px;
+}
+
+.match-questions::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+}
+
 .match-questions-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: #888;
-  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #667eea;
+  margin-bottom: 14px;
   text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.match-questions-title i {
+  font-size: 16px;
 }
 
 .match-question-item {
-  background: rgba(255,255,255,0.05);
-  border-radius: 12px;
-  padding: 12px;
-  margin-bottom: 10px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: transform 0.2s;
 }
 
-.match-question-num {
+.match-question-item:hover {
+  transform: translateX(4px);
+}
+
+.match-question-number {
+  display: inline-block;
+  padding: 4px 12px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 20px;
   font-size: 11px;
-  color: #667eea;
-  font-weight: 600;
-  margin-bottom: 6px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  white-space: nowrap;
 }
 
 .match-question-text {
-  font-size: 13px;
+  font-size: 14px;
   color: #fff;
-  margin-bottom: 10px;
-  line-height: 1.4;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.match-correct-answer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(0, 255, 136, 0.1);
+  border-radius: 10px;
+  font-size: 12px;
+  color: #00ff88;
+  margin-bottom: 12px;
+  border: 1px solid rgba(0, 255, 136, 0.2);
+}
+
+.match-correct-answer i {
+  font-size: 14px;
 }
 
 .match-answers {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .match-answer {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  font-size: 12px;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  border: 1px solid transparent;
+  transition: all 0.2s;
 }
 
 .match-answer.correct {
-  background: rgba(0,255,136,0.15);
+  background: linear-gradient(135deg, rgba(0,255,136,0.15), rgba(0,255,136,0.05));
+  border-color: rgba(0,255,136,0.3);
 }
 
 .match-answer.wrong {
-  background: rgba(255,107,107,0.15);
+  background: linear-gradient(135deg, rgba(255,107,107,0.15), rgba(255,107,107,0.05));
+  border-color: rgba(255,107,107,0.3);
 }
 
 .match-answer-player {
-  font-weight: 600;
+  font-weight: 700;
   color: #fff;
-  min-width: 60px;
+  min-width: 70px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .match-answer-text {
   flex: 1;
-  color: #ccc;
+  color: #ddd;
+  font-weight: 500;
 }
 
 .match-answer-icon {
-  font-size: 16px;
+  font-size: 18px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .match-answer.correct .match-answer-icon {
@@ -4821,6 +4917,17 @@ body{
 
 .match-answer.wrong .match-answer-icon {
   color: #ff6b6b;
+}
+
+.no-questions {
+  text-align: center;
+  padding: 30px;
+  color: #888;
+}
+
+.no-questions p {
+  margin: 0;
+  font-size: 14px;
 }
 
 
