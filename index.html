@@ -76,6 +76,36 @@
       </label>
 
       <label class="field">
+        <span>Country</span>
+        <div class="input">
+          <select id="regCountry" required>
+            <option value="">Select country...</option>
+            <option value="AU">🇦🇺 Australia</option>
+            <option value="BY">🇧🇾 Belarus</option>
+            <option value="BR">🇧🇷 Brazil</option>
+            <option value="CA">🇨🇦 Canada</option>
+            <option value="CN">🇨🇳 China</option>
+            <option value="FR">🇫🇷 France</option>
+            <option value="DE">🇩🇪 Germany</option>
+            <option value="IN">🇮🇳 India</option>
+            <option value="IT">🇮🇹 Italy</option>
+            <option value="JP">🇯🇵 Japan</option>
+            <option value="KZ">🇰🇿 Kazakhstan</option>
+            <option value="KG">🇰🇬 Kyrgyzstan</option>
+            <option value="PL">🇵🇱 Poland</option>
+            <option value="KR">🇰🇷 South Korea</option>
+            <option value="ES">🇪🇸 Spain</option>
+            <option value="TR">🇹🇷 Turkey</option>
+            <option value="UA">🇺🇦 Ukraine</option>
+            <option value="GB">🇬🇧 United Kingdom</option>
+            <option value="US">🇺🇸 United States</option>
+            <option value="UZ">🇺🇿 Uzbekistan</option>
+          </select>
+          <i class="bx bxs-flag-alt"></i>
+        </div>
+      </label>
+
+      <label class="field">
         <span>Password</span>
         <div class="input">
           <input id="regPassword" type="password" placeholder="Password (min 6 chars)" required />
@@ -335,7 +365,10 @@
         </label>
       </div>
       
-      <h3 id="displayNickname">Guest</h3>
+      <div class="nickname-row">
+        <span id="displayCountryFlag" class="country-flag"></span>
+        <h3 id="displayNickname">Guest</h3>
+      </div>
       <p class="best-streak">Best Streak: <span id="displayBestStreak">0</span></p>
     </div>
 

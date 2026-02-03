@@ -23,7 +23,7 @@ let onlineUsersRef = null;
 let userPresenceRef = null;
 
 // ===== FIREBASE AUTH FUNCTIONS =====
-async function registerWithFirebase(email, password, username, birthdate) {
+async function registerWithFirebase(email, password, username, birthdate, country) {
   try {
     const userCredential = await auth.createUserWithEmailAndPassword(email, password);
     const user = userCredential.user;
@@ -33,6 +33,7 @@ async function registerWithFirebase(email, password, username, birthdate) {
       username: username,
       email: email,
       birthdate: birthdate,
+      country: country || '',
       createdAt: Date.now(),
       nickname: username,
       bestStreak: 0,
@@ -915,6 +916,13 @@ function buildAchievements() {
   if (achTotal) achTotal.textContent = ACHIEVEMENTS.length;
 }
 
+// ===== COUNTRY FLAGS =====
+function getCountryFlag(countryCode) {
+  if (!countryCode) return '';
+  // Use flagcdn.com for real flag images
+  return `<img src="https://flagcdn.com/w40/${countryCode.toLowerCase()}.png" alt="${countryCode}" class="country-flag-img">`;
+}
+
 // ===== PROFILE =====
 function openProfile() {
   if (!currentUserData) return;
@@ -923,11 +931,13 @@ function openProfile() {
   const streak = document.getElementById("displayBestStreak");
   const nicknameInput = document.getElementById("nicknameInput");
   const avatar = document.getElementById("profileAvatar");
+  const countryFlag = document.getElementById("displayCountryFlag");
   
   if (nickname) nickname.textContent = currentUserData.nickname || currentUserData.username;
   if (streak) streak.textContent = currentUserData.bestStreak || 0;
   if (nicknameInput) nicknameInput.value = currentUserData.nickname || currentUserData.username;
   if (avatar && currentUserData.avatarUrl) avatar.src = currentUserData.avatarUrl;
+  if (countryFlag) countryFlag.innerHTML = getCountryFlag(currentUserData.country);
   
   if (profileOverlay) profileOverlay.classList.remove("hidden");
   setTimeout(() => {
@@ -1048,10 +1058,11 @@ function wireEvents() {
     const username = document.getElementById("regUsername").value;
     const email = document.getElementById("regEmail").value;
     const birth = document.getElementById("regBirth").value;
+    const country = document.getElementById("regCountry").value;
     const password = document.getElementById("regPassword").value;
     
     try {
-      await registerWithFirebase(email, password, username, birth);
+      await registerWithFirebase(email, password, username, birth, country);
     } catch (err) {
       alert(err.message);
     }

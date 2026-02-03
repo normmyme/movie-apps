@@ -1201,6 +1201,16 @@ body{
   width:100%;
   font-size:16px;
 }
+.input select{
+  border:none;
+  outline:none;
+  background:transparent;
+  width:100%;
+  font-size:16px;
+  cursor:pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
 .input i{
   font-size:18px;
   opacity:.8;
@@ -1322,6 +1332,31 @@ body{
   justify-content: center;
   cursor: pointer;
   border: 3px solid #fff;
+}
+
+/* Nickname with country flag */
+.nickname-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.nickname-row h3 {
+  margin: 0;
+}
+
+.country-flag {
+  display: flex;
+  align-items: center;
+}
+
+.country-flag-img {
+  width: 28px;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
 }
 
 .best-streak {
