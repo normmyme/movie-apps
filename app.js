@@ -315,15 +315,15 @@ function getStatusIndicator(message) {
   const readCount = Object.keys(readBy).filter(uid => uid !== message.userId).length;
   
   if (readCount > 0) {
-    // Read - two bright dots
+    // Read - two drops (less transparent)
     return `<span class="msg-status read" title="Seen">
-      <span class="status-dot"></span>
-      <span class="status-dot"></span>
+      <span class="status-drop"></span>
+      <span class="status-drop"></span>
     </span>`;
   } else {
-    // Delivered - one dim dot
+    // Delivered - one transparent drop
     return `<span class="msg-status delivered" title="Delivered">
-      <span class="status-dot"></span>
+      <span class="status-drop"></span>
     </span>`;
   }
 }
@@ -1343,28 +1343,14 @@ let navSetActive = null; // Export setActive function
   }
 
   function tick(){
-    const k = 0.11;
-    const damping = 0.82;
-
+    // Telegram-style: smooth ease without bouncing
+    const ease = 0.12;  // smooth interpolation speed
+    
     const dx = targetX - currentX;
-    vel = vel * damping + dx * k;
-    currentX += vel;
+    currentX += dx * ease;
 
-    const maxStretch = 32;
-    const stretch = Math.max(-maxStretch, Math.min(vel*2.2, maxStretch));
-    const base = [55,45,52,48,60,45,55,40];
-    const dynamic = [
-      base[0] - stretch*0.7,
-      base[1] + stretch*0.2,
-      base[2] + stretch*1.1,
-      base[3] - stretch*0.6,
-      base[4] - stretch*0.5,
-      base[5] + stretch*0.7,
-      base[6] + stretch*0.9,
-      base[7] - stretch*0.3
-    ];
-    indicator.style.borderRadius = `${dynamic[0]}% ${dynamic[1]}% ${dynamic[2]}% ${dynamic[3]}% / ${dynamic[4]}% ${dynamic[5]}% ${dynamic[6]}% ${dynamic[7]}%`;
-
+    // Keep shape as perfect circle
+    indicator.style.borderRadius = '50%';
     indicator.style.transform = `translate3d(${currentX}px, -50%, 0)`;
 
     requestAnimationFrame(tick);
