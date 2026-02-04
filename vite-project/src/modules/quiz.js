@@ -74,8 +74,44 @@ export function renderQuestion() {
   if (qText) qText.textContent = currentQ.q || "Question";
   if (livesLabel) livesLabel.textContent = quiz.lives;
 
-  // Image
-  if (currentQ.image && qImg && qImgCont) {
+  // Отображение сетки актёров (для actors_films)
+  if (currentQ.actors && currentQ.actors.length > 0 && qImgCont) {
+    qImgCont.classList.remove("hidden");
+    qImgCont.innerHTML = `
+      <div class="cast-grid">
+        ${currentQ.actors.map(actor => `
+          <div class="cast-card">
+            <img 
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='150'%3E%3Crect fill='%23333' width='100' height='150'/%3E%3Ctext x='50' y='75' font-size='12' fill='%23666' text-anchor='middle' dy='.3em'%3ELoading...%3C/text%3E%3C/svg%3E" 
+              data-src="${actor.photo}" 
+              alt="${actor.name}" 
+              class="cast-photo" 
+              loading="lazy"
+              onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22150%22%3E%3Crect fill=%22%23222%22 width=%22100%22 height=%22150%22/%3E%3Ctext x=%2250%22 y=%2275%22 font-size=%2211%22 fill=%22%23888%22 text-anchor=%22middle%22 dy=%22.3em%22%3ENo Photo%3C/text%3E%3C/svg%3E'" 
+            />
+            <div class="cast-name">${actor.name}</div>
+            ${actor.character ? `<div class="cast-character">as ${actor.character}</div>` : ''}
+          </div>
+        `).join('')}
+      </div>
+    `;
+    
+    // Lazy load фотографии актёров
+    setTimeout(() => {
+      const castPhotos = qImgCont.querySelectorAll('.cast-photo');
+      castPhotos.forEach(img => {
+        if (img.dataset.src) {
+          img.src = img.dataset.src;
+        }
+      });
+    }, 100);
+  }
+  // Одиночное изображение (для actors_photo)
+  else if (currentQ.image && qImg && qImgCont) {
+    qImg.loading = "lazy";
+    qImg.onerror = () => {
+      qImg.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22400%22%3E%3Crect fill=%22%23222%22 width=%22300%22 height=%22400%22/%3E%3Ctext x=%22150%22 y=%22200%22 font-size=%2220%22 fill=%22%23888%22 text-anchor=%22middle%22 dy=%22.3em%22%3EImage Not Available%3C/text%3E%3C/svg%3E';
+    };
     qImg.src = currentQ.image;
     qImgCont.classList.remove("hidden");
   } else if (qImgCont) {

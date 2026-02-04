@@ -1,251 +1,910 @@
 {
   "actors_photo": [
     {
-      "q": "Who is this actress?",
-      "image": "images/actors/Amanda Seyfried.png",
-      "options": ["Amanda Seyfried", "Kate Winslet", "Nicole Kidman", "Rachel McAdams"],
-      "correct": 0
+      "q": "Who is this actor/actress?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+      "options": [
+        "Leonardo DiCaprio",
+        "Brad Pitt",
+        "Tom Hanks",
+        "Johnny Depp"
+      ],
+      "correct": 0,
+      "hint": "Known for: Titanic, Inception, The Revenant"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/e3tdop3WhseRnn8KwMVLAV25Ybv.jpg",
+      "options": [
+        "Kate Winslet",
+        "Meryl Streep",
+        "Nicole Kidman",
+        "Emma Stone"
+      ],
+      "correct": 0,
+      "hint": "Known for: Titanic, The Reader, Steve Jobs"
     },
     {
       "q": "Who is this actor?",
-      "image": "images/actors/Chris Evans.png",
-      "options": ["Chris Evans", "Chris Pratt", "Robert DeNiro", "Denzel Washington"],
-      "correct": 0
-    },
-    {
-      "q": "Who is this actress?",
-      "image": "images/actors/Emilia Clarke.png",
-      "options": ["Emilia Clarke", "Sophie Turner", "Maisie Williams", "Sadie Sink"],
-      "correct": 0
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/oTB9vGIBFiTjboYqHqE2VBW54Di.jpg",
+      "options": [
+        "Brad Pitt",
+        "Tom Cruise",
+        "Matt Damon",
+        "Ryan Gosling"
+      ],
+      "correct": 0,
+      "hint": "Known for: Fight Club, Ocean's Eleven, Snatch"
     },
     {
       "q": "Who is this actor?",
-      "image": "images/actors/Robert DeNiro.png",
-      "options": ["Robert DeNiro", "Al Pacino", "Jack Nicholson", "Dustin Hoffman"],
-      "correct": 0
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/xndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
+      "options": [
+        "Tom Hanks",
+        "Steven Spielberg",
+        "Kevin Spacey",
+        "Morgan Freeman"
+      ],
+      "correct": 0,
+      "hint": "Known for: Forrest Gump, Saving Private Ryan, The Green Mile"
     },
     {
-      "q": "Who is this actress?",
-      "image": "images/actors/Jennifer Lawrence.png",
-      "options": ["Jennifer Lawrence", "Emma Stone", "Anne Hathaway", "Amy Adams"],
-      "correct": 0
+      "q": "Who is this actor?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/4D0PpNI0kmP58hgrwGC3wCjxhnm.jpg",
+      "options": [
+        "Keanu Reeves",
+        "Johnny Depp",
+        "Tom Cruise",
+        "Brad Pitt"
+      ],
+      "correct": 0,
+      "hint": "Known for: The Matrix, John Wick, Speed"
+    },
+    {
+      "q": "Who is this actor?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/7Pxez5w7ZQZR6C2JkdUhGdBVppp.jpg",
+      "options": [
+        "Christian Bale",
+        "Matt Damon",
+        "Jake Gyllenhaal",
+        "Ryan Gosling"
+      ],
+      "correct": 0,
+      "hint": "Known for: The Dark Knight trilogy, American Psycho"
+    },
+    {
+      "q": "Who is this actor?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/5XBzD5WuTyVQZeS4II6gs1nn5P6.jpg",
+      "options": [
+        "Edward Norton",
+        "Brad Pitt",
+        "Christian Bale",
+        "Joaquin Phoenix"
+      ],
+      "correct": 0,
+      "hint": "Known for: Fight Club, Primal Fear, The Incredible Hulk"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/6bBCPmc55gzP7TR9Th4WbykrYd0.jpg",
+      "options": [
+        "Scarlett Johansson",
+        "Angelina Jolie",
+        "Jennifer Aniston",
+        "Jennifer Lawrence"
+      ],
+      "correct": 0,
+      "hint": "Known for: Black Widow, Lucy, Ghost in the Shell"
+    },
+    {
+      "q": "Who is this actor?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/nCJJ3NVksYNxIzEHcyC1XziwPVj.jpg",
+      "options": [
+        "Samuel L. Jackson",
+        "Denzel Washington",
+        "Will Smith",
+        "Morgan Freeman"
+      ],
+      "correct": 0,
+      "hint": "Known for: Pulp Fiction, Avengers, Star Wars"
+    },
+    {
+      "q": "Who is this actor?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/905k0RFzH0Kd6gx8oSxRdnr6FL.jpg",
+      "options": [
+        "Morgan Freeman",
+        "Samuel L. Jackson",
+        "Denzel Washington",
+        "Lawrence Fishburne"
+      ],
+      "correct": 0,
+      "hint": "Known for: The Shawshank Redemption, Narrating documentaries"
+    },
+    {
+      "q": "Who is this actor?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/2dGBb1fOcNdZjtQToVPFxXjm4ke.jpg",
+      "options": [
+        "Al Pacino",
+        "Robert De Niro",
+        "Jack Nicholson",
+        "Al Capone"
+      ],
+      "correct": 0,
+      "hint": "Known for: The Godfather, Scarface, Heat"
+    },
+    {
+      "q": "Who is this actor?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/cT8htcckIuyI1Lqwt1CvD02ynTh.jpg",
+      "options": [
+        "Robert De Niro",
+        "Al Pacino",
+        "Martin Sheen",
+        "George Clooney"
+      ],
+      "correct": 0,
+      "hint": "Known for: Taxi Driver, Raging Bull, Goodfellas"
+    },
+    {
+      "q": "Who is this actor?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/iPg0J9UzAlPj1fLEJNllpW9IhGe.jpg",
+      "options": [
+        "Daniel Radcliffe",
+        "Elijah Wood",
+        "Tobey Maguire",
+        "Andrew Garfield"
+      ],
+      "correct": 0,
+      "hint": "Known for: Harry Potter, Weird: The Al Yankovic Story"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/A14lLCZYDhfYdBa0fFRpwMDiwRN.jpg",
+      "options": [
+        "Emma Watson",
+        "Emma Stone",
+        "Emma Thompson",
+        "Saoirse Ronan"
+      ],
+      "correct": 0,
+      "hint": "Known for: Harry Potter, Beauty and the Beast"
+    },
+    {
+      "q": "Who is this actor?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/uxiXuEYzSfFLFQDjLrjRGnH9LvN.jpg",
+      "options": [
+        "Russell Crowe",
+        "Hugh Jackman",
+        "Christian Bale",
+        "Orlando Bloom"
+      ],
+      "correct": 0,
+      "hint": "Known for: Gladiator, A Beautiful Mind, Man of Steel"
+    },
+    {
+      "q": "Who is this actor?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/ls2f3PE8iKwdkG3L6NO22g0bNSy.jpg",
+      "options": [
+        "Joaquin Phoenix",
+        "Jake Gyllenhaal",
+        "Oscar Isaac",
+        "Timothée Chalamet"
+      ],
+      "correct": 0,
+      "hint": "Known for: Gladiator, Joker, Walk the Line"
+    },
+    {
+      "q": "Who is this actor?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/wJiGedOCZhwMx9DezY8uwbNxmAY.jpg",
+      "options": [
+        "Matthew McConaughey",
+        "Bradley Cooper",
+        "Ryan Gosling",
+        "Timberlake"
+      ],
+      "correct": 0,
+      "hint": "Known for: Interstellar, True Detective, Wolf of Wall Street"
+    },
+    {
+      "q": "Who is this actor?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/A1XBu3CffBpSK8HEIJM8q7Miyuq.jpg",
+      "options": [
+        "Bruce Willis",
+        "Pierce Brosnan",
+        "Tom Cruise",
+        "Arnold Schwarzenegger"
+      ],
+      "correct": 0,
+      "hint": "Known for: Die Hard, Pulp Fiction, The Sixth Sense"
+    },
+    {
+      "q": "Who is this actor?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/DPnessSsWqVXRbKm1WFKR0pdv2k.jpg",
+      "options": [
+        "Bradley Cooper",
+        "George Clooney",
+        "Bradley James",
+        "Michael Fassbender"
+      ],
+      "correct": 0,
+      "hint": "Known for: A Star is Born, The Hangover, American Sniper"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/tLelKoPNiyJCSEtQTz1FGv4TLGc.jpg",
+      "options": [
+        "Anne Hathaway",
+        "Rachel McAdams",
+        "Natalie Portman",
+        "Keira Knightley"
+      ],
+      "correct": 0,
+      "hint": "Known for: The Dark Knight Rises, Les Misérables, Interstellar"
     }
   ],
   "actors_films": [
     {
-      "q": "Which actor starred in 'The Dark Knight'?",
-      "options": ["Christian Bale", "Heath Ledger", "Aaron Eckhart", "Michael Caine"],
-      "correct": 0
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Leonardo DiCaprio",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+          "character": "Jack Dawson"
+        },
+        {
+          "name": "Kate Winslet",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/e3tdop3WhseRnn8KwMVLAV25Ybv.jpg",
+          "character": "Rose"
+        },
+        {
+          "name": "Billy Zane",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/9HIubCR3QXbKsExMmNcDKHP8foV.jpg",
+          "character": "Cal"
+        },
+        {
+          "name": "Kathy Bates",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/g6tYY2PNYOsVoWMJe1SiZsaqIKq.jpg",
+          "character": "Molly"
+        }
+      ],
+      "options": [
+        "Titanic",
+        "The Great Gatsby",
+        "Romeo + Juliet",
+        "Avatar"
+      ],
+      "correct": 0,
+      "fact": "Titanic (1997) - The ship sinks in the Atlantic Ocean"
     },
     {
-      "q": "Who played Iron Man in the Marvel Cinematic Universe?",
-      "options": ["Robert Downey Jr.", "Chris Evans", "Chris Hemsworth", "Mark Ruffalo"],
-      "correct": 0
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Christian Bale",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/7Pxez5w7ZQZR6C2JkdUhGdBVppp.jpg",
+          "character": "Batman"
+        },
+        {
+          "name": "Heath Ledger",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5Y9HnYYa9jF4NunY9lSgJGjSe8E.jpg",
+          "character": "Joker"
+        },
+        {
+          "name": "Aaron Eckhart",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/iXLM2whGM6J2tCjCmqnAdgpAZhK.jpg",
+          "character": "Harvey"
+        },
+        {
+          "name": "Michael Caine",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/bVZRMlpjTAO2pJK6v90uSKf2Jxe.jpg",
+          "character": "Alfred"
+        }
+      ],
+      "options": [
+        "The Dark Knight",
+        "Batman Begins",
+        "The Dark Knight Rises",
+        "Batman Forever"
+      ],
+      "correct": 0,
+      "fact": "The Dark Knight (2008) - Heath Ledger's iconic Joker performance"
     },
     {
-      "q": "Which actress played Katniss Everdeen in 'The Hunger Games'?",
-      "options": ["Jennifer Lawrence", "Emma Watson", "Dakota Fanning", "Shailene Woodley"],
-      "correct": 0
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Leonardo DiCaprio",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+          "character": "Dom"
+        },
+        {
+          "name": "Joseph Gordon-Levitt",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/dhv9v8Fy3MHzEaFKFCjOqHbMRkO.jpg",
+          "character": "Arthur"
+        },
+        {
+          "name": "Ellen Page",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/dLsqAj0N0rKVKNNP3rO3t9dlyL9.jpg",
+          "character": "Ariadne"
+        },
+        {
+          "name": "Tom Hardy",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/d81K0RH8UX7tZj49tZaQhZ9ewH.jpg",
+          "character": "Eames"
+        }
+      ],
+      "options": [
+        "Inception",
+        "Interstellar",
+        "The Matrix",
+        "Tenet"
+      ],
+      "correct": 0,
+      "fact": "Inception (2010) - Dreams within dreams concept"
     },
     {
-      "q": "Who is the actor known for playing Wolverine in X-Men films?",
-      "options": ["Hugh Jackman", "Patrick Stewart", "Ian McKellen", "James McAvoy"],
-      "correct": 0
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Brad Pitt",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/oTB9vGIBFiTjboYqHqE2VBW54Di.jpg",
+          "character": "Tyler"
+        },
+        {
+          "name": "Edward Norton",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5XBzD5WuTyVQZeS4II6gs1nn5P6.jpg",
+          "character": "Narrator"
+        },
+        {
+          "name": "Helena Bonham Carter",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/mWqPTzMhF8EddVGJJwLmxmpfKeE.jpg",
+          "character": "Marla"
+        },
+        {
+          "name": "Meat Loaf",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/7gKLR1rq1mplBjrVnlplnFdBqRi.jpg",
+          "character": "Bob"
+        }
+      ],
+      "options": [
+        "Fight Club",
+        "Se7en",
+        "American History X",
+        "Snatch"
+      ],
+      "correct": 0,
+      "fact": "Fight Club (1999) - Underground fighting organization"
     },
     {
-      "q": "Which actor played Jack Sparrow in Pirates of the Caribbean?",
-      "options": ["Johnny Depp", "Orlando Bloom", "Geoffrey Rush", "Keira Knightley"],
-      "correct": 0
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Tom Hanks",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/xndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
+          "character": "Forrest"
+        },
+        {
+          "name": "Robin Wright",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/9z3dj1cEZD4By6qGT4S37vBxZ0.jpg",
+          "character": "Jenny"
+        },
+        {
+          "name": "Gary Sinise",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/27EQJtb0yyFGf4GcVuEbZXVSd1H.jpg",
+          "character": "Dan"
+        },
+        {
+          "name": "Sally Field",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/2qhIDp44cAqP2clOgt2cA36hLcR.jpg",
+          "character": "Mrs. Gump"
+        }
+      ],
+      "options": [
+        "Forrest Gump",
+        "Cast Away",
+        "Green Mile",
+        "Saving Private Ryan"
+      ],
+      "correct": 0,
+      "fact": "Forrest Gump (1994) - Run Forrest, run!"
+    },
+    {
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "John Travolta",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5FPeU8CFBghRLBuMGLPlSblqYrb.jpg",
+          "character": "Vincent"
+        },
+        {
+          "name": "Samuel L. Jackson",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/nCJJ3NVksYNxIzEHcyC1XziwPVj.jpg",
+          "character": "Jules"
+        },
+        {
+          "name": "Uma Thurman",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/kH4mML8jdJUqZTrXVkIm4rYqnXN.jpg",
+          "character": "Mia"
+        },
+        {
+          "name": "Bruce Willis",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/A1XBu3CffBpSK8HEIJM8q7Miyuq.jpg",
+          "character": "Butch"
+        }
+      ],
+      "options": [
+        "Pulp Fiction",
+        "Kill Bill",
+        "Reservoir Dogs",
+        "Jackie Brown"
+      ],
+      "correct": 0,
+      "fact": "Pulp Fiction (1994) - Non-linear storytelling masterpiece"
+    },
+    {
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Marlon Brando",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/fuTEPMsBtV1zE98ujPONbKiYDc2.jpg",
+          "character": "Don Vito"
+        },
+        {
+          "name": "Al Pacino",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/2dGBb1fOcNdZjtQToVPFxXjm4ke.jpg",
+          "character": "Michael"
+        },
+        {
+          "name": "James Caan",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/v3flJtQEyczxENi81Fny0RtPsEJ.jpg",
+          "character": "Sonny"
+        },
+        {
+          "name": "Robert Duvall",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/3u7ZH7OkxNHT0C5jJbPtqy9fK8i.jpg",
+          "character": "Tom"
+        }
+      ],
+      "options": [
+        "The Godfather",
+        "Scarface",
+        "Goodfellas",
+        "The Departed"
+      ],
+      "correct": 0,
+      "fact": "The Godfather (1972) - Classic mafia saga"
+    },
+    {
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Elijah Wood",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/7UKRbJBNG7mxBl2QQc5XsAh6F8B.jpg",
+          "character": "Frodo"
+        },
+        {
+          "name": "Ian McKellen",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5cnnnpnJG6TiYUSS7qgJheUZgnv.jpg",
+          "character": "Gandalf"
+        },
+        {
+          "name": "Viggo Mortensen",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/vH5gVSpHAMhDaFWfh0Q7BG61O1y.jpg",
+          "character": "Aragorn"
+        },
+        {
+          "name": "Orlando Bloom",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/lVlT2w2CMphQzUQyR4SGPz8ZHVy.jpg",
+          "character": "Legolas"
+        }
+      ],
+      "options": [
+        "Lord of the Rings: Fellowship",
+        "The Hobbit",
+        "Lord of the Rings: Two Towers",
+        "The Silmarillion"
+      ],
+      "correct": 0,
+      "fact": "Lord of the Rings: Fellowship (2001) - Epic fantasy beginning"
+    },
+    {
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Keanu Reeves",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/4D0PpNI0kmP58hgrwGC3wCjxhnm.jpg",
+          "character": "Neo"
+        },
+        {
+          "name": "Laurence Fishburne",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/8suOhUmPbfKqDQ17jQ1Gy0mI3P4.jpg",
+          "character": "Morpheus"
+        },
+        {
+          "name": "Carrie-Anne Moss",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/8iATAc5z5XOKFFARLsvaawa8MTY.jpg",
+          "character": "Trinity"
+        },
+        {
+          "name": "Hugo Weaving",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/vJwH4oWkV9mZpBZMjimqKvFOpT.jpg",
+          "character": "Agent Smith"
+        }
+      ],
+      "options": [
+        "The Matrix",
+        "John Wick",
+        "Speed",
+        "Constantine"
+      ],
+      "correct": 0,
+      "fact": "The Matrix (1999) - What is the Matrix?"
+    },
+    {
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Matthew McConaughey",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/wYiqlaDYW0xPj5aeFZRNV5tRqe.jpg",
+          "character": "Cooper"
+        },
+        {
+          "name": "Anne Hathaway",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/tLelKoPNiyJCSEtQTz1FGv4TLGc.jpg",
+          "character": "Brand"
+        },
+        {
+          "name": "Jessica Chastain",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/lodMzLKSdrPcBry6TdoDsMN3Vge.jpg",
+          "character": "Murph"
+        },
+        {
+          "name": "Michael Caine",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/bVZRMlpjTAO2pJK6v90uSKf2Jxe.jpg",
+          "character": "Professor"
+        }
+      ],
+      "options": [
+        "Interstellar",
+        "Inception",
+        "Gravity",
+        "The Martian"
+      ],
+      "correct": 0,
+      "fact": "Interstellar (2014) - Wormhole exploration epic"
+    },
+    {
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Russell Crowe",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/uxiXuEYzSfFLFQDjLrjRGnH9LvN.jpg",
+          "character": "Maximus"
+        },
+        {
+          "name": "Joaquin Phoenix",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/ls2f3PE8iKwdkG3L6NO22g0bNSy.jpg",
+          "character": "Commodus"
+        },
+        {
+          "name": "Connie Nielsen",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/lvQypTfeD6HmMbBjrVAmLxlSeLc.jpg",
+          "character": "Lucilla"
+        },
+        {
+          "name": "Oliver Reed",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/aIhFB1D6n3k21M4tVYb9JzLjXgr.jpg",
+          "character": "Proximo"
+        }
+      ],
+      "options": [
+        "Gladiator",
+        "Troy",
+        "300",
+        "Ben-Hur"
+      ],
+      "correct": 0,
+      "fact": "Gladiator (2000) - Are you not entertained?"
+    },
+    {
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Daniel Radcliffe",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/iPg0J9UzAlPj1fLEJNllpW9IhGe.jpg",
+          "character": "Harry"
+        },
+        {
+          "name": "Emma Watson",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/A14lLCZYDhfYdBa0fFRpwMDiwRN.jpg",
+          "character": "Hermione"
+        },
+        {
+          "name": "Rupert Grint",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/q2KZZ0ltTEl7Sf8iNx3F5sVOQxT.jpg",
+          "character": "Ron"
+        },
+        {
+          "name": "Alan Rickman",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/hLMl7a1e0T8sFLYxPfqjSFyBxVi.jpg",
+          "character": "Snape"
+        }
+      ],
+      "options": [
+        "Harry Potter and the Philosopher's Stone",
+        "Chamber of Secrets",
+        "Prisoner of Azkaban",
+        "Goblet of Fire"
+      ],
+      "correct": 0,
+      "fact": "Harry Potter and the Philosopher's Stone (2001) - Young wizards"
+    },
+    {
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Morgan Freeman",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/905k0RFzH0Kd6gx8oSxRdnr6FL.jpg",
+          "character": "Red"
+        },
+        {
+          "name": "Tim Robbins",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/hsCu1JUzQQ4pl7uFxAVFLOs9yHh.jpg",
+          "character": "Andy"
+        },
+        {
+          "name": "Bob Gunton",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/ulzVSqY0R5rww4smmDUe3DDzabt.jpg",
+          "character": "Warden"
+        },
+        {
+          "name": "William Sadler",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/rWeb2kjYCA7V6Tn9B9pY7lBeePi.jpg",
+          "character": "Heywood"
+        }
+      ],
+      "options": [
+        "The Shawshank Redemption",
+        "The Green Mile",
+        "Se7en",
+        "Stand by Me"
+      ],
+      "correct": 0,
+      "fact": "The Shawshank Redemption (1994) - Hope is a good thing"
+    },
+    {
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Brad Pitt",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/oTB9vGIBFiTjboYqHqE2VBW54Di.jpg",
+          "character": "Mills"
+        },
+        {
+          "name": "Morgan Freeman",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/905k0RFzH0Kd6gx8oSxRdnr6FL.jpg",
+          "character": "Somerset"
+        },
+        {
+          "name": "Gwyneth Paltrow",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/slPWN0VvYJtNOEuxlFmXOoXXXBP.jpg",
+          "character": "Tracy"
+        },
+        {
+          "name": "Kevin Spacey",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/fRpZ2pEvqzNOxpKQrpzebqTaJZn.jpg",
+          "character": "John Doe"
+        }
+      ],
+      "options": [
+        "Se7en",
+        "Fight Club",
+        "Zodiac",
+        "Gone Girl"
+      ],
+      "correct": 0,
+      "fact": "Se7en (1995) - Seven deadly sins thriller"
+    },
+    {
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Bradley Cooper",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/DPnessSsWqVXRbKm1WFKR0pdv2k.jpg",
+          "character": "Phil"
+        },
+        {
+          "name": "Zach Galifianakis",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/wfVAWq97Q6h1Y6CdkkGQZC3FdcE.jpg",
+          "character": "Alan"
+        },
+        {
+          "name": "Ed Helms",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/v0gKXOdwLt1vEbM8R5sqWq2l7qU.jpg",
+          "character": "Stu"
+        },
+        {
+          "name": "Justin Bartha",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/nZ8MrQIYePLVCNxbxeR4lW1nk7N.jpg",
+          "character": "Doug"
+        }
+      ],
+      "options": [
+        "The Hangover",
+        "Old School",
+        "Due Date",
+        "Wedding Crashers"
+      ],
+      "correct": 0,
+      "fact": "The Hangover (2009) - Vegas bachelor party chaos"
+    },
+    {
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Tom Hanks",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/xndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
+          "character": "Paul"
+        },
+        {
+          "name": "Michael Clarke Duncan",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/aJTn5KuJzqmzqFJHTR6E4zPP7J6.jpg",
+          "character": "John"
+        },
+        {
+          "name": "David Morse",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5KKbSx7BzJRPgVQVVPBqZdPSCa5.jpg",
+          "character": "Brutus"
+        },
+        {
+          "name": "James Cromwell",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/6tnveB9WcKGhXrqILgYPMfgJBnG.jpg",
+          "character": "Warden"
+        }
+      ],
+      "options": [
+        "The Green Mile",
+        "Shawshank Redemption",
+        "Forrest Gump",
+        "Cast Away"
+      ],
+      "correct": 0,
+      "fact": "The Green Mile (1999) - Death row redemption"
+    },
+    {
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Leonardo DiCaprio",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+          "character": "Frank"
+        },
+        {
+          "name": "Tom Hanks",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/xndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
+          "character": "Carl"
+        },
+        {
+          "name": "Christopher Walken",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/ApgDL3lq9LPf2WKXS8HDXM1V2Ap.jpg",
+          "character": "Frank Sr."
+        },
+        {
+          "name": "Amy Adams",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/1mYVrIp7oHv1JoWaQh5ueFHm7F6.jpg",
+          "character": "Brenda"
+        }
+      ],
+      "options": [
+        "Catch Me If You Can",
+        "Wolf of Wall Street",
+        "The Departed",
+        "Inception"
+      ],
+      "correct": 0,
+      "fact": "Catch Me If You Can (2002) - Con artist biography"
+    },
+    {
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Bruce Willis",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/A1XBu3CffBpSK8HEIJM8q7Miyuq.jpg",
+          "character": "Malcolm"
+        },
+        {
+          "name": "Haley Joel Osment",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/n1H4Vr7B0kgePJNErrAVsZ8LKW8.jpg",
+          "character": "Cole"
+        },
+        {
+          "name": "Toni Collette",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/npZfJmTp1kM6gLGj9qe1y3Xr0K9.jpg",
+          "character": "Lynn"
+        },
+        {
+          "name": "Olivia Williams",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/lfMjNRsAoNCQC3hCJWewdvMPYz9.jpg",
+          "character": "Anna"
+        }
+      ],
+      "options": [
+        "The Sixth Sense",
+        "Unbreakable",
+        "Split",
+        "Signs"
+      ],
+      "correct": 0,
+      "fact": "The Sixth Sense (1999) - I see dead people"
+    },
+    {
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Edward Norton",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5XBzD5WuTyVQZeS4II6gs1nn5P6.jpg",
+          "character": "Derek"
+        },
+        {
+          "name": "Edward Furlong",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/6cGXPe96cYHFdJcgmbNGl8y8LYV.jpg",
+          "character": "Danny"
+        },
+        {
+          "name": "Beverly D'Angelo",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/eFYMGD73E0mC6VwDNiH6IQJlMPz.jpg",
+          "character": "Doris"
+        },
+        {
+          "name": "Avery Brooks",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/ephjUhDtTqoaYl2sEXj1u4WKFhh.jpg",
+          "character": "Dr. Bob"
+        }
+      ],
+      "options": [
+        "American History X",
+        "Fight Club",
+        "Primal Fear",
+        "The Illusionist"
+      ],
+      "correct": 0,
+      "fact": "American History X (1998) - Hate redemption story"
+    },
+    {
+      "q": "In which movie did this cast appear?",
+      "actors": [
+        {
+          "name": "Robert De Niro",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/cT8htcckIuyI1Lqwt1CvD02ynTh.jpg",
+          "character": "Jimmy"
+        },
+        {
+          "name": "Ray Liotta",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/moDL5lO6jzzxfSZY3ixU1HCmZh6.jpg",
+          "character": "Henry"
+        },
+        {
+          "name": "Joe Pesci",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5gJOZ5lU7V3UqQtWxNZS0S5DM3m.jpg",
+          "character": "Tommy"
+        },
+        {
+          "name": "Lorraine Bracco",
+          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/qUfmKQhmVDfCVE5Io6pZMM5S61s.jpg",
+          "character": "Karen"
+        }
+      ],
+      "options": [
+        "Goodfellas",
+        "Casino",
+        "The Godfather",
+        "Scarface"
+      ],
+      "correct": 0,
+      "fact": "Goodfellas (1990) - Mafia rise and fall"
     }
   ],
-  "directors": [
-    {
-      "q": "Who is this director?",
-      "image": "images/directors/Christopher Nolan.png",
-      "options": ["Christopher Nolan", "Steven Spielberg", "James Cameron", "Martin Scorsese"],
-      "correct": 0
-    },
-    {
-      "q": "Who is this director?",
-      "image": "images/directors/Steven Spielberg.png",
-      "options": ["Steven Spielberg", "George Lucas", "Francis Ford Coppola", "Stanley Kubrick"],
-      "correct": 0
-    },
-    {
-      "q": "Who is this director?",
-      "image": "images/directors/James Cameron.png",
-      "options": ["James Cameron", "Ridley Scott", "Peter Jackson", "Tim Burton"],
-      "correct": 0
-    },
-    {
-      "q": "Who is this director?",
-      "image": "images/directors/Martin Scorsese.webp",
-      "options": ["Martin Scorsese", "Quentin Tarantino", "Woody Allen", "Spike Lee"],
-      "correct": 0
-    },
-    {
-      "q": "Who is this director?",
-      "image": "images/directors/Quentin Tarantino.png",
-      "options": ["Quentin Tarantino", "David Lynch", "Coen Brothers", "Robert Rodriguez"],
-      "correct": 0
-    }
-  ],
-  "directors_films": [
-    {
-      "q": "Who directed 'Inception'?",
-      "options": ["Christopher Nolan", "Steven Spielberg", "James Cameron", "Martin Scorsese"],
-      "correct": 0
-    },
-    {
-      "q": "Who directed 'Jurassic Park'?",
-      "options": ["Steven Spielberg", "George Lucas", "James Cameron", "Ridley Scott"],
-      "correct": 0
-    },
-    {
-      "q": "Who directed 'Titanic'?",
-      "options": ["James Cameron", "Steven Spielberg", "Peter Jackson", "Tim Burton"],
-      "correct": 0
-    },
-    {
-      "q": "Who directed 'The Departed'?",
-      "options": ["Martin Scorsese", "Quentin Tarantino", "Woody Allen", "Spike Lee"],
-      "correct": 0
-    },
-    {
-      "q": "Who directed 'Pulp Fiction'?",
-      "options": ["Quentin Tarantino", "David Lynch", "Coen Brothers", "Robert Rodriguez"],
-      "correct": 0
-    }
-  ],
-  "random": [
-    {
-      "q": "Who is this actress?",
-      "image": "images/actors/Amanda Seyfried.png",
-      "options": ["Amanda Seyfried", "Kate Winslet", "Nicole Kidman", "Rachel McAdams"],
-      "correct": 0
-    },
-    {
-      "q": "Which actor starred in 'The Dark Knight'?",
-      "options": ["Christian Bale", "Heath Ledger", "Aaron Eckhart", "Michael Caine"],
-      "correct": 0
-    },
-    {
-      "q": "Who directed 'Inception'?",
-      "options": ["Christopher Nolan", "Steven Spielberg", "James Cameron", "Martin Scorsese"],
-      "correct": 0
-    },
-    {
-      "q": "27 + 18 = ?",
-      "options": ["45", "46", "44", "47"],
-      "correct": 0
-    },
-    {
-      "q": "Who is this director?",
-      "image": "images/directors/Quentin Tarantino.png",
-      "options": ["Quentin Tarantino", "David Lynch", "Coen Brothers", "Robert Rodriguez"],
-      "correct": 0
-    }
-  ],
-  "math": [
-    {
-      "q": "27 + 18 = ?",
-      "options": ["45", "46", "44", "47"],
-      "correct": 0
-    },
-    {
-      "q": "16 - 11 = ?",
-      "options": ["5", "6", "4", "7"],
-      "correct": 0
-    },
-    {
-      "q": "77 - 43 = ?",
-      "options": ["34", "35", "33", "36"],
-      "correct": 0
-    },
-    {
-      "q": "52 + 29 = ?",
-      "options": ["81", "82", "80", "83"],
-      "correct": 0
-    },
-    {
-      "q": "68 - 35 = ?",
-      "options": ["33", "34", "32", "35"],
-      "correct": 0
-    },
-    {
-      "q": "41 + 57 = ?",
-      "options": ["98", "99", "97", "100"],
-      "correct": 0
-    },
-    {
-      "q": "89 - 26 = ?",
-      "options": ["63", "64", "62", "65"],
-      "correct": 0
-    },
-    {
-      "q": "23 + 48 = ?",
-      "options": ["71", "72", "70", "73"],
-      "correct": 0
-    },
-    {
-      "q": "94 - 17 = ?",
-      "options": ["77", "78", "76", "79"],
-      "correct": 0
-    },
-    {
-      "q": "36 + 62 = ?",
-      "options": ["98", "99", "97", "100"],
-      "correct": 0
-    },
-    {
-      "q": "75 - 28 = ?",
-      "options": ["47", "48", "46", "49"],
-      "correct": 0
-    },
-    {
-      "q": "19 + 73 = ?",
-      "options": ["92", "93", "91", "94"],
-      "correct": 0
-    },
-    {
-      "q": "86 - 39 = ?",
-      "options": ["47", "48", "46", "49"],
-      "correct": 0
-    },
-    {
-      "q": "54 + 27 = ?",
-      "options": ["81", "82", "80", "83"],
-      "correct": 0
-    },
-    {
-      "q": "91 - 14 = ?",
-      "options": ["77", "78", "76", "79"],
-      "correct": 0
-    },
-    {
-      "q": "28 + 49 = ?",
-      "options": ["77", "78", "76", "79"],
-      "correct": 0
-    },
-    {
-      "q": "67 - 32 = ?",
-      "options": ["35", "36", "34", "37"],
-      "correct": 0
-    },
-    {
-      "q": "43 + 58 = ?",
-      "options": ["101", "102", "100", "103"],
-      "correct": 0
-    },
-    {
-      "q": "79 - 21 = ?",
-      "options": ["58", "59", "57", "60"],
-      "correct": 0
-    },
-    {
-      "q": "31 + 66 = ?",
-      "options": ["97", "98", "96", "99"],
-      "correct": 0
-    }
-  ]
+  "directors": [],
+  "directors_films": [],
+  "random": [],
+  "math": []
 }

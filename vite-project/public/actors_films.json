@@ -1,0 +1,662 @@
+[
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Leonardo DiCaprio",
+        "photo": "https://image.tmdb.org/t/p/w342/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+        "character": "Jack"
+      },
+      {
+        "name": "Kate Winslet",
+        "photo": "https://image.tmdb.org/t/p/w342/e3tdop3WhseRnn8KwMVLAV25Ybv.jpg",
+        "character": "Rose"
+      },
+      {
+        "name": "Billy Zane",
+        "photo": "https://via.placeholder.com/150x200?text=Billy Zane",
+        "character": "Cal"
+      },
+      {
+        "name": "Kathy Bates",
+        "photo": "https://via.placeholder.com/150x200?text=Kathy Bates",
+        "character": "Molly"
+      }
+    ],
+    "options": [
+      "Titanic",
+      "The Great Gatsby",
+      "Revolutionary Road",
+      "Romeo + Juliet"
+    ],
+    "correct": 0,
+    "fact": "Titanic (1997) - Won 11 Academy Awards"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Christian Bale",
+        "photo": "https://image.tmdb.org/t/p/w342/qCpZn2e3dimwbryLnqxZuI88PTi.jpg",
+        "character": "Bruce Wayne"
+      },
+      {
+        "name": "Michael Caine",
+        "photo": "https://image.tmdb.org/t/p/w342/bVZRMlpjTAO2pJK6v90uSKf2Jxe.jpg",
+        "character": "Alfred"
+      },
+      {
+        "name": "Scarlett Johansson",
+        "photo": "https://image.tmdb.org/t/p/w342/6bBCPmc55gzP7TR9Th4WbykrYd0.jpg",
+        "character": "Natasha"
+      },
+      {
+        "name": "Chris Hemsworth",
+        "photo": "https://image.tmdb.org/t/p/w342/piY51MoFlOyDUngXrsTqzj9ykBp.jpg",
+        "character": "Thor"
+      }
+    ],
+    "options": [
+      "The Dark Knight",
+      "Batman Begins",
+      "The Dark Knight Rises",
+      "The Prestige"
+    ],
+    "correct": 0,
+    "fact": "The Dark Knight (2008) - Heath Ledger won posthumous Oscar"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Leonardo DiCaprio",
+        "photo": "https://image.tmdb.org/t/p/w342/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+        "character": "Dom Cobb"
+      },
+      {
+        "name": "Tom Hardy",
+        "photo": "https://image.tmdb.org/t/p/w342/d81K0RH8UX7tZj49tZaQhZ9ewH.jpg",
+        "character": "Eames"
+      },
+      {
+        "name": "Ellen Page",
+        "photo": "https://via.placeholder.com/150x200?text=Ellen Page",
+        "character": "Ariadne"
+      },
+      {
+        "name": "Joseph Gordon-Levitt",
+        "photo": "https://via.placeholder.com/150x200?text=Joseph Gordon-Levitt",
+        "character": "Arthur"
+      }
+    ],
+    "options": [
+      "Inception",
+      "Shutter Island",
+      "Interstellar",
+      "The Revenant"
+    ],
+    "correct": 0,
+    "fact": "Inception (2010) - Directed by Christopher Nolan"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Brad Pitt",
+        "photo": "https://image.tmdb.org/t/p/w342/kc3M04QQAuZ9woUvH3Ju5T7ZqG5.jpg",
+        "character": "Tyler Durden"
+      },
+      {
+        "name": "Edward Norton",
+        "photo": "https://via.placeholder.com/150x200?text=Edward Norton",
+        "character": "The Narrator"
+      },
+      {
+        "name": "Helena Bonham Carter",
+        "photo": "https://via.placeholder.com/150x200?text=Helena Bonham Carter",
+        "character": "Marla Singer"
+      },
+      {
+        "name": "Meat Loaf",
+        "photo": "https://via.placeholder.com/150x200?text=Meat Loaf",
+        "character": "Robert Paulsen"
+      }
+    ],
+    "options": [
+      "Ocean's Eleven",
+      "Snatch",
+      "Se7en",
+      "Fight Club"
+    ],
+    "correct": 3,
+    "fact": "Fight Club (1999) - Based on Chuck Palahniuk's novel"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Tom Hanks",
+        "photo": "https://image.tmdb.org/t/p/w342/xndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
+        "character": "Forrest"
+      },
+      {
+        "name": "Robin Wright",
+        "photo": "https://via.placeholder.com/150x200?text=Robin Wright",
+        "character": "Jenny"
+      },
+      {
+        "name": "Gary Sinise",
+        "photo": "https://via.placeholder.com/150x200?text=Gary Sinise",
+        "character": "Lieutenant Dan"
+      },
+      {
+        "name": "Sally Field",
+        "photo": "https://via.placeholder.com/150x200?text=Sally Field",
+        "character": "Mrs. Gump"
+      }
+    ],
+    "options": [
+      "Saving Private Ryan",
+      "Forrest Gump",
+      "Cast Away",
+      "The Green Mile"
+    ],
+    "correct": 1,
+    "fact": "Forrest Gump (1994) - Won 6 Academy Awards"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "John Travolta",
+        "photo": "https://via.placeholder.com/150x200?text=John Travolta",
+        "character": "Vincent Vega"
+      },
+      {
+        "name": "Samuel L. Jackson",
+        "photo": "https://image.tmdb.org/t/p/w342/nCJJ3NVksYNxIzEHcyC1XziwPVj.jpg",
+        "character": "Jules Winnfield"
+      },
+      {
+        "name": "Uma Thurman",
+        "photo": "https://via.placeholder.com/150x200?text=Uma Thurman",
+        "character": "Mia Wallace"
+      },
+      {
+        "name": "Bruce Willis",
+        "photo": "https://via.placeholder.com/150x200?text=Bruce Willis",
+        "character": "Butch Coolidge"
+      }
+    ],
+    "options": [
+      "Reservoir Dogs",
+      "Pulp Fiction",
+      "Kill Bill",
+      "Jackie Brown"
+    ],
+    "correct": 1,
+    "fact": "Pulp Fiction (1994) - Directed by Quentin Tarantino"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Marlon Brando",
+        "photo": "https://via.placeholder.com/150x200?text=Marlon Brando",
+        "character": "Don Vito"
+      },
+      {
+        "name": "Al Pacino",
+        "photo": "https://image.tmdb.org/t/p/w342/2dGBb1fOcNdZjtQToVPFxXjm4ke.jpg",
+        "character": "Michael"
+      },
+      {
+        "name": "James Caan",
+        "photo": "https://via.placeholder.com/150x200?text=James Caan",
+        "character": "Sonny"
+      },
+      {
+        "name": "Robert Duvall",
+        "photo": "https://via.placeholder.com/150x200?text=Robert Duvall",
+        "character": "Tom Hagen"
+      }
+    ],
+    "options": [
+      "The Godfather Part II",
+      "Goodfellas",
+      "Scarface",
+      "The Godfather"
+    ],
+    "correct": 3,
+    "fact": "The Godfather (1972) - Masterpiece of cinema"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Keanu Reeves",
+        "photo": "https://image.tmdb.org/t/p/w342/4D0PpNI0kmP58hgrwGC3wCjxhnm.jpg",
+        "character": "Neo"
+      },
+      {
+        "name": "Laurence Fishburne",
+        "photo": "https://via.placeholder.com/150x200?text=Laurence Fishburne",
+        "character": "Morpheus"
+      },
+      {
+        "name": "Carrie-Anne Moss",
+        "photo": "https://via.placeholder.com/150x200?text=Carrie-Anne Moss",
+        "character": "Trinity"
+      },
+      {
+        "name": "Hugo Weaving",
+        "photo": "https://via.placeholder.com/150x200?text=Hugo Weaving",
+        "character": "Agent Smith"
+      }
+    ],
+    "options": [
+      "Point Break",
+      "The Matrix",
+      "Speed",
+      "John Wick"
+    ],
+    "correct": 1,
+    "fact": "The Matrix (1999) - Revolutionized visual effects"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Matthew McConaughey",
+        "photo": "https://image.tmdb.org/t/p/w342/wJiGedOCZhwMx9DezY8uwbNxmAY.jpg",
+        "character": "Cooper"
+      },
+      {
+        "name": "Anne Hathaway",
+        "photo": "https://image.tmdb.org/t/p/w342/tLelKoPNiyJCSEtQTz1FGv4TLGc.jpg",
+        "character": "Brand"
+      },
+      {
+        "name": "Jessica Chastain",
+        "photo": "https://via.placeholder.com/150x200?text=Jessica Chastain",
+        "character": "Murph"
+      },
+      {
+        "name": "Michael Caine",
+        "photo": "https://image.tmdb.org/t/p/w342/bVZRMlpjTAO2pJK6v90uSKf2Jxe.jpg",
+        "character": "Professor Brand"
+      }
+    ],
+    "options": [
+      "Interstellar",
+      "The Martian",
+      "Inception",
+      "Gravity"
+    ],
+    "correct": 0,
+    "fact": "Interstellar (2014) - Directed by Christopher Nolan"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Russell Crowe",
+        "photo": "https://image.tmdb.org/t/p/w342/uxiXuEYzSfFLFQDjLrjRGnH9LvN.jpg",
+        "character": "Maximus"
+      },
+      {
+        "name": "Joaquin Phoenix",
+        "photo": "https://image.tmdb.org/t/p/w342/ls2f3PE8iKwdkG3L6NO22g0bNSy.jpg",
+        "character": "Commodus"
+      },
+      {
+        "name": "Connie Nielsen",
+        "photo": "https://via.placeholder.com/150x200?text=Connie Nielsen",
+        "character": "Lucilla"
+      },
+      {
+        "name": "Oliver Reed",
+        "photo": "https://via.placeholder.com/150x200?text=Oliver Reed",
+        "character": "Proximo"
+      }
+    ],
+    "options": [
+      "300",
+      "Troy",
+      "Ben-Hur",
+      "Gladiator"
+    ],
+    "correct": 3,
+    "fact": "Gladiator (2000) - Russell Crowe won Oscar"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Daniel Radcliffe",
+        "photo": "https://image.tmdb.org/t/p/w342/iPg0J9UzAlPj1fLEJNllpW9IhGe.jpg",
+        "character": "Harry"
+      },
+      {
+        "name": "Emma Watson",
+        "photo": "https://image.tmdb.org/t/p/w342/A14lLCZYDhfYdBa0fFRpwMDiwRN.jpg",
+        "character": "Hermione"
+      },
+      {
+        "name": "Rupert Grint",
+        "photo": "https://via.placeholder.com/150x200?text=Rupert Grint",
+        "character": "Ron"
+      },
+      {
+        "name": "Alan Rickman",
+        "photo": "https://via.placeholder.com/150x200?text=Alan Rickman",
+        "character": "Snape"
+      }
+    ],
+    "options": [
+      "Harry Potter",
+      "Percy Jackson",
+      "Fantastic Beasts",
+      "Chronicles of Narnia"
+    ],
+    "correct": 0,
+    "fact": "Harry Potter - Based on J.K. Rowling's books"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Tim Robbins",
+        "photo": "https://via.placeholder.com/150x200?text=Tim Robbins",
+        "character": "Andy"
+      },
+      {
+        "name": "Morgan Freeman",
+        "photo": "https://image.tmdb.org/t/p/w342/jPsLqiYGSofU4s6BjrxnefMfabb.jpg",
+        "character": "Red"
+      },
+      {
+        "name": "Bob Gunton",
+        "photo": "https://via.placeholder.com/150x200?text=Bob Gunton",
+        "character": "Warden Norton"
+      },
+      {
+        "name": "William Sadler",
+        "photo": "https://via.placeholder.com/150x200?text=William Sadler",
+        "character": "Heywood"
+      }
+    ],
+    "options": [
+      "The Shawshank Redemption",
+      "Million Dollar Baby",
+      "The Green Mile",
+      "Se7en"
+    ],
+    "correct": 0,
+    "fact": "Shawshank Redemption (1994) - Ranked #1 on IMDB"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Robert Downey Jr.",
+        "photo": "https://image.tmdb.org/t/p/w342/5qHNjhtjMD4YWH3UP0rm4tKwxCL.jpg",
+        "character": "Tony Stark"
+      },
+      {
+        "name": "Chris Evans",
+        "photo": "https://image.tmdb.org/t/p/w342/3bOGNsHlrswhyW79uvIHH1V43JI.jpg",
+        "character": "Steve Rogers"
+      },
+      {
+        "name": "Scarlett Johansson",
+        "photo": "https://image.tmdb.org/t/p/w342/6bBCPmc55gzP7TR9Th4WbykrYd0.jpg",
+        "character": "Natasha"
+      },
+      {
+        "name": "Chris Hemsworth",
+        "photo": "https://image.tmdb.org/t/p/w342/piY51MoFlOyDUngXrsTqzj9ykBp.jpg",
+        "character": "Thor"
+      }
+    ],
+    "options": [
+      "The Avengers",
+      "Iron Man",
+      "Captain America: Civil War",
+      "Avengers: Endgame"
+    ],
+    "correct": 0,
+    "fact": "The Avengers (2012) - First MCU crossover film"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Tom Cruise",
+        "photo": "https://image.tmdb.org/t/p/w342/gThaIXgpCm3PCiXwFNDBJCme85y.jpg",
+        "character": "Ethan Hunt"
+      },
+      {
+        "name": "Jeremy Renner",
+        "photo": "https://via.placeholder.com/150x200?text=Jeremy Renner",
+        "character": "Brandt"
+      },
+      {
+        "name": "Simon Pegg",
+        "photo": "https://via.placeholder.com/150x200?text=Simon Pegg",
+        "character": "Benji"
+      },
+      {
+        "name": "Paula Patton",
+        "photo": "https://via.placeholder.com/150x200?text=Paula Patton",
+        "character": "Jane"
+      }
+    ],
+    "options": [
+      "The Last Samurai",
+      "Jerry Maguire",
+      "Top Gun",
+      "Mission: Impossible"
+    ],
+    "correct": 3,
+    "fact": "Mission: Impossible - Franchise with 7+ films"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Margot Robbie",
+        "photo": "https://via.placeholder.com/150x200?text=Margot Robbie",
+        "character": "Barbie"
+      },
+      {
+        "name": "Ryan Gosling",
+        "photo": "https://image.tmdb.org/t/p/w342/lyUyVARQKhGxaxy0FbPJCQRpiaW.jpg",
+        "character": "Ken"
+      },
+      {
+        "name": "Will Ferrell",
+        "photo": "https://via.placeholder.com/150x200?text=Will Ferrell",
+        "character": "Mattel CEO"
+      },
+      {
+        "name": "America Ferrera",
+        "photo": "https://via.placeholder.com/150x200?text=America Ferrera",
+        "character": "Gloria"
+      }
+    ],
+    "options": [
+      "The Notebook",
+      "Crazy, Stupid, Love",
+      "Barbie",
+      "La La Land"
+    ],
+    "correct": 2,
+    "fact": "Barbie (2023) - Highest-grossing film by female director"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Will Smith",
+        "photo": "https://image.tmdb.org/t/p/w342/aUG1ksh2gQaMEkGKhNi9UtTqHpX.jpg",
+        "character": "Agent J"
+      },
+      {
+        "name": "Tommy Lee Jones",
+        "photo": "https://via.placeholder.com/150x200?text=Tommy Lee Jones",
+        "character": "Agent K"
+      },
+      {
+        "name": "Vincent D'Onofrio",
+        "photo": "https://via.placeholder.com/150x200?text=Vincent D'Onofrio",
+        "character": "Bug"
+      },
+      {
+        "name": "Rip Torn",
+        "photo": "https://via.placeholder.com/150x200?text=Rip Torn",
+        "character": "Zed"
+      }
+    ],
+    "options": [
+      "I Am Legend",
+      "Bad Boys",
+      "Men in Black",
+      "Independence Day"
+    ],
+    "correct": 2,
+    "fact": "Men in Black (1997) - Based on comics"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Johnny Depp",
+        "photo": "https://image.tmdb.org/t/p/w342/k3xMCQi3HCL7OQRCE24yWxnlpVH.jpg",
+        "character": "Jack Sparrow"
+      },
+      {
+        "name": "Orlando Bloom",
+        "photo": "https://via.placeholder.com/150x200?text=Orlando Bloom",
+        "character": "Will"
+      },
+      {
+        "name": "Geoffrey Rush",
+        "photo": "https://via.placeholder.com/150x200?text=Geoffrey Rush",
+        "character": "Barbossa"
+      },
+      {
+        "name": "Keira Knightley",
+        "photo": "https://via.placeholder.com/150x200?text=Keira Knightley",
+        "character": "Elizabeth"
+      }
+    ],
+    "options": [
+      "Edward Scissorhands",
+      "Pirates of the Caribbean",
+      "Charlie & Chocolate",
+      "Sweeney Todd"
+    ],
+    "correct": 1,
+    "fact": "Pirates (2003) - Johnny Depp nominated for Oscar"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Matt Damon",
+        "photo": "https://image.tmdb.org/t/p/w342/ehBYnZJfsy7eSbAzxjcwPkusdRX.jpg",
+        "character": "Jason Bourne"
+      },
+      {
+        "name": "Franka Potente",
+        "photo": "https://via.placeholder.com/150x200?text=Franka Potente",
+        "character": "Marie"
+      },
+      {
+        "name": "Chris Cooper",
+        "photo": "https://via.placeholder.com/150x200?text=Chris Cooper",
+        "character": "Ward"
+      },
+      {
+        "name": "Clive Owen",
+        "photo": "https://via.placeholder.com/150x200?text=Clive Owen",
+        "character": "Noah"
+      }
+    ],
+    "options": [
+      "Saving Private Ryan",
+      "The Martian",
+      "Good Will Hunting",
+      "The Bourne Identity"
+    ],
+    "correct": 3,
+    "fact": "Bourne Identity (2002) - Launched successful franchise"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Dwayne Johnson",
+        "photo": "https://image.tmdb.org/t/p/w342/kuqFzlYMc2IrsOyPznMd1FroeGq.jpg",
+        "character": "Maui"
+      },
+      {
+        "name": "Auli'i Cravalho",
+        "photo": "https://via.placeholder.com/150x200?text=Auli'i Cravalho",
+        "character": "Moana"
+      },
+      {
+        "name": "Rachel House",
+        "photo": "https://via.placeholder.com/150x200?text=Rachel House",
+        "character": "Gramma"
+      },
+      {
+        "name": "Temuera Morrison",
+        "photo": "https://via.placeholder.com/150x200?text=Temuera Morrison",
+        "character": "Chief Tui"
+      }
+    ],
+    "options": [
+      "Jumanji",
+      "Moana",
+      "San Andreas",
+      "Fast & Furious"
+    ],
+    "correct": 1,
+    "fact": "Moana (2016) - Box office success"
+  },
+  {
+    "q": "In which movie did this cast appear?",
+    "actors": [
+      {
+        "name": "Jennifer Lawrence",
+        "photo": "https://image.tmdb.org/t/p/w342/mDKMsjOMytyBiy5xXzTqpmxuVAH.jpg",
+        "character": "Katniss"
+      },
+      {
+        "name": "Josh Hutcherson",
+        "photo": "https://via.placeholder.com/150x200?text=Josh Hutcherson",
+        "character": "Peeta"
+      },
+      {
+        "name": "Liam Hemsworth",
+        "photo": "https://via.placeholder.com/150x200?text=Liam Hemsworth",
+        "character": "Gale"
+      },
+      {
+        "name": "Woody Harrelson",
+        "photo": "https://via.placeholder.com/150x200?text=Woody Harrelson",
+        "character": "Haymitch"
+      }
+    ],
+    "options": [
+      "Silver Linings",
+      "Joy",
+      "X-Men: First Class",
+      "The Hunger Games"
+    ],
+    "correct": 3,
+    "fact": "Hunger Games (2012) - Based on Suzanne Collins"
+  }
+]

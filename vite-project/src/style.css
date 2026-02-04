@@ -5175,3 +5175,111 @@ body{
   margin: 0;
   font-size: 14px;
 }
+
+/* Cast Grid Styles */
+.cast-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto 30px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.cast-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.cast-photo {
+  width: 100%;
+  height: auto;
+  max-width: 120px;
+  max-height: 180px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px solid #00ff88;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 255, 136, 0.3);
+  background: linear-gradient(45deg, #333 25%, transparent 25%, transparent 75%, #333 75%, #333),
+              linear-gradient(45deg, #333 25%, transparent 25%, transparent 75%, #333 75%, #333);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  background-color: #222;
+}
+
+.cast-photo[src*="data:image/svg"]:not([src*="Loading"]) {
+  filter: opacity(0.7);
+}
+
+.cast-photo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 255, 136, 0.6);
+}
+
+.cast-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.2;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.cast-character {
+  font-size: 11px;
+  color: #aaa;
+  font-style: italic;
+  line-height: 1.2;
+  max-width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cast-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+  
+  .cast-photo {
+    max-width: 100px;
+    max-height: 150px;
+  }
+  
+  .cast-name {
+    font-size: 11px;
+  }
+  
+  .cast-character {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cast-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 8px;
+  }
+  
+  .cast-photo {
+    max-width: 80px;
+    max-height: 120px;
+  }
+  
+  .cast-name {
+    font-size: 10px;
+  }
+  
+  .cast-character {
+    font-size: 9px;
+  }
+}
