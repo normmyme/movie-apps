@@ -2870,27 +2870,38 @@ body{
 .msg-avatar {
   width: 36px;
   height: 36px;
+  flex-shrink: 0;
+}
+
+.msg-avatar img {
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   object-fit: cover;
-  flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 /* Message Bubble */
-.msg-content {
+.msg-content,
+.msg-content-own {
   display: flex;
   flex-direction: column;
   max-width: 240px;
 }
 
-.msg-bubble {
+.msg-content-own {
+  align-items: flex-end;
+}
+
+.msg-bubble,
+.msg-bubble-own {
   padding: 10px 14px;
   border-radius: 18px;
   position: relative;
-  backdrop-filter: blur(10px);
 }
 
-.msg-bubble p {
+.msg-bubble p,
+.msg-bubble-own p {
   margin: 0;
   font-size: 14px;
   line-height: 1.45;
@@ -2904,7 +2915,16 @@ body{
   box-shadow: 0 2px 12px rgba(59, 130, 246, 0.3);
 }
 
-.msg-bubble-other {
+.msg-bubble-own .msg-meta {
+  justify-content: flex-end;
+}
+
+.msg-bubble-own .msg-time {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.msg-bubble-other,
+.msg-bubble {
   background: rgba(255, 255, 255, 0.9);
   color: #1a1a2e;
   border-bottom-left-radius: 6px;

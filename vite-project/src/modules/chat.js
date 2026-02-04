@@ -40,33 +40,71 @@ export function setupChatListeners() {
 export function startChatMessageListener() {
   if (!chatMessagesRef) return;
 
+  // Clear existing messages from UI
+  const messagesContainer = document.getElementById('chatMessages');
+  if (messagesContainer) {
+    messagesContainer.innerHTML = '';
+  }
+
   // Remove previous listener
   chatMessagesRef.off('child_added');
 
-  let initialLoad = true;
-  let lastTimestamp = Date.now();
+  let initialLoadComplete = false;
+  const loadedMessageIds = new Set();
 
-  chatMessagesRef.on('child_added', (snapshot) => {
-    const message = snapshot.val();
-
-    // Skip messages during initial load
-    if (initialLoad || message.timestamp > lastTimestamp) {
-      displayChatMessage(message);
-
-      // Show notification if chat is hidden and message is from another user
-      const chatScreen = document.getElementById('chatScreen');
-      if (chatScreen?.classList.contains('hidden') && message.userId !== currentFirebaseUser?.uid) {
-        updateChatBadge();
-        showNotificationForMessage(message);
+  // First, load all existing messages with 'value' event
+  chatMessagesRef.once('value', (snapshot) => {
+    console.log('Loading existing messages:', snapshot.numChildren());
+    
+    if (!snapshot.exists()) {
+      // Show empty state
+      if (messagesContainer) {
+        messagesContainer.innerHTML = '<div class="chat-empty">No messages yet. Say hi! 👋</div>';
+      }
+    } else {
+      snapshot.forEach((child) => {
+        const message = child.val();
+        const messageId = `${message.userId}-${message.timestamp}`;
+        loadedMessageIds.add(messageId);
+        displayChatMessage(message);
+      });
+      
+      // Scroll to bottom after loading
+      if (messagesContainer) {
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
       }
     }
+    
+    initialLoadComplete = true;
+    console.log('Initial load complete, loaded:', loadedMessageIds.size);
   });
 
-  // Mark initial load as complete after short delay
-  setTimeout(() => {
-    initialLoad = false;
-    lastTimestamp = Date.now();
-  }, 500);
+  // Then listen for new messages
+  chatMessagesRef.on('child_added', (snapshot) => {
+    // Skip if initial load not complete (we already loaded with 'value')
+    if (!initialLoadComplete) return;
+    
+    const message = snapshot.val();
+    const messageId = `${message.userId}-${message.timestamp}`;
+    
+    // Skip if already loaded
+    if (loadedMessageIds.has(messageId)) return;
+    
+    loadedMessageIds.add(messageId);
+    displayChatMessage(message);
+
+    // Show notification if chat is hidden and message is from another user
+    const chatScreen = document.getElementById('chatScreen');
+    if (chatScreen?.classList.contains('hidden') && message.userId !== currentFirebaseUser?.uid) {
+      updateChatBadge();
+      showNotificationForMessage(message);
+    }
+    
+    // Scroll to bottom for new messages
+    if (messagesContainer) {
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+  });
 }
 
 /**
