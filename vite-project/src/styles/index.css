@@ -1,0 +1,24 @@
+/* 
+ * Movie Quiz - Main Stylesheet
+ * This file imports all CSS modules and the legacy styles
+ */
+
+/* CSS Variables and Theme */
+@import './variables.css';
+
+/* Base Reset and Global Styles */
+@import './base.css';
+
+/* Component Styles */
+@import './components/loader.css';
+@import './components/navigation.css';
+@import './components/buttons.css';
+@import './components/forms.css';
+@import './components/modal.css';
+@import './components/toast.css';
+
+/* 
+ * Legacy Styles Import
+ * The original style.css is imported here for backwards compatibility.
+ * TODO: Gradually migrate styles to component files above.
+ */
