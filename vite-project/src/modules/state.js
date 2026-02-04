@@ -14,4 +14,3 @@ export let database = null;
 export let multiplayerLobby = null;
 export let multiplayerGame = null;
 export let multiplayerResult = null;
-// ... добавьте остальные по мере необходимости

@@ -1,11 +1,8 @@
 import './style/style.css';
-import { firebaseConfig, initFirebase } from './modules/firebase.js';
+import { firebaseConfig, VAPID_KEY, initFirebase } from './modules/firebase.js';
 import { showLoader, hideLoader } from './modules/loader.js';
-import { mpState, MP_QUESTIONS_COUNT, MP_TIME_PER_QUESTION, createRoom } from './modules/multiplayer.js';
-import * as state from './modules/state.js';
-import * as auth from './modules/auth.js';
-import * as chat from './modules/chat.js';
-import * as utils from './modules/utils.js';
+import { setupAuthStateListener } from './modules/auth.js';
+import { showOnly, renderHome } from './modules/utils.js';
 
 // ===== FIREBASE ИНИЦИАЛИЗАЦИЯ =====
 console.log('VITE CHECK', import.meta.env.MODE);
@@ -14,4 +11,30 @@ const { auth: firebaseAuth, database } = initFirebase(firebase);
 // ===== LOADER =====
 showLoader();
 
-// ...инициализация и запуск приложения, остальная логика теперь в модулях...
+// ===== UI ELEMENTS =====
+const multiplayerLobby = document.getElementById('multiplayerLobby');
+const multiplayerGame = document.getElementById('multiplayerGame');
+const multiplayerResult = document.getElementById('multiplayerResult');
+
+// ===== SCREENS =====
+const authScreen = document.getElementById('authScreen');
+const homeScreen = document.getElementById('homeScreen');
+
+// ===== ИНИЦИАЛИЗАЦИЯ АВТОРИЗАЦИИ =====
+setupAuthStateListener(
+  firebaseAuth,
+  database,
+  showLoader,
+  hideLoader,
+  showOnly,
+  homeScreen,
+  authScreen,
+  renderHome,
+  () => { /* setupUserPresence */ },
+  () => { /* setupChatListeners */ },
+  () => { /* setupGameInvitesListener */ },
+  () => { /* setupFriendRequestsBadgeListener */ },
+  () => { /* initializeMessaging */ },
+  () => { /* requestNotificationPermission */ },
+  () => { /* setupForegroundMessaging */ }
+);

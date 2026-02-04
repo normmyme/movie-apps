@@ -10,6 +10,9 @@ export const firebaseConfig = {
   measurementId: "G-PK1N7DPY85"
 };
 
+// VAPID key from Firebase Console
+export const VAPID_KEY = 'BGDUwBJjDFCs43ncfqi3jHEt1q5bP-C2Hbnij9twmpuRJ-oYrCeb5atHH0JEZAb36fl4IikWSNJWOYMior2eMFI';
+
 export function initFirebase(firebase) {
   firebase.initializeApp(firebaseConfig);
   return {
@@ -17,3 +20,4 @@ export function initFirebase(firebase) {
     database: firebase.database()
   };
 }
+
