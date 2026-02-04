@@ -1,16 +1,22 @@
-const CACHE_NAME = 'movie-quiz-v2';
+const CACHE_NAME = 'movie-quiz-v4';
 const ASSETS = [
   './',
   './index.html',
-  './style.css',
-  './app.js',
   './data.json',
   './manifest.json',
+  './images/icons/logo-192.png',
+  './images/icons/logo-512.png',
   'https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'
 ];
 
+// Проверяем, находимся ли мы в dev режиме
+const isDev = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
+
 // Установка: кешируем ресурсы
 self.addEventListener('install', (event) => {
+  // В dev режиме не кешируем ничего
+  if (isDev) return;
+
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(ASSETS);
@@ -20,6 +26,9 @@ self.addEventListener('install', (event) => {
 
 // Активация: чистим старый кеш
 self.addEventListener('activate', (event) => {
+  // В dev режиме не чистим кеш
+  if (isDev) return;
+
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
@@ -31,18 +40,24 @@ self.addEventListener('activate', (event) => {
 
 // Стратегия: сначала лезем в сеть, если нет — берем из кеша
 self.addEventListener('fetch', (event) => {
+  // В dev режиме не перехватываем запросы
+  if (isDev) return;
+
+  // Игнорируем Vite dev server ресурсы
+  if (event.request.url.includes('@vite') ||
+      event.request.url.includes('hot-update') ||
+      event.request.url.includes('__vite_ping')) {
+    return;
+  }
+
   // Игнорируем внешние ресурсы типа placeholder.com
-  if (!event.request.url.startsWith(self.location.origin) && 
+  if (!event.request.url.startsWith(self.location.origin) &&
       !event.request.url.includes('unpkg.com') &&
       !event.request.url.includes('firebasedatabase.app') &&
       !event.request.url.includes('gstatic.com')) {
     return;
   }
-  
-  event.respondWith(
-    fetch(event.request)
-      .catch(() => caches.match(event.request))
-      .then(response => response || fetch(event.request))
+
   );
 });
 
