@@ -1,82 +1,209 @@
-// ===== FIREBASE CONFIGURATION =====
-// ===== LOADER CONTROL =====
-function showLoader() {
-  const loader = document.getElementById('loaderScreen');
-  if (loader) loader.style.display = 'flex';
-}
-function hideLoader() {
-  const loader = document.getElementById('loaderScreen');
-  if (loader) loader.style.display = 'none';
-}
+// ===== MAIN APPLICATION ENTRY POINT =====
 
-// Показать loader сразу при запуске
-showLoader();
-const firebaseConfig = {
-  apiKey: "AIzaSyBioRAij6OlwcL1Uz1UYQnvoFtAs_g4lLw",
-  authDomain: "movie-quiz-c7919.firebaseapp.com",
-  databaseURL: "https://movie-quiz-c7919-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "movie-quiz-c7919",
-  storageBucket: "movie-quiz-c7919.firebasestorage.app",
-  messagingSenderId: "927652239463",
-  appId: "1:927652239463:web:5600357409449920245cc2",
-  measurementId: "G-PK1N7DPY85"
-};
+// Import all modules
+import {
+  // Config
+  auth, database,
 
-// Initialize Firebase
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const database = firebase.database();
+  // Stores
+  currentFirebaseUser, currentUserData, chatMessagesRef, onlineUsersRef, userPresenceRef,
+  notificationsEnabled, messaging, mpState, MP_QUESTIONS_COUNT, MP_TIME_PER_QUESTION,
 
-// ===== GLOBAL STATE =====
-let currentFirebaseUser = null;
-let currentUserData = null;
-let chatMessagesRef = null;
-let onlineUsersRef = null;
-let userPresenceRef = null;
-let notificationsEnabled = false;
-let messaging = null;
+  // Services
+  showLoader, hideLoader,
 
-// ===== MULTIPLAYER STATE =====
-let mpState = {
-  roomId: null,
-  isHost: false,
-  opponent: null,
-  questions: [],
-  currentQ: 0,
-  myScore: 0,
-  opponentScore: 0,
+  // Auth
+  registerWithFirebase, loginWithFirebase, logoutUser, setupAuthListeners,
+
+  // Presence
+  setupUserPresence,
+
+  // Chat
+  setupChatListeners, startChatMessageListener, sendChatMessage, displayChatMessage,
+  markMessagesAsRead, loadChatHistory, showChatBadge,
+
+  // Multiplayer
+  createRoom, joinRoom, leaveMp, start1v1, setMultiplayerGlobals,
+
+  // Quiz
+  startQuiz, setQuizGlobals, setQuizUIElements,
+
+  // Profile
+  showProfile, updateProfile, setProfileUIElements, loadFriendsTabs, setupFriendsListeners,
+  acceptFriendRequestFromProfile, declineFriendRequestFromProfile,
+
+  // Utils
+  shuffleArray, toast, showOnly, formatTimeAgo
+} from './index.js';
+
+// ===== DOM ELEMENTS =====
+const authScreen = document.getElementById('authScreen');
+const homeScreen = document.getElementById('homeScreen');
+const levelScreen = document.getElementById('levelScreen');
+const quizScreen = document.getElementById('quizScreen');
+const resultScreen = document.getElementById('resultScreen');
+const leaderboardScreen = document.getElementById('leaderboardScreen');
+const chatScreen = document.getElementById('chatScreen');
+const profileScreen = document.getElementById('profileScreen');
+
+// ===== GLOBAL VARIABLES =====
+let DB = {}; // Question database
+let currentCategory = null;
+let quiz = {
   timer: null,
+  questions: [],
+  currentQuestion: 0,
+  score: 0,
+  correctAnswers: 0,
+  totalQuestions: 0,
   timeLeft: 15,
-  answered: false,
-  opponentAnswered: false,
-  roomRef: null,
-  listeners: [],
-  myAnswers: [], // Track my answers for each question
-  opponentAnswers: [] // Track opponent answers for each question
+  answered: false
 };
 
-const MP_QUESTIONS_COUNT = 10;
-const MP_TIME_PER_QUESTION = 15;
+// ===== EVENT HANDLERS =====
+function wireEvents() {
+  // Auth events
+  document.getElementById('registerBtn')?.addEventListener('click', registerWithFirebase);
+  document.getElementById('loginBtn')?.addEventListener('click', loginWithFirebase);
+  document.getElementById('logoutBtn')?.addEventListener('click', logoutUser);
 
-// VAPID key from Firebase Console
-const VAPID_KEY = 'BGDUwBJjDFCs43ncfqi3jHEt1q5bP-C2Hbnij9twmpuRJ-oYrCeb5atHH0JEZAb36fl4IikWSNJWOYMior2eMFI';
+  // Navigation events
+  document.getElementById('homeBtn')?.addEventListener('click', () => showOnly(homeScreen));
+  document.getElementById('levelsBtn')?.addEventListener('click', () => showOnly(levelScreen));
+  document.getElementById('leaderboardBtn')?.addEventListener('click', () => showOnly(leaderboardScreen));
+  document.getElementById('chatBtn')?.addEventListener('click', () => showOnly(chatScreen));
+  document.getElementById('profileBtn')?.addEventListener('click', showProfile);
 
-// ===== MULTIPLAYER SYSTEM =====
+  // Quiz events
+  document.getElementById('startQuizBtn')?.addEventListener('click', startQuiz);
+  document.getElementById('playAgainBtn')?.addEventListener('click', () => showOnly(levelScreen));
 
-// UI Elements for Multiplayer
-const multiplayerLobby = document.getElementById('multiplayerLobby');
-const multiplayerGame = document.getElementById('multiplayerGame');
-const multiplayerResult = document.getElementById('multiplayerResult');
+  // Multiplayer events
+  document.getElementById('multiplayerBtn')?.addEventListener('click', start1v1);
+  document.getElementById('leaveMpBtn')?.addEventListener('click', leaveMp);
 
-// Create a new room
-async function createRoom() {
-  const roomRef = database.ref('multiplayer/rooms').push();
-  mpState.roomId = roomRef.key;
-  mpState.isHost = true;
-  mpState.roomRef = roomRef;
+  // Chat events
+  document.getElementById('sendMessageBtn')?.addEventListener('click', sendChatMessage);
+  document.getElementById('chatInput')?.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') sendChatMessage();
+  });
 
-  // Prepare questions
-  const questions = prepareMultiplayerQuestions();
+  // Profile events
+  document.getElementById('updateProfileBtn')?.addEventListener('click', updateProfileData);
+
+  // Level selection
+  document.querySelectorAll('.level-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      selectedLevel = e.target.dataset.level;
+      currentCategory = selectedLevel;
+      showOnly(quizScreen);
+    });
+  });
+
+  // Ripple effect for buttons
+  document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('btn') || e.target.classList.contains('ans')) {
+      const ripple = document.createElement('span');
+      ripple.classList.add('ripple');
+      const rect = e.target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = e.clientX - rect.left - size / 2 + 'px';
+      ripple.style.top = e.clientY - rect.top - size / 2 + 'px';
+      e.target.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove());
+    }
+  });
+}
+
+// ===== DATA LOADING =====
+async function loadDB() {
+  try {
+    console.log('Loading database...');
+    const response = await fetch('./data.json');
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    DB = await response.json();
+    console.log('Database loaded successfully, categories:', Object.keys(DB));
+  } catch (error) {
+    console.error('Error loading database:', error);
+    toast('Error loading questions database');
+  }
+}
+
+// ===== PROFILE FUNCTIONS =====
+async function updateProfileData() {
+  const nickname = document.getElementById('nicknameInput')?.value?.trim();
+  if (!nickname) {
+    toast('Please enter a nickname');
+    return;
+  }
+
+  await updateProfile({ nickname });
+}
+
+// ===== INITIALIZATION =====
+let selectedLevel = null;
+
+document.addEventListener('DOMContentLoaded', async () => {
+  // Show loader immediately
+  showLoader();
+
+  // Animate loader text
+  const loaderText = document.getElementById('loaderText');
+  const messages = [
+    'Movie Quiz загружается...',
+    'Готовим киноцитаты...',
+    'Загружаем вопросы...',
+    'Проверяем ваши знания...',
+    'Почти готово!'
+  ];
+  let messageIndex = 0;
+
+  const textInterval = setInterval(() => {
+    messageIndex = (messageIndex + 1) % messages.length;
+    if (loaderText) {
+      loaderText.textContent = messages[messageIndex];
+    }
+  }, 1500);
+
+  // Load database
+  await loadDB();
+
+  // Setup event handlers
+  wireEvents();
+
+  // Initialize modules
+  setMultiplayerGlobals(DB, homeScreen);
+  setQuizGlobals(DB, currentCategory);
+  setQuizUIElements(quizScreen, resultScreen);
+  setProfileUIElements(profileScreen);
+
+  // Setup auth listeners
+  setupAuthListeners();
+
+  // Setup presence
+  setupUserPresence();
+
+  // Setup chat
+  setupChatListeners();
+  startChatMessageListener();
+
+  // Stop loader animation
+  clearInterval(textInterval);
+  hideLoader();
+
+  // Fallback: hide loader after 10 seconds if Firebase doesn't respond
+  setTimeout(() => {
+    if (document.getElementById('loaderScreen').style.display !== 'none') {
+      console.warn('Firebase not responding, hiding loader');
+      clearInterval(textInterval);
+      hideLoader();
+      showOnly(authScreen);
+    }
+  }, 10000);
+});
 
   await roomRef.set({
     host: {
@@ -981,8 +1108,8 @@ async function showGameHistory() {
       list.innerHTML = `
         <div class="history-empty">
           <i class="bx bxs-game"></i>
-          <p>Нет игр</p>
-          <span>Сыграйте 1v1 с другом чтобы увидеть историю!</span>
+          <p>No games yet</p>
+          <span>Play 1v1 games to see your match history!</span>
         </div>
       `;
     } else {
@@ -1000,21 +1127,21 @@ async function showGameHistory() {
         if (isDraw) {
           className += ' draw';
           icon = 'bxs-minus-circle';
-          resultText = 'Ничья';
+          resultText = 'Draw';
         } else if (isWin) {
           className += ' win';
           icon = 'bxs-trophy';
-          resultText = 'Победа';
+          resultText = 'Victory';
         } else {
           className += ' loss';
           icon = 'bxs-sad';
-          resultText = 'Поражение';
+          resultText = 'Defeat';
         }
         
         const date = match.timestamp ? new Date(match.timestamp) : new Date();
-        const dateStr = date.toLocaleDateString('ru-RU', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
         
-        const opponentName = match.opponentName || 'Игрок';
+        const opponentName = match.opponentName || 'Player';
         const myScore = match.myScore || 0;
         const opponentScore = match.opponentScore || 0;
         
@@ -1049,8 +1176,8 @@ async function showGameHistory() {
     list.innerHTML = `
       <div class="history-empty">
         <i class="bx bxs-error"></i>
-        <p>Ошибка загрузки</p>
-        <span>Попробуйте снова</span>
+        <p>Error loading history</p>
+        <span>Please try again</span>
       </div>
     `;
     modal.classList.remove('hidden');
@@ -1068,8 +1195,8 @@ async function showMatchDetails(match) {
   const modal = document.getElementById('matchDetailsModal');
   if (!modal) return;
   
-  const myName = currentUserData?.username || 'Я';
-  const opponentName = match.opponentName || 'Игрок';
+  const myName = currentUserData?.username || 'You';
+  const opponentName = match.opponentName || 'Player';
   const myScore = match.myScore || 0;
   const opponentScore = match.opponentScore || 0;
   const isWin = match.result === 'win';
@@ -1091,8 +1218,8 @@ async function showMatchDetails(match) {
   }
   opponentAvatar = opponentAvatar || defaultAvatar;
   
-  let resultClass = isDraw ? 'draw' : (isWin ? 'winner' : 'loser');
-  let opponentClass = isDraw ? 'draw' : (isWin ? 'loser' : 'winner');
+  let resultClass = isDraw ? 'winner' : (isWin ? 'winner' : 'loser');
+  let opponentClass = isDraw ? 'winner' : (isWin ? 'loser' : 'winner');
   
   // Build header
   const headerHtml = `
@@ -1120,25 +1247,25 @@ async function showMatchDetails(match) {
   if (questions.length === 0) {
     questionsContainer.innerHTML = `
       <div class="no-questions">
-        <p>Детали вопросов недоступны</p>
+        <p>Question details not available</p>
       </div>
     `;
   } else {
     let questionsHtml = '';
     
     questions.forEach((q, index) => {
-      const myAnswer = q.myAnswer || 'Нет ответа';
-      const opponentAnswer = q.opponentAnswer || 'Нет ответа';
+      const myAnswer = q.myAnswer || 'No answer';
+      const opponentAnswer = q.opponentAnswer || 'No answer';
       const correctAnswer = q.correctAnswer || '';
       const myCorrect = q.myCorrect ? 'correct' : 'wrong';
       const opponentCorrect = q.opponentCorrect ? 'correct' : 'wrong';
       
       questionsHtml += `
         <div class="match-question-item">
-          <div class="match-question-number">Вопрос ${index + 1}</div>
-          <div class="match-question-text">${escapeHtml(q.question || 'Вопрос')}</div>
+          <div class="match-question-number">Question ${index + 1}</div>
+          <div class="match-question-text">${escapeHtml(q.question || 'Question')}</div>
           <div class="match-correct-answer">
-            <i class="bx bxs-check-circle"></i> Правильный ответ: ${escapeHtml(correctAnswer)}
+            <i class="bx bxs-check-circle"></i> Correct answer: ${escapeHtml(correctAnswer)}
           </div>
           <div class="match-answers">
             <div class="match-answer ${myCorrect}">
@@ -1844,8 +1971,13 @@ async function initializeMessaging() {
       return false;
     }
     
-    // Register service worker
-    const registration = await navigator.serviceWorker.register('/sw.js');
+    // Register main service worker (sw.js) with relative path for compatibility
+    let swPath = '/sw.js';
+    if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      // Use relative path for Live Server or subfolders
+      swPath = 'sw.js';
+    }
+    const registration = await navigator.serviceWorker.register(swPath);
     console.log('Service Worker registered:', registration);
     
     // Initialize Firebase Messaging
@@ -1942,8 +2074,8 @@ function showNotification(title, body, icon) {
   
   const notification = new Notification(title, {
     body: body,
-    icon: icon || 'images/icons/logo-192.png',
-    badge: 'images/icons/logo-192.png',
+    icon: icon || '/images/icons/logo-192.png',
+    badge: '/images/icons/logo-192.png',
     tag: 'chat-message',
     renotify: true,
     vibrate: [200, 100, 200]
@@ -2059,7 +2191,7 @@ function setupUserPresence(userId) {
   const connectedRef = database.ref('.info/connected');
   connectedRef.on('value', (snapshot) => {
     if (snapshot.val() === true) {
-      // When connected, set user as online
+      // Set user as online
       userPresenceRef.set({
         online: true,
         username: currentUserData?.username || 'Anonymous',
@@ -2203,7 +2335,7 @@ async function displayChatMessage(message) {
   });
   
   // Default avatar SVG
-  const defaultAvatar = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23667eea'/%3E%3Ctext x='20' y='26' text-anchor='middle' fill='white' font-size='16' font-family='Arial'%3E👤%3C/text%3E%3C/svg%3E";
+  const defaultAvatar = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23667eea'/%3E%3Ctext x='50' y='65' text-anchor='middle' fill='white' font-size='16' font-family='Arial'%3E👤%3C/text%3E%3C/svg%3E";
   const avatarSrc = avatarUrl || defaultAvatar;
   
   // Message status indicator (only for own messages)
@@ -2575,10 +2707,6 @@ async function clearChatMessages() {
   }
 }
 
-// ===== ORIGINAL CODE BELOW (MODIFIED FOR FIREBASE) =====
-
-const STORE_KEY = "movieQuiz_v3";
-
 let DB = {}; // Question database
 let quiz = {
   qIndex: 0,
@@ -2644,7 +2772,15 @@ const LEVELS = [
     icon: "🎲", 
     grad: "linear-gradient(90deg,#ffb703,#fb8500)", 
     desc: "Mixed questions from all categories." 
-  }
+  },
+  // { 
+  //   id: "math", 
+  //   pill: "level 6", 
+  //   name: "Математика", 
+  //   icon: "🔢", 
+  //   grad: "linear-gradient(90deg,#ff6b6b,#feca57)", 
+  //   desc: "Простые арифметические задачи." 
+  // }
 ];
 
 const ACHIEVEMENTS = [
@@ -2659,8 +2795,11 @@ const ACHIEVEMENTS = [
 
 async function loadDB() {
   try {
-    const res = await fetch("data.json");
+    const res = await fetch("/data.json", { cache: 'no-cache' });
     DB = await res.json();
+    console.log('DB loaded, keys:', Object.keys(DB));
+    console.log('DB math length:', DB.math ? DB.math.length : 'undefined');
+    console.log('DB actors_photo length:', DB.actors_photo ? DB.actors_photo.length : 'undefined');
   } catch (err) {
     console.error("Failed to load data.json:", err);
     DB = {};
@@ -2729,7 +2868,9 @@ function toast(msg) {
 
 // ===== QUIZ LOGIC =====
 function startQuiz() {
+  clearInterval(quiz.timer);
   const pool = DB[currentCategory] || [];
+  console.log('Starting quiz for', currentCategory, 'pool length', pool.length);
   if (!pool.length) {
     toast("No questions in this category");
     return;
@@ -2765,6 +2906,7 @@ function nextQuestion() {
   }
 
   currentQ = quiz.pool[quiz.qIndex];
+  console.log('Next question', quiz.qIndex, currentQ.q);
   quiz.qIndex++;
   quiz.timeLeft = 15;
   quiz.locked = false;
@@ -3127,6 +3269,7 @@ function renderHome() {
     `;
     
     el.onclick = () => {
+      console.log('level selected:', lv.id);
       selectedLevel = lv;
       document.getElementById("levelIllus").textContent = lv.icon;
       document.getElementById("levelPill").textContent = lv.pill;
@@ -3197,6 +3340,7 @@ function wireEvents() {
   
   // Navigation
   document.getElementById("startGame")?.addEventListener("click", () => {
+    console.log('startGame clicked, selectedLevel:', selectedLevel);
     if (selectedLevel) {
       currentCategory = selectedLevel.id;
       startQuiz();
@@ -3260,6 +3404,8 @@ function wireEvents() {
   document.getElementById("cancelWaiting")?.addEventListener("click", cancelWaiting);
   
   document.getElementById("backToHome")?.addEventListener("click", () => {
+    clearInterval(quiz.timer);
+    selectedLevel = null;
     showOnly(homeScreen);
     renderHome();
   });
@@ -3312,25 +3458,6 @@ function wireEvents() {
       }
     });
   }
-  
-  // Chat
-  document.getElementById("sendMessage")?.addEventListener("click", () => {
-    const input = document.getElementById("chatInput");
-    if (input && input.value.trim()) {
-      sendChatMessage(input.value);
-      input.value = '';
-    }
-  });
-  
-  document.getElementById("chatInput")?.addEventListener("keypress", (e) => {
-    if (e.key === 'Enter') {
-      const input = document.getElementById("chatInput");
-      if (input && input.value.trim()) {
-        sendChatMessage(input.value);
-        input.value = '';
-      }
-    }
-  });
 }
 
 function setMode(mode) {
@@ -3603,6 +3730,41 @@ document.addEventListener("click", (e) => {
 let selectedLevel = null;
 
 document.addEventListener('DOMContentLoaded', async () => {
+  // Анимация текста загрузчика
+  const loaderText = document.getElementById('loaderText');
+  const messages = [
+    'Movie Quiz загружается...',
+    'Готовим киноцитаты...',
+    'Загружаем вопросы...',
+    'Проверяем ваши знания...',
+    'Почти готово!'
+  ];
+  let messageIndex = 0;
+  
+  const textInterval = setInterval(() => {
+    messageIndex = (messageIndex + 1) % messages.length;
+    if (loaderText) {
+      loaderText.textContent = messages[messageIndex];
+    }
+  }, 1500);
+  
   await loadDB();
   wireEvents();
+  
+  // Остановить анимацию текста при скрытии loader
+  const originalHideLoader = window.hideLoader;
+  window.hideLoader = () => {
+    clearInterval(textInterval);
+    originalHideLoader();
+  };
+  
+  // Fallback: hide loader after 10 seconds if Firebase doesn't respond
+  setTimeout(() => {
+    if (document.getElementById('loaderScreen').style.display !== 'none') {
+      console.warn('Firebase not responding, hiding loader');
+      clearInterval(textInterval);
+      hideLoader();
+      showOnly(authScreen);
+    }
+  }, 10000);
 });
