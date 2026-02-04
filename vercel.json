@@ -2,6 +2,17 @@
   "version": 2,
   "buildCommand": "cd vite-project && npm install && npm run build",
   "outputDirectory": "vite-project/dist",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    }
+  ],
   "routes": [
     { "src": "/(.*)", "dest": "/index.html" }
   ]
