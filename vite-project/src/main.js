@@ -3296,6 +3296,23 @@ function wireEvents() {
   
   document.getElementById("clearChat")?.addEventListener("click", clearChatMessages);
   
+  // Chat send button and input
+  const sendBtn = document.getElementById("sendMessage");
+  const chatInput = document.getElementById("chatInput");
+  if (sendBtn && chatInput) {
+    sendBtn.addEventListener("click", () => {
+      if (chatInput.value.trim()) {
+        sendChatMessage(chatInput.value);
+        chatInput.value = '';
+      }
+    });
+    chatInput.addEventListener("keypress", (e) => {
+      if (e.key === 'Enter' && chatInput.value.trim()) {
+        sendChatMessage(chatInput.value);
+        chatInput.value = '';
+      }
+    });
+  }
   // User Profile Modal
   document.getElementById("closeUserProfile")?.addEventListener("click", closeUserProfileModal);
   document.getElementById("userProfileModal")?.addEventListener("click", (e) => {
