@@ -3,240 +3,660 @@
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Leonardo DiCaprio", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg", "character": "Jack Dawson" },
-        { "name": "Kate Winslet", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/e3tdop3WhseRnn8KwMVLAV25Ybv.jpg", "character": "Rose" },
-        { "name": "Billy Zane", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/7CBwxqE00aZAAEBaRkapylgdi15.jpg", "character": "Cal" },
-        { "name": "Kathy Bates", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/g6tYY2PNYOsVoWMJe1SiZsaqIKq.jpg", "character": "Molly" }
+        {
+          "name": "Leonardo DiCaprio",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fwo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+          "character": "Jack Dawson"
+        },
+        {
+          "name": "Kate Winslet",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fe3tdop3WhseRnn8KwMVLAV25Ybv.jpg",
+          "character": "Rose"
+        },
+        {
+          "name": "Billy Zane",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7CBwxqE00aZAAEBaRkapylgdi15.jpg",
+          "character": "Cal"
+        },
+        {
+          "name": "Kathy Bates",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fg6tYY2PNYOsVoWMJe1SiZsaqIKq.jpg",
+          "character": "Molly"
+        }
       ],
-      "options": ["Titanic", "The Great Gatsby", "Romeo + Juliet", "Avatar"],
+      "options": [
+        "Titanic",
+        "The Great Gatsby",
+        "Romeo + Juliet",
+        "Avatar"
+      ],
       "correct": 0,
       "fact": "Titanic (1997) - The ship sinks in the Atlantic Ocean"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Christian Bale", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/7Pxez5w7ZQZR6C2JkdUhGdBVppp.jpg", "character": "Batman" },
-        { "name": "Heath Ledger", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5Y9HnYYa9jF4NunY9lSgJGjSe8E.jpg", "character": "Joker" },
-        { "name": "Aaron Eckhart", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/iXLM2whGM6J2tCjCmqnAdgpAZhK.jpg", "character": "Harvey" },
-        { "name": "Michael Caine", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/bVZRMlpjTAO2pJK6v90uSKf2Jxe.jpg", "character": "Alfred" }
+        {
+          "name": "Christian Bale",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7Pxez5w7ZQZR6C2JkdUhGdBVppp.jpg",
+          "character": "Batman"
+        },
+        {
+          "name": "Heath Ledger",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5Y9HnYYa9jF4NunY9lSgJGjSe8E.jpg",
+          "character": "Joker"
+        },
+        {
+          "name": "Aaron Eckhart",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FiXLM2whGM6J2tCjCmqnAdgpAZhK.jpg",
+          "character": "Harvey"
+        },
+        {
+          "name": "Michael Caine",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FbVZRMlpjTAO2pJK6v90uSKf2Jxe.jpg",
+          "character": "Alfred"
+        }
       ],
-      "options": ["The Dark Knight", "Batman Begins", "The Dark Knight Rises", "Batman Forever"],
+      "options": [
+        "The Dark Knight",
+        "Batman Begins",
+        "The Dark Knight Rises",
+        "Batman Forever"
+      ],
       "correct": 0,
       "fact": "The Dark Knight (2008) - Heath Ledger's iconic Joker performance"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Leonardo DiCaprio", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg", "character": "Dom" },
-        { "name": "Joseph Gordon-Levitt", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/dhv9v8Fy3MHzEaFKFCjOqHbMRkO.jpg", "character": "Arthur" },
-        { "name": "Ellen Page", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/dLsqAj0N0rKVKNNP3rO3t9dlyL9.jpg", "character": "Ariadne" },
-        { "name": "Tom Hardy", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/d81K0RH8UX7tZj49tZaQhZ9ewH.jpg", "character": "Eames" }
+        {
+          "name": "Leonardo DiCaprio",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fwo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+          "character": "Dom"
+        },
+        {
+          "name": "Joseph Gordon-Levitt",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fdhv9v8Fy3MHzEaFKFCjOqHbMRkO.jpg",
+          "character": "Arthur"
+        },
+        {
+          "name": "Ellen Page",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FdLsqAj0N0rKVKNNP3rO3t9dlyL9.jpg",
+          "character": "Ariadne"
+        },
+        {
+          "name": "Tom Hardy",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fd81K0RH8UX7tZj49tZaQhZ9ewH.jpg",
+          "character": "Eames"
+        }
       ],
-      "options": ["Inception", "Interstellar", "The Matrix", "Tenet"],
+      "options": [
+        "Inception",
+        "Interstellar",
+        "The Matrix",
+        "Tenet"
+      ],
       "correct": 0,
       "fact": "Inception (2010) - Dreams within dreams concept"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Brad Pitt", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/oTB9vGIBFiTjboYqHqE2VBW54Di.jpg", "character": "Tyler" },
-        { "name": "Edward Norton", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5XBzD5WuTyVQZeS4II6gs1nn5P6.jpg", "character": "Narrator" },
-        { "name": "Helena Bonham Carter", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/mWqPTzMhF8EddVGJJwLmxmpfKeE.jpg", "character": "Marla" },
-        { "name": "Meat Loaf", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/7gKLR1rq1mplBjrVnlplnFdBqRi.jpg", "character": "Bob" }
+        {
+          "name": "Brad Pitt",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FoTB9vGIBFiTjboYqHqE2VBW54Di.jpg",
+          "character": "Tyler"
+        },
+        {
+          "name": "Edward Norton",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5XBzD5WuTyVQZeS4II6gs1nn5P6.jpg",
+          "character": "Narrator"
+        },
+        {
+          "name": "Helena Bonham Carter",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FmWqPTzMhF8EddVGJJwLmxmpfKeE.jpg",
+          "character": "Marla"
+        },
+        {
+          "name": "Meat Loaf",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7gKLR1rq1mplBjrVnlplnFdBqRi.jpg",
+          "character": "Bob"
+        }
       ],
-      "options": ["Fight Club", "Se7en", "American History X", "Snatch"],
+      "options": [
+        "Fight Club",
+        "Se7en",
+        "American History X",
+        "Snatch"
+      ],
       "correct": 0,
       "fact": "Fight Club (1999) - Underground fighting organization"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Tom Hanks", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/xndWFsBlClOJFRdhSt4NBwiPq2o.jpg", "character": "Forrest" },
-        { "name": "Robin Wright", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/9z3dj1cEZD4By6qGT4S37vBxZ0.jpg", "character": "Jenny" },
-        { "name": "Gary Sinise", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/27EQJtb0yyFGf4GcVuEbZXVSd1H.jpg", "character": "Dan" },
-        { "name": "Sally Field", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/2qhIDp44cAqP2clOgt2cA36hLcR.jpg", "character": "Mrs. Gump" }
+        {
+          "name": "Tom Hanks",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FxndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
+          "character": "Forrest"
+        },
+        {
+          "name": "Robin Wright",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F9z3dj1cEZD4By6qGT4S37vBxZ0.jpg",
+          "character": "Jenny"
+        },
+        {
+          "name": "Gary Sinise",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F27EQJtb0yyFGf4GcVuEbZXVSd1H.jpg",
+          "character": "Dan"
+        },
+        {
+          "name": "Sally Field",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F2qhIDp44cAqP2clOgt2cA36hLcR.jpg",
+          "character": "Mrs. Gump"
+        }
       ],
-      "options": ["Forrest Gump", "Cast Away", "Green Mile", "Saving Private Ryan"],
+      "options": [
+        "Forrest Gump",
+        "Cast Away",
+        "Green Mile",
+        "Saving Private Ryan"
+      ],
       "correct": 0,
       "fact": "Forrest Gump (1994) - Run Forrest, run!"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "John Travolta", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5FPeU8CFBghRLBuMGLPlSblqYrb.jpg", "character": "Vincent" },
-        { "name": "Samuel L. Jackson", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/nCJJ3NVksYNxIzEHcyC1XziwPVj.jpg", "character": "Jules" },
-        { "name": "Uma Thurman", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/kH4mML8jdJUqZTrXVkIm4rYqnXN.jpg", "character": "Mia" },
-        { "name": "Bruce Willis", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/A1XBu3CffBpSK8HEIJM8q7Miyuq.jpg", "character": "Butch" }
+        {
+          "name": "John Travolta",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5FPeU8CFBghRLBuMGLPlSblqYrb.jpg",
+          "character": "Vincent"
+        },
+        {
+          "name": "Samuel L. Jackson",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FnCJJ3NVksYNxIzEHcyC1XziwPVj.jpg",
+          "character": "Jules"
+        },
+        {
+          "name": "Uma Thurman",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FkH4mML8jdJUqZTrXVkIm4rYqnXN.jpg",
+          "character": "Mia"
+        },
+        {
+          "name": "Bruce Willis",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FA1XBu3CffBpSK8HEIJM8q7Miyuq.jpg",
+          "character": "Butch"
+        }
       ],
-      "options": ["Pulp Fiction", "Kill Bill", "Reservoir Dogs", "Jackie Brown"],
+      "options": [
+        "Pulp Fiction",
+        "Kill Bill",
+        "Reservoir Dogs",
+        "Jackie Brown"
+      ],
       "correct": 0,
       "fact": "Pulp Fiction (1994) - Non-linear storytelling masterpiece"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Marlon Brando", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/fuTEPMsBtV1zE98ujPONbKiYDc2.jpg", "character": "Don Vito" },
-        { "name": "Al Pacino", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/2dGBb1fOcNdZjtQToVPFxXjm4ke.jpg", "character": "Michael" },
-        { "name": "James Caan", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/v3flJtQEyczxENi81Fny0RtPsEJ.jpg", "character": "Sonny" },
-        { "name": "Robert Duvall", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/3u7ZH7OkxNHT0C5jJbPtqy9fK8i.jpg", "character": "Tom" }
+        {
+          "name": "Marlon Brando",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FfuTEPMsBtV1zE98ujPONbKiYDc2.jpg",
+          "character": "Don Vito"
+        },
+        {
+          "name": "Al Pacino",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F2dGBb1fOcNdZjtQToVPFxXjm4ke.jpg",
+          "character": "Michael"
+        },
+        {
+          "name": "James Caan",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fv3flJtQEyczxENi81Fny0RtPsEJ.jpg",
+          "character": "Sonny"
+        },
+        {
+          "name": "Robert Duvall",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F3u7ZH7OkxNHT0C5jJbPtqy9fK8i.jpg",
+          "character": "Tom"
+        }
       ],
-      "options": ["The Godfather", "Scarface", "Goodfellas", "The Departed"],
+      "options": [
+        "The Godfather",
+        "Scarface",
+        "Goodfellas",
+        "The Departed"
+      ],
       "correct": 0,
       "fact": "The Godfather (1972) - Classic mafia saga"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Elijah Wood", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/7UKRbJBNG7mxBl2QQc5XsAh6F8B.jpg", "character": "Frodo" },
-        { "name": "Ian McKellen", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5cnnnpnJG6TiYUSS7qgJheUZgnv.jpg", "character": "Gandalf" },
-        { "name": "Viggo Mortensen", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/vH5gVSpHAMhDaFWfh0Q7BG61O1y.jpg", "character": "Aragorn" },
-        { "name": "Orlando Bloom", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/lVlT2w2CMphQzUQyR4SGPz8ZHVy.jpg", "character": "Legolas" }
+        {
+          "name": "Elijah Wood",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7UKRbJBNG7mxBl2QQc5XsAh6F8B.jpg",
+          "character": "Frodo"
+        },
+        {
+          "name": "Ian McKellen",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5cnnnpnJG6TiYUSS7qgJheUZgnv.jpg",
+          "character": "Gandalf"
+        },
+        {
+          "name": "Viggo Mortensen",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FvH5gVSpHAMhDaFWfh0Q7BG61O1y.jpg",
+          "character": "Aragorn"
+        },
+        {
+          "name": "Orlando Bloom",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FlVlT2w2CMphQzUQyR4SGPz8ZHVy.jpg",
+          "character": "Legolas"
+        }
       ],
-      "options": ["Lord of the Rings: Fellowship", "The Hobbit", "Lord of the Rings: Two Towers", "The Silmarillion"],
+      "options": [
+        "Lord of the Rings: Fellowship",
+        "The Hobbit",
+        "Lord of the Rings: Two Towers",
+        "The Silmarillion"
+      ],
       "correct": 0,
       "fact": "Lord of the Rings: Fellowship (2001) - Epic fantasy beginning"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Keanu Reeves", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/4D0PpNI0kmP58hgrwGC3wCjxhnm.jpg", "character": "Neo" },
-        { "name": "Laurence Fishburne", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/8suOhUmPbfKqDQ17jQ1Gy0mI3P4.jpg", "character": "Morpheus" },
-        { "name": "Carrie-Anne Moss", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/8iATAc5z5XOKFFARLsvaawa8MTY.jpg", "character": "Trinity" },
-        { "name": "Hugo Weaving", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/vJwH4oWkV9mZpBZMjimqKvFOpT.jpg", "character": "Agent Smith" }
+        {
+          "name": "Keanu Reeves",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F4D0PpNI0kmP58hgrwGC3wCjxhnm.jpg",
+          "character": "Neo"
+        },
+        {
+          "name": "Laurence Fishburne",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F8suOhUmPbfKqDQ17jQ1Gy0mI3P4.jpg",
+          "character": "Morpheus"
+        },
+        {
+          "name": "Carrie-Anne Moss",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F8iATAc5z5XOKFFARLsvaawa8MTY.jpg",
+          "character": "Trinity"
+        },
+        {
+          "name": "Hugo Weaving",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FvJwH4oWkV9mZpBZMjimqKvFOpT.jpg",
+          "character": "Agent Smith"
+        }
       ],
-      "options": ["The Matrix", "John Wick", "Speed", "Constantine"],
+      "options": [
+        "The Matrix",
+        "John Wick",
+        "Speed",
+        "Constantine"
+      ],
       "correct": 0,
       "fact": "The Matrix (1999) - What is the Matrix?"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Matthew McConaughey", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/wYiqlaDYW0xPj5aeFZRNV5tRqe.jpg", "character": "Cooper" },
-        { "name": "Anne Hathaway", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/tLelKoPNiyJCSEtQTz1FGv4TLGc.jpg", "character": "Brand" },
-        { "name": "Jessica Chastain", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/lodMzLKSdrPcBry6TdoDsMN3Vge.jpg", "character": "Murph" },
-        { "name": "Michael Caine", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/bVZRMlpjTAO2pJK6v90uSKf2Jxe.jpg", "character": "Professor" }
+        {
+          "name": "Matthew McConaughey",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FwYiqlaDYW0xPj5aeFZRNV5tRqe.jpg",
+          "character": "Cooper"
+        },
+        {
+          "name": "Anne Hathaway",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FtLelKoPNiyJCSEtQTz1FGv4TLGc.jpg",
+          "character": "Brand"
+        },
+        {
+          "name": "Jessica Chastain",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FlodMzLKSdrPcBry6TdoDsMN3Vge.jpg",
+          "character": "Murph"
+        },
+        {
+          "name": "Michael Caine",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FbVZRMlpjTAO2pJK6v90uSKf2Jxe.jpg",
+          "character": "Professor"
+        }
       ],
-      "options": ["Interstellar", "Inception", "Gravity", "The Martian"],
+      "options": [
+        "Interstellar",
+        "Inception",
+        "Gravity",
+        "The Martian"
+      ],
       "correct": 0,
       "fact": "Interstellar (2014) - Wormhole exploration epic"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Russell Crowe", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/uxiXuEYzSfFLFQDjLrjRGnH9LvN.jpg", "character": "Maximus" },
-        { "name": "Joaquin Phoenix", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/ls2f3PE8iKwdkG3L6NO22g0bNSy.jpg", "character": "Commodus" },
-        { "name": "Connie Nielsen", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/lvQypTfeD6HmMbBjrVAmLxlSeLc.jpg", "character": "Lucilla" },
-        { "name": "Oliver Reed", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/aIhFB1D6n3k21M4tVYb9JzLjXgr.jpg", "character": "Proximo" }
+        {
+          "name": "Russell Crowe",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FuxiXuEYzSfFLFQDjLrjRGnH9LvN.jpg",
+          "character": "Maximus"
+        },
+        {
+          "name": "Joaquin Phoenix",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fls2f3PE8iKwdkG3L6NO22g0bNSy.jpg",
+          "character": "Commodus"
+        },
+        {
+          "name": "Connie Nielsen",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FlvQypTfeD6HmMbBjrVAmLxlSeLc.jpg",
+          "character": "Lucilla"
+        },
+        {
+          "name": "Oliver Reed",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FaIhFB1D6n3k21M4tVYb9JzLjXgr.jpg",
+          "character": "Proximo"
+        }
       ],
-      "options": ["Gladiator", "Troy", "300", "Ben-Hur"],
+      "options": [
+        "Gladiator",
+        "Troy",
+        "300",
+        "Ben-Hur"
+      ],
       "correct": 0,
       "fact": "Gladiator (2000) - Are you not entertained?"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Daniel Radcliffe", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/iPg0J9UzAlPj1fLEJNllpW9IhGe.jpg", "character": "Harry" },
-        { "name": "Emma Watson", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/A14lLCZYDhfYdBa0fFRpwMDiwRN.jpg", "character": "Hermione" },
-        { "name": "Rupert Grint", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/q2KZZ0ltTEl7Sf8iNx3F5sVOQxT.jpg", "character": "Ron" },
-        { "name": "Alan Rickman", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/hLMl7a1e0T8sFLYxPfqjSFyBxVi.jpg", "character": "Snape" }
+        {
+          "name": "Daniel Radcliffe",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FiPg0J9UzAlPj1fLEJNllpW9IhGe.jpg",
+          "character": "Harry"
+        },
+        {
+          "name": "Emma Watson",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FA14lLCZYDhfYdBa0fFRpwMDiwRN.jpg",
+          "character": "Hermione"
+        },
+        {
+          "name": "Rupert Grint",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fq2KZZ0ltTEl7Sf8iNx3F5sVOQxT.jpg",
+          "character": "Ron"
+        },
+        {
+          "name": "Alan Rickman",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FhLMl7a1e0T8sFLYxPfqjSFyBxVi.jpg",
+          "character": "Snape"
+        }
       ],
-      "options": ["Harry Potter and the Philosopher's Stone", "Chamber of Secrets", "Prisoner of Azkaban", "Goblet of Fire"],
+      "options": [
+        "Harry Potter and the Philosopher's Stone",
+        "Chamber of Secrets",
+        "Prisoner of Azkaban",
+        "Goblet of Fire"
+      ],
       "correct": 0,
       "fact": "Harry Potter and the Philosopher's Stone (2001) - Young wizards"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Morgan Freeman", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/905k0RFzH0Kd6gx8oSxRdnr6FL.jpg", "character": "Red" },
-        { "name": "Tim Robbins", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/hsCu1JUzQQ4pl7uFxAVFLOs9yHh.jpg", "character": "Andy" },
-        { "name": "Bob Gunton", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/ulzVSqY0R5rww4smmDUe3DDzabt.jpg", "character": "Warden" },
-        { "name": "William Sadler", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/rWeb2kjYCA7V6Tn9B9pY7lBeePi.jpg", "character": "Heywood" }
+        {
+          "name": "Morgan Freeman",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F905k0RFzH0Kd6gx8oSxRdnr6FL.jpg",
+          "character": "Red"
+        },
+        {
+          "name": "Tim Robbins",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FhsCu1JUzQQ4pl7uFxAVFLOs9yHh.jpg",
+          "character": "Andy"
+        },
+        {
+          "name": "Bob Gunton",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FulzVSqY0R5rww4smmDUe3DDzabt.jpg",
+          "character": "Warden"
+        },
+        {
+          "name": "William Sadler",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FrWeb2kjYCA7V6Tn9B9pY7lBeePi.jpg",
+          "character": "Heywood"
+        }
       ],
-      "options": ["The Shawshank Redemption", "The Green Mile", "Se7en", "Stand by Me"],
+      "options": [
+        "The Shawshank Redemption",
+        "The Green Mile",
+        "Se7en",
+        "Stand by Me"
+      ],
       "correct": 0,
       "fact": "The Shawshank Redemption (1994) - Hope is a good thing"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Brad Pitt", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/oTB9vGIBFiTjboYqHqE2VBW54Di.jpg", "character": "Mills" },
-        { "name": "Morgan Freeman", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/905k0RFzH0Kd6gx8oSxRdnr6FL.jpg", "character": "Somerset" },
-        { "name": "Gwyneth Paltrow", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/slPWN0VvYJtNOEuxlFmXOoXXXBP.jpg", "character": "Tracy" },
-        { "name": "Kevin Spacey", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/fRpZ2pEvqzNOxpKQrpzebqTaJZn.jpg", "character": "John Doe" }
+        {
+          "name": "Brad Pitt",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FoTB9vGIBFiTjboYqHqE2VBW54Di.jpg",
+          "character": "Mills"
+        },
+        {
+          "name": "Morgan Freeman",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F905k0RFzH0Kd6gx8oSxRdnr6FL.jpg",
+          "character": "Somerset"
+        },
+        {
+          "name": "Gwyneth Paltrow",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FslPWN0VvYJtNOEuxlFmXOoXXXBP.jpg",
+          "character": "Tracy"
+        },
+        {
+          "name": "Kevin Spacey",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FfRpZ2pEvqzNOxpKQrpzebqTaJZn.jpg",
+          "character": "John Doe"
+        }
       ],
-      "options": ["Se7en", "Fight Club", "Zodiac", "Gone Girl"],
+      "options": [
+        "Se7en",
+        "Fight Club",
+        "Zodiac",
+        "Gone Girl"
+      ],
       "correct": 0,
       "fact": "Se7en (1995) - Seven deadly sins thriller"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Bradley Cooper", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/DPnessSsWqVXRbKm1WFKR0pdv2k.jpg", "character": "Phil" },
-        { "name": "Zach Galifianakis", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/wfVAWq97Q6h1Y6CdkkGQZC3FdcE.jpg", "character": "Alan" },
-        { "name": "Ed Helms", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/v0gKXOdwLt1vEbM8R5sqWq2l7qU.jpg", "character": "Stu" },
-        { "name": "Justin Bartha", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/nZ8MrQIYePLVCNxbxeR4lW1nk7N.jpg", "character": "Doug" }
+        {
+          "name": "Bradley Cooper",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FDPnessSsWqVXRbKm1WFKR0pdv2k.jpg",
+          "character": "Phil"
+        },
+        {
+          "name": "Zach Galifianakis",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FwfVAWq97Q6h1Y6CdkkGQZC3FdcE.jpg",
+          "character": "Alan"
+        },
+        {
+          "name": "Ed Helms",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fv0gKXOdwLt1vEbM8R5sqWq2l7qU.jpg",
+          "character": "Stu"
+        },
+        {
+          "name": "Justin Bartha",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FnZ8MrQIYePLVCNxbxeR4lW1nk7N.jpg",
+          "character": "Doug"
+        }
       ],
-      "options": ["The Hangover", "Old School", "Due Date", "Wedding Crashers"],
+      "options": [
+        "The Hangover",
+        "Old School",
+        "Due Date",
+        "Wedding Crashers"
+      ],
       "correct": 0,
       "fact": "The Hangover (2009) - Vegas bachelor party chaos"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Tom Hanks", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/xndWFsBlClOJFRdhSt4NBwiPq2o.jpg", "character": "Paul" },
-        { "name": "Michael Clarke Duncan", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/aJTn5KuJzqmzqFJHTR6E4zPP7J6.jpg", "character": "John" },
-        { "name": "David Morse", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5KKbSx7BzJRPgVQVVPBqZdPSCa5.jpg", "character": "Brutus" },
-        { "name": "James Cromwell", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/6tnveB9WcKGhXrqILgYPMfgJBnG.jpg", "character": "Warden" }
+        {
+          "name": "Tom Hanks",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FxndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
+          "character": "Paul"
+        },
+        {
+          "name": "Michael Clarke Duncan",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FaJTn5KuJzqmzqFJHTR6E4zPP7J6.jpg",
+          "character": "John"
+        },
+        {
+          "name": "David Morse",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5KKbSx7BzJRPgVQVVPBqZdPSCa5.jpg",
+          "character": "Brutus"
+        },
+        {
+          "name": "James Cromwell",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F6tnveB9WcKGhXrqILgYPMfgJBnG.jpg",
+          "character": "Warden"
+        }
       ],
-      "options": ["The Green Mile", "Shawshank Redemption", "Forrest Gump", "Cast Away"],
+      "options": [
+        "The Green Mile",
+        "Shawshank Redemption",
+        "Forrest Gump",
+        "Cast Away"
+      ],
       "correct": 0,
       "fact": "The Green Mile (1999) - Death row redemption"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Leonardo DiCaprio", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg", "character": "Frank" },
-        { "name": "Tom Hanks", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/xndWFsBlClOJFRdhSt4NBwiPq2o.jpg", "character": "Carl" },
-        { "name": "Christopher Walken", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/ApgDL3lq9LPf2WKXS8HDXM1V2Ap.jpg", "character": "Frank Sr." },
-        { "name": "Amy Adams", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/1mYVrIp7oHv1JoWaQh5ueFHm7F6.jpg", "character": "Brenda" }
+        {
+          "name": "Leonardo DiCaprio",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fwo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+          "character": "Frank"
+        },
+        {
+          "name": "Tom Hanks",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FxndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
+          "character": "Carl"
+        },
+        {
+          "name": "Christopher Walken",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FApgDL3lq9LPf2WKXS8HDXM1V2Ap.jpg",
+          "character": "Frank Sr."
+        },
+        {
+          "name": "Amy Adams",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F1mYVrIp7oHv1JoWaQh5ueFHm7F6.jpg",
+          "character": "Brenda"
+        }
       ],
-      "options": ["Catch Me If You Can", "Wolf of Wall Street", "The Departed", "Inception"],
+      "options": [
+        "Catch Me If You Can",
+        "Wolf of Wall Street",
+        "The Departed",
+        "Inception"
+      ],
       "correct": 0,
       "fact": "Catch Me If You Can (2002) - Con artist biography"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Bruce Willis", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/A1XBu3CffBpSK8HEIJM8q7Miyuq.jpg", "character": "Malcolm" },
-        { "name": "Haley Joel Osment", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/n1H4Vr7B0kgePJNErrAVsZ8LKW8.jpg", "character": "Cole" },
-        { "name": "Toni Collette", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/npZfJmTp1kM6gLGj9qe1y3Xr0K9.jpg", "character": "Lynn" },
-        { "name": "Olivia Williams", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/lfMjNRsAoNCQC3hCJWewdvMPYz9.jpg", "character": "Anna" }
+        {
+          "name": "Bruce Willis",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FA1XBu3CffBpSK8HEIJM8q7Miyuq.jpg",
+          "character": "Malcolm"
+        },
+        {
+          "name": "Haley Joel Osment",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fn1H4Vr7B0kgePJNErrAVsZ8LKW8.jpg",
+          "character": "Cole"
+        },
+        {
+          "name": "Toni Collette",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FnpZfJmTp1kM6gLGj9qe1y3Xr0K9.jpg",
+          "character": "Lynn"
+        },
+        {
+          "name": "Olivia Williams",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FlfMjNRsAoNCQC3hCJWewdvMPYz9.jpg",
+          "character": "Anna"
+        }
       ],
-      "options": ["The Sixth Sense", "Unbreakable", "Split", "Signs"],
+      "options": [
+        "The Sixth Sense",
+        "Unbreakable",
+        "Split",
+        "Signs"
+      ],
       "correct": 0,
       "fact": "The Sixth Sense (1999) - I see dead people"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Edward Norton", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5XBzD5WuTyVQZeS4II6gs1nn5P6.jpg", "character": "Derek" },
-        { "name": "Edward Furlong", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/6cGXPe96cYHFdJcgmbNGl8y8LYV.jpg", "character": "Danny" },
-        { "name": "Beverly D'Angelo", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/eFYMGD73E0mC6VwDNiH6IQJlMPz.jpg", "character": "Doris" },
-        { "name": "Avery Brooks", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/ephjUhDtTqoaYl2sEXj1u4WKFhh.jpg", "character": "Dr. Bob" }
+        {
+          "name": "Edward Norton",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5XBzD5WuTyVQZeS4II6gs1nn5P6.jpg",
+          "character": "Derek"
+        },
+        {
+          "name": "Edward Furlong",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F6cGXPe96cYHFdJcgmbNGl8y8LYV.jpg",
+          "character": "Danny"
+        },
+        {
+          "name": "Beverly D'Angelo",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FeFYMGD73E0mC6VwDNiH6IQJlMPz.jpg",
+          "character": "Doris"
+        },
+        {
+          "name": "Avery Brooks",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FephjUhDtTqoaYl2sEXj1u4WKFhh.jpg",
+          "character": "Dr. Bob"
+        }
       ],
-      "options": ["American History X", "Fight Club", "Primal Fear", "The Illusionist"],
+      "options": [
+        "American History X",
+        "Fight Club",
+        "Primal Fear",
+        "The Illusionist"
+      ],
       "correct": 0,
       "fact": "American History X (1998) - Hate redemption story"
     },
     {
       "q": "In which movie did this cast appear?",
       "actors": [
-        { "name": "Robert De Niro", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/cT8htcckIuyI1Lqwt1CvD02ynTh.jpg", "character": "Jimmy" },
-        { "name": "Ray Liotta", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/moDL5lO6jzzxfSZY3ixU1HCmZh6.jpg", "character": "Henry" },
-        { "name": "Joe Pesci", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5gJOZ5lU7V3UqQtWxNZS0S5DM3m.jpg", "character": "Tommy" },
-        { "name": "Lorraine Bracco", "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/qUfmKQhmVDfCVE5Io6pZMM5S61s.jpg", "character": "Karen" }
+        {
+          "name": "Robert De Niro",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FcT8htcckIuyI1Lqwt1CvD02ynTh.jpg",
+          "character": "Jimmy"
+        },
+        {
+          "name": "Ray Liotta",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FmoDL5lO6jzzxfSZY3ixU1HCmZh6.jpg",
+          "character": "Henry"
+        },
+        {
+          "name": "Joe Pesci",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5gJOZ5lU7V3UqQtWxNZS0S5DM3m.jpg",
+          "character": "Tommy"
+        },
+        {
+          "name": "Lorraine Bracco",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FqUfmKQhmVDfCVE5Io6pZMM5S61s.jpg",
+          "character": "Karen"
+        }
       ],
-      "options": ["Goodfellas", "Casino", "The Godfather", "Scarface"],
+      "options": [
+        "Goodfellas",
+        "Casino",
+        "The Godfather",
+        "Scarface"
+      ],
       "correct": 0,
       "fact": "Goodfellas (1990) - Mafia rise and fall"
     }

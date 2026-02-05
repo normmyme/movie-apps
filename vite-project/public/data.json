@@ -2,7 +2,7 @@
   "actors_photo": [
     {
       "q": "Who is this actor/actress?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fwo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
       "options": [
         "Leonardo DiCaprio",
         "Brad Pitt",
@@ -14,7 +14,7 @@
     },
     {
       "q": "Who is this actor/actress?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/e3tdop3WhseRnn8KwMVLAV25Ybv.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fe3tdop3WhseRnn8KwMVLAV25Ybv.jpg",
       "options": [
         "Kate Winslet",
         "Meryl Streep",
@@ -26,7 +26,7 @@
     },
     {
       "q": "Who is this actor?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/oTB9vGIBFiTjboYqHqE2VBW54Di.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FoTB9vGIBFiTjboYqHqE2VBW54Di.jpg",
       "options": [
         "Brad Pitt",
         "Tom Cruise",
@@ -38,7 +38,7 @@
     },
     {
       "q": "Who is this actor?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/xndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FxndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
       "options": [
         "Tom Hanks",
         "Steven Spielberg",
@@ -50,7 +50,7 @@
     },
     {
       "q": "Who is this actor?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/4D0PpNI0kmP58hgrwGC3wCjxhnm.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F4D0PpNI0kmP58hgrwGC3wCjxhnm.jpg",
       "options": [
         "Keanu Reeves",
         "Johnny Depp",
@@ -62,7 +62,7 @@
     },
     {
       "q": "Who is this actor?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/7Pxez5w7ZQZR6C2JkdUhGdBVppp.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7Pxez5w7ZQZR6C2JkdUhGdBVppp.jpg",
       "options": [
         "Christian Bale",
         "Matt Damon",
@@ -74,7 +74,7 @@
     },
     {
       "q": "Who is this actor?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/5XBzD5WuTyVQZeS4II6gs1nn5P6.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5XBzD5WuTyVQZeS4II6gs1nn5P6.jpg",
       "options": [
         "Edward Norton",
         "Brad Pitt",
@@ -86,7 +86,7 @@
     },
     {
       "q": "Who is this actor/actress?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/6bBCPmc55gzP7TR9Th4WbykrYd0.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F6bBCPmc55gzP7TR9Th4WbykrYd0.jpg",
       "options": [
         "Scarlett Johansson",
         "Angelina Jolie",
@@ -98,7 +98,7 @@
     },
     {
       "q": "Who is this actor?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/nCJJ3NVksYNxIzEHcyC1XziwPVj.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FnCJJ3NVksYNxIzEHcyC1XziwPVj.jpg",
       "options": [
         "Samuel L. Jackson",
         "Denzel Washington",
@@ -110,7 +110,7 @@
     },
     {
       "q": "Who is this actor?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/905k0RFzH0Kd6gx8oSxRdnr6FL.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F905k0RFzH0Kd6gx8oSxRdnr6FL.jpg",
       "options": [
         "Morgan Freeman",
         "Samuel L. Jackson",
@@ -122,7 +122,7 @@
     },
     {
       "q": "Who is this actor?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/2dGBb1fOcNdZjtQToVPFxXjm4ke.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F2dGBb1fOcNdZjtQToVPFxXjm4ke.jpg",
       "options": [
         "Al Pacino",
         "Robert De Niro",
@@ -134,7 +134,7 @@
     },
     {
       "q": "Who is this actor?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/cT8htcckIuyI1Lqwt1CvD02ynTh.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FcT8htcckIuyI1Lqwt1CvD02ynTh.jpg",
       "options": [
         "Robert De Niro",
         "Al Pacino",
@@ -146,7 +146,7 @@
     },
     {
       "q": "Who is this actor?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/iPg0J9UzAlPj1fLEJNllpW9IhGe.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FiPg0J9UzAlPj1fLEJNllpW9IhGe.jpg",
       "options": [
         "Daniel Radcliffe",
         "Elijah Wood",
@@ -158,7 +158,7 @@
     },
     {
       "q": "Who is this actor/actress?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/A14lLCZYDhfYdBa0fFRpwMDiwRN.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FA14lLCZYDhfYdBa0fFRpwMDiwRN.jpg",
       "options": [
         "Emma Watson",
         "Emma Stone",
@@ -170,7 +170,7 @@
     },
     {
       "q": "Who is this actor?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/uxiXuEYzSfFLFQDjLrjRGnH9LvN.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FuxiXuEYzSfFLFQDjLrjRGnH9LvN.jpg",
       "options": [
         "Russell Crowe",
         "Hugh Jackman",
@@ -182,7 +182,7 @@
     },
     {
       "q": "Who is this actor?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/ls2f3PE8iKwdkG3L6NO22g0bNSy.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fls2f3PE8iKwdkG3L6NO22g0bNSy.jpg",
       "options": [
         "Joaquin Phoenix",
         "Jake Gyllenhaal",
@@ -194,7 +194,7 @@
     },
     {
       "q": "Who is this actor?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/wJiGedOCZhwMx9DezY8uwbNxmAY.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FwJiGedOCZhwMx9DezY8uwbNxmAY.jpg",
       "options": [
         "Matthew McConaughey",
         "Bradley Cooper",
@@ -206,7 +206,7 @@
     },
     {
       "q": "Who is this actor?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/A1XBu3CffBpSK8HEIJM8q7Miyuq.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FA1XBu3CffBpSK8HEIJM8q7Miyuq.jpg",
       "options": [
         "Bruce Willis",
         "Pierce Brosnan",
@@ -218,7 +218,7 @@
     },
     {
       "q": "Who is this actor?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/DPnessSsWqVXRbKm1WFKR0pdv2k.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FDPnessSsWqVXRbKm1WFKR0pdv2k.jpg",
       "options": [
         "Bradley Cooper",
         "George Clooney",
@@ -230,7 +230,7 @@
     },
     {
       "q": "Who is this actor/actress?",
-      "image": "https://media.themoviedb.org/t/p/w300_and_h450_face/tLelKoPNiyJCSEtQTz1FGv4TLGc.jpg",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FtLelKoPNiyJCSEtQTz1FGv4TLGc.jpg",
       "options": [
         "Anne Hathaway",
         "Rachel McAdams",
@@ -239,6 +239,246 @@
       ],
       "correct": 0,
       "hint": "Known for: The Dark Knight Rises, Les Misérables, Interstellar"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F4K3ZdavCc4SD4EnVMPLCnYC3EAZ.jpg",
+      "options": [
+        "Tom Hanks",
+        "Tom Cruise",
+        "Christian Bale",
+        "Meryl Streep"
+      ],
+      "correct": 0,
+      "hint": "Known for: Mission Impossible, Top Gun, Jerry Maguire"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7UtB4yifMAJGDXX1N1V6F2Vl9hJ.jpg",
+      "options": [
+        "Meryl Streep",
+        "Tom Hanks",
+        "Will Smith",
+        "Christian Bale"
+      ],
+      "correct": 0,
+      "hint": "Known for: Fresh Prince, Independence Day, Men in Black"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F57EWJqWrDR8bnLJnvYLe35HqDh9.jpg",
+      "options": [
+        "Matt Damon",
+        "Christian Bale",
+        "Tom Hanks",
+        "Meryl Streep"
+      ],
+      "correct": 0,
+      "hint": "Known for: Bourne, Saving Private Ryan, Good Will Hunting"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7Tz2v0M80K9FUxGxe4pTwVTN7UM.jpg",
+      "options": [
+        "Meryl Streep",
+        "Christian Bale",
+        "Tom Hanks",
+        "Johnny Depp"
+      ],
+      "correct": 0,
+      "hint": "Known for: Pirates of Caribbean, Edward Scissorhands, Sleepy Hollow"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F6xDWcMvkN9YPJA8c95bRlRNVEAC.jpg",
+      "options": [
+        "Meryl Streep",
+        "Christian Bale",
+        "Tom Hanks",
+        "Chris Hemsworth"
+      ],
+      "correct": 0,
+      "hint": "Known for: Thor, Avengers, Mad Max Fury Road"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F3bOGUFJkVhC1q4YjN3H9dqT3Vhi.jpg",
+      "options": [
+        "Tom Hanks",
+        "Meryl Streep",
+        "Chris Evans",
+        "Christian Bale"
+      ],
+      "correct": 0,
+      "hint": "Known for: Captain America, Avengers, Snowpiercer"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FfxEHyJQzHWf8YxIkwN4P8MO1tBC.jpg",
+      "options": [
+        "Christian Bale",
+        "Meryl Streep",
+        "Tom Hanks",
+        "Robert Downey Jr"
+      ],
+      "correct": 0,
+      "hint": "Known for: Iron Man, Avengers, Sherlock Holmes"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F83o3koL82jh0X1oR21RA2O2xvTi.jpg",
+      "options": [
+        "Chris Pratt",
+        "Tom Hanks",
+        "Christian Bale",
+        "Meryl Streep"
+      ],
+      "correct": 0,
+      "hint": "Known for: Guardians Galaxy, Jurassic World, Parks and Rec"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FzUCnqWFXoVe7gFuoH7K9WvRtcgF.jpg",
+      "options": [
+        "Meryl Streep",
+        "Tom Hanks",
+        "Mark Ruffalo",
+        "Christian Bale"
+      ],
+      "correct": 0,
+      "hint": "Known for: Hulk, Avengers, Spotlight"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F6Ehv2oQsplLAazh4QS6NF1dw0HC.jpg",
+      "options": [
+        "Scarlett Johansson",
+        "Tom Hanks",
+        "Meryl Streep",
+        "Christian Bale"
+      ],
+      "correct": 0,
+      "hint": "Known for: Black Widow, Avengers, Lost in Translation"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FcXZ0yY9JYkzvIhEHY8qn0nuvscf.jpg",
+      "options": [
+        "Jennifer Lawrence",
+        "Tom Hanks",
+        "Christian Bale",
+        "Meryl Streep"
+      ],
+      "correct": 0,
+      "hint": "Known for: Hunger Games, Silver Linings, X-Men"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FyVz9gcoJXUHj1pqQvVJAcMNqNqC.jpg",
+      "options": [
+        "Meryl Streep",
+        "Angelina Jolie",
+        "Tom Hanks",
+        "Christian Bale"
+      ],
+      "correct": 0,
+      "hint": "Known for: Maleficent, Tomb Raider, Mr & Mrs Smith"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FhXK4RwKH0V2G5sZWvVG3L76awJ5.jpg",
+      "options": [
+        "Natalie Portman",
+        "Meryl Streep",
+        "Christian Bale",
+        "Tom Hanks"
+      ],
+      "correct": 0,
+      "hint": "Known for: Star Wars, Black Swan, V for Vendetta"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FPpTu00fVOccuEF0bBHbRQm5Tbar.jpg",
+      "options": [
+        "Tom Hanks",
+        "Ryan Reynolds",
+        "Meryl Streep",
+        "Christian Bale"
+      ],
+      "correct": 0,
+      "hint": "Known for: Deadpool, Green Lantern, Aviation"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F4Adcj3UFcKyeIknMDZMM7k7R60V.jpg",
+      "options": [
+        "Meryl Streep",
+        "Hugh Jackman",
+        "Tom Hanks",
+        "Christian Bale"
+      ],
+      "correct": 0,
+      "hint": "Known for: Wolverine, Les Miserables, The Prestige"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F81gPLBJ55xjCVcgNaF0hkYEf4Xj.jpg",
+      "options": [
+        "Meryl Streep",
+        "Christian Bale",
+        "Tom Hanks",
+        "Denzel Washington"
+      ],
+      "correct": 0,
+      "hint": "Known for: Training Day, American Gangster, Equalizer"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FkMhCmJEJLvZxWNP1VgvW2lyMYKu.jpg",
+      "options": [
+        "Tom Hanks",
+        "Liam Neeson",
+        "Meryl Streep",
+        "Christian Bale"
+      ],
+      "correct": 0,
+      "hint": "Known for: Taken, Schindler's List, Star Wars Phantom Menace"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FnCJJ3NVksYNxIzEHcyC1XziwPVj.jpg",
+      "options": [
+        "Tom Hanks",
+        "Meryl Streep",
+        "Samuel L. Jackson",
+        "Christian Bale"
+      ],
+      "correct": 0,
+      "hint": "Known for: Avengers, Pulp Fiction, Nick Fury"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FdvM3nbrOEfRNXJENHH7T8tMdXx6.jpg",
+      "options": [
+        "Ewan McGregor",
+        "Tom Hanks",
+        "Christian Bale",
+        "Meryl Streep"
+      ],
+      "correct": 0,
+      "hint": "Known for: Star Wars, Trainspotting, Doctor Strange"
+    },
+    {
+      "q": "Who is this actor/actress?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FyYZtpXF6vV0n2PFzq48gMOlIKk9.jpg",
+      "options": [
+        "Jake Gyllenhaal",
+        "Meryl Streep",
+        "Tom Hanks",
+        "Christian Bale"
+      ],
+      "correct": 0,
+      "hint": "Known for: Nightcrawler, Southpaw, Prisoners"
     }
   ],
   "actors_films": [
@@ -247,22 +487,22 @@
       "actors": [
         {
           "name": "Leonardo DiCaprio",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fwo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
           "character": "Jack Dawson"
         },
         {
           "name": "Kate Winslet",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/e3tdop3WhseRnn8KwMVLAV25Ybv.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fe3tdop3WhseRnn8KwMVLAV25Ybv.jpg",
           "character": "Rose"
         },
         {
           "name": "Billy Zane",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/9HIubCR3QXbKsExMmNcDKHP8foV.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F9HIubCR3QXbKsExMmNcDKHP8foV.jpg",
           "character": "Cal"
         },
         {
           "name": "Kathy Bates",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/g6tYY2PNYOsVoWMJe1SiZsaqIKq.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fg6tYY2PNYOsVoWMJe1SiZsaqIKq.jpg",
           "character": "Molly"
         }
       ],
@@ -280,22 +520,22 @@
       "actors": [
         {
           "name": "Christian Bale",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/7Pxez5w7ZQZR6C2JkdUhGdBVppp.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7Pxez5w7ZQZR6C2JkdUhGdBVppp.jpg",
           "character": "Batman"
         },
         {
           "name": "Heath Ledger",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5Y9HnYYa9jF4NunY9lSgJGjSe8E.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5Y9HnYYa9jF4NunY9lSgJGjSe8E.jpg",
           "character": "Joker"
         },
         {
           "name": "Aaron Eckhart",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/iXLM2whGM6J2tCjCmqnAdgpAZhK.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FiXLM2whGM6J2tCjCmqnAdgpAZhK.jpg",
           "character": "Harvey"
         },
         {
           "name": "Michael Caine",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/bVZRMlpjTAO2pJK6v90uSKf2Jxe.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FbVZRMlpjTAO2pJK6v90uSKf2Jxe.jpg",
           "character": "Alfred"
         }
       ],
@@ -313,22 +553,22 @@
       "actors": [
         {
           "name": "Leonardo DiCaprio",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fwo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
           "character": "Dom"
         },
         {
           "name": "Joseph Gordon-Levitt",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/dhv9v8Fy3MHzEaFKFCjOqHbMRkO.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fdhv9v8Fy3MHzEaFKFCjOqHbMRkO.jpg",
           "character": "Arthur"
         },
         {
           "name": "Ellen Page",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/dLsqAj0N0rKVKNNP3rO3t9dlyL9.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FdLsqAj0N0rKVKNNP3rO3t9dlyL9.jpg",
           "character": "Ariadne"
         },
         {
           "name": "Tom Hardy",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/d81K0RH8UX7tZj49tZaQhZ9ewH.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fd81K0RH8UX7tZj49tZaQhZ9ewH.jpg",
           "character": "Eames"
         }
       ],
@@ -346,22 +586,22 @@
       "actors": [
         {
           "name": "Brad Pitt",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/oTB9vGIBFiTjboYqHqE2VBW54Di.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FoTB9vGIBFiTjboYqHqE2VBW54Di.jpg",
           "character": "Tyler"
         },
         {
           "name": "Edward Norton",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5XBzD5WuTyVQZeS4II6gs1nn5P6.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5XBzD5WuTyVQZeS4II6gs1nn5P6.jpg",
           "character": "Narrator"
         },
         {
           "name": "Helena Bonham Carter",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/mWqPTzMhF8EddVGJJwLmxmpfKeE.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FmWqPTzMhF8EddVGJJwLmxmpfKeE.jpg",
           "character": "Marla"
         },
         {
           "name": "Meat Loaf",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/7gKLR1rq1mplBjrVnlplnFdBqRi.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7gKLR1rq1mplBjrVnlplnFdBqRi.jpg",
           "character": "Bob"
         }
       ],
@@ -379,22 +619,22 @@
       "actors": [
         {
           "name": "Tom Hanks",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/xndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FxndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
           "character": "Forrest"
         },
         {
           "name": "Robin Wright",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/9z3dj1cEZD4By6qGT4S37vBxZ0.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F9z3dj1cEZD4By6qGT4S37vBxZ0.jpg",
           "character": "Jenny"
         },
         {
           "name": "Gary Sinise",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/27EQJtb0yyFGf4GcVuEbZXVSd1H.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F27EQJtb0yyFGf4GcVuEbZXVSd1H.jpg",
           "character": "Dan"
         },
         {
           "name": "Sally Field",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/2qhIDp44cAqP2clOgt2cA36hLcR.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F2qhIDp44cAqP2clOgt2cA36hLcR.jpg",
           "character": "Mrs. Gump"
         }
       ],
@@ -412,22 +652,22 @@
       "actors": [
         {
           "name": "John Travolta",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5FPeU8CFBghRLBuMGLPlSblqYrb.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5FPeU8CFBghRLBuMGLPlSblqYrb.jpg",
           "character": "Vincent"
         },
         {
           "name": "Samuel L. Jackson",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/nCJJ3NVksYNxIzEHcyC1XziwPVj.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FnCJJ3NVksYNxIzEHcyC1XziwPVj.jpg",
           "character": "Jules"
         },
         {
           "name": "Uma Thurman",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/kH4mML8jdJUqZTrXVkIm4rYqnXN.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FkH4mML8jdJUqZTrXVkIm4rYqnXN.jpg",
           "character": "Mia"
         },
         {
           "name": "Bruce Willis",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/A1XBu3CffBpSK8HEIJM8q7Miyuq.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FA1XBu3CffBpSK8HEIJM8q7Miyuq.jpg",
           "character": "Butch"
         }
       ],
@@ -445,22 +685,22 @@
       "actors": [
         {
           "name": "Marlon Brando",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/fuTEPMsBtV1zE98ujPONbKiYDc2.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FfuTEPMsBtV1zE98ujPONbKiYDc2.jpg",
           "character": "Don Vito"
         },
         {
           "name": "Al Pacino",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/2dGBb1fOcNdZjtQToVPFxXjm4ke.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F2dGBb1fOcNdZjtQToVPFxXjm4ke.jpg",
           "character": "Michael"
         },
         {
           "name": "James Caan",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/v3flJtQEyczxENi81Fny0RtPsEJ.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fv3flJtQEyczxENi81Fny0RtPsEJ.jpg",
           "character": "Sonny"
         },
         {
           "name": "Robert Duvall",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/3u7ZH7OkxNHT0C5jJbPtqy9fK8i.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F3u7ZH7OkxNHT0C5jJbPtqy9fK8i.jpg",
           "character": "Tom"
         }
       ],
@@ -478,22 +718,22 @@
       "actors": [
         {
           "name": "Elijah Wood",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/7UKRbJBNG7mxBl2QQc5XsAh6F8B.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7UKRbJBNG7mxBl2QQc5XsAh6F8B.jpg",
           "character": "Frodo"
         },
         {
           "name": "Ian McKellen",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5cnnnpnJG6TiYUSS7qgJheUZgnv.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5cnnnpnJG6TiYUSS7qgJheUZgnv.jpg",
           "character": "Gandalf"
         },
         {
           "name": "Viggo Mortensen",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/vH5gVSpHAMhDaFWfh0Q7BG61O1y.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FvH5gVSpHAMhDaFWfh0Q7BG61O1y.jpg",
           "character": "Aragorn"
         },
         {
           "name": "Orlando Bloom",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/lVlT2w2CMphQzUQyR4SGPz8ZHVy.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FlVlT2w2CMphQzUQyR4SGPz8ZHVy.jpg",
           "character": "Legolas"
         }
       ],
@@ -511,22 +751,22 @@
       "actors": [
         {
           "name": "Keanu Reeves",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/4D0PpNI0kmP58hgrwGC3wCjxhnm.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F4D0PpNI0kmP58hgrwGC3wCjxhnm.jpg",
           "character": "Neo"
         },
         {
           "name": "Laurence Fishburne",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/8suOhUmPbfKqDQ17jQ1Gy0mI3P4.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F8suOhUmPbfKqDQ17jQ1Gy0mI3P4.jpg",
           "character": "Morpheus"
         },
         {
           "name": "Carrie-Anne Moss",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/8iATAc5z5XOKFFARLsvaawa8MTY.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F8iATAc5z5XOKFFARLsvaawa8MTY.jpg",
           "character": "Trinity"
         },
         {
           "name": "Hugo Weaving",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/vJwH4oWkV9mZpBZMjimqKvFOpT.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FvJwH4oWkV9mZpBZMjimqKvFOpT.jpg",
           "character": "Agent Smith"
         }
       ],
@@ -544,22 +784,22 @@
       "actors": [
         {
           "name": "Matthew McConaughey",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/wYiqlaDYW0xPj5aeFZRNV5tRqe.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FwYiqlaDYW0xPj5aeFZRNV5tRqe.jpg",
           "character": "Cooper"
         },
         {
           "name": "Anne Hathaway",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/tLelKoPNiyJCSEtQTz1FGv4TLGc.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FtLelKoPNiyJCSEtQTz1FGv4TLGc.jpg",
           "character": "Brand"
         },
         {
           "name": "Jessica Chastain",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/lodMzLKSdrPcBry6TdoDsMN3Vge.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FlodMzLKSdrPcBry6TdoDsMN3Vge.jpg",
           "character": "Murph"
         },
         {
           "name": "Michael Caine",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/bVZRMlpjTAO2pJK6v90uSKf2Jxe.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FbVZRMlpjTAO2pJK6v90uSKf2Jxe.jpg",
           "character": "Professor"
         }
       ],
@@ -577,22 +817,22 @@
       "actors": [
         {
           "name": "Russell Crowe",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/uxiXuEYzSfFLFQDjLrjRGnH9LvN.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FuxiXuEYzSfFLFQDjLrjRGnH9LvN.jpg",
           "character": "Maximus"
         },
         {
           "name": "Joaquin Phoenix",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/ls2f3PE8iKwdkG3L6NO22g0bNSy.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fls2f3PE8iKwdkG3L6NO22g0bNSy.jpg",
           "character": "Commodus"
         },
         {
           "name": "Connie Nielsen",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/lvQypTfeD6HmMbBjrVAmLxlSeLc.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FlvQypTfeD6HmMbBjrVAmLxlSeLc.jpg",
           "character": "Lucilla"
         },
         {
           "name": "Oliver Reed",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/aIhFB1D6n3k21M4tVYb9JzLjXgr.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FaIhFB1D6n3k21M4tVYb9JzLjXgr.jpg",
           "character": "Proximo"
         }
       ],
@@ -610,22 +850,22 @@
       "actors": [
         {
           "name": "Daniel Radcliffe",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/iPg0J9UzAlPj1fLEJNllpW9IhGe.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FiPg0J9UzAlPj1fLEJNllpW9IhGe.jpg",
           "character": "Harry"
         },
         {
           "name": "Emma Watson",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/A14lLCZYDhfYdBa0fFRpwMDiwRN.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FA14lLCZYDhfYdBa0fFRpwMDiwRN.jpg",
           "character": "Hermione"
         },
         {
           "name": "Rupert Grint",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/q2KZZ0ltTEl7Sf8iNx3F5sVOQxT.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fq2KZZ0ltTEl7Sf8iNx3F5sVOQxT.jpg",
           "character": "Ron"
         },
         {
           "name": "Alan Rickman",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/hLMl7a1e0T8sFLYxPfqjSFyBxVi.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FhLMl7a1e0T8sFLYxPfqjSFyBxVi.jpg",
           "character": "Snape"
         }
       ],
@@ -643,22 +883,22 @@
       "actors": [
         {
           "name": "Morgan Freeman",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/905k0RFzH0Kd6gx8oSxRdnr6FL.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F905k0RFzH0Kd6gx8oSxRdnr6FL.jpg",
           "character": "Red"
         },
         {
           "name": "Tim Robbins",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/hsCu1JUzQQ4pl7uFxAVFLOs9yHh.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FhsCu1JUzQQ4pl7uFxAVFLOs9yHh.jpg",
           "character": "Andy"
         },
         {
           "name": "Bob Gunton",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/ulzVSqY0R5rww4smmDUe3DDzabt.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FulzVSqY0R5rww4smmDUe3DDzabt.jpg",
           "character": "Warden"
         },
         {
           "name": "William Sadler",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/rWeb2kjYCA7V6Tn9B9pY7lBeePi.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FrWeb2kjYCA7V6Tn9B9pY7lBeePi.jpg",
           "character": "Heywood"
         }
       ],
@@ -676,22 +916,22 @@
       "actors": [
         {
           "name": "Brad Pitt",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/oTB9vGIBFiTjboYqHqE2VBW54Di.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FoTB9vGIBFiTjboYqHqE2VBW54Di.jpg",
           "character": "Mills"
         },
         {
           "name": "Morgan Freeman",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/905k0RFzH0Kd6gx8oSxRdnr6FL.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F905k0RFzH0Kd6gx8oSxRdnr6FL.jpg",
           "character": "Somerset"
         },
         {
           "name": "Gwyneth Paltrow",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/slPWN0VvYJtNOEuxlFmXOoXXXBP.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FslPWN0VvYJtNOEuxlFmXOoXXXBP.jpg",
           "character": "Tracy"
         },
         {
           "name": "Kevin Spacey",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/fRpZ2pEvqzNOxpKQrpzebqTaJZn.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FfRpZ2pEvqzNOxpKQrpzebqTaJZn.jpg",
           "character": "John Doe"
         }
       ],
@@ -709,22 +949,22 @@
       "actors": [
         {
           "name": "Bradley Cooper",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/DPnessSsWqVXRbKm1WFKR0pdv2k.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FDPnessSsWqVXRbKm1WFKR0pdv2k.jpg",
           "character": "Phil"
         },
         {
           "name": "Zach Galifianakis",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/wfVAWq97Q6h1Y6CdkkGQZC3FdcE.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FwfVAWq97Q6h1Y6CdkkGQZC3FdcE.jpg",
           "character": "Alan"
         },
         {
           "name": "Ed Helms",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/v0gKXOdwLt1vEbM8R5sqWq2l7qU.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fv0gKXOdwLt1vEbM8R5sqWq2l7qU.jpg",
           "character": "Stu"
         },
         {
           "name": "Justin Bartha",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/nZ8MrQIYePLVCNxbxeR4lW1nk7N.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FnZ8MrQIYePLVCNxbxeR4lW1nk7N.jpg",
           "character": "Doug"
         }
       ],
@@ -742,22 +982,22 @@
       "actors": [
         {
           "name": "Tom Hanks",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/xndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FxndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
           "character": "Paul"
         },
         {
           "name": "Michael Clarke Duncan",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/aJTn5KuJzqmzqFJHTR6E4zPP7J6.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FaJTn5KuJzqmzqFJHTR6E4zPP7J6.jpg",
           "character": "John"
         },
         {
           "name": "David Morse",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5KKbSx7BzJRPgVQVVPBqZdPSCa5.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5KKbSx7BzJRPgVQVVPBqZdPSCa5.jpg",
           "character": "Brutus"
         },
         {
           "name": "James Cromwell",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/6tnveB9WcKGhXrqILgYPMfgJBnG.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F6tnveB9WcKGhXrqILgYPMfgJBnG.jpg",
           "character": "Warden"
         }
       ],
@@ -775,22 +1015,22 @@
       "actors": [
         {
           "name": "Leonardo DiCaprio",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/wo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fwo2hJpn04vbtmh0B9utCFdsQhxM.jpg",
           "character": "Frank"
         },
         {
           "name": "Tom Hanks",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/xndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FxndWFsBlClOJFRdhSt4NBwiPq2o.jpg",
           "character": "Carl"
         },
         {
           "name": "Christopher Walken",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/ApgDL3lq9LPf2WKXS8HDXM1V2Ap.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FApgDL3lq9LPf2WKXS8HDXM1V2Ap.jpg",
           "character": "Frank Sr."
         },
         {
           "name": "Amy Adams",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/1mYVrIp7oHv1JoWaQh5ueFHm7F6.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F1mYVrIp7oHv1JoWaQh5ueFHm7F6.jpg",
           "character": "Brenda"
         }
       ],
@@ -808,22 +1048,22 @@
       "actors": [
         {
           "name": "Bruce Willis",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/A1XBu3CffBpSK8HEIJM8q7Miyuq.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FA1XBu3CffBpSK8HEIJM8q7Miyuq.jpg",
           "character": "Malcolm"
         },
         {
           "name": "Haley Joel Osment",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/n1H4Vr7B0kgePJNErrAVsZ8LKW8.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fn1H4Vr7B0kgePJNErrAVsZ8LKW8.jpg",
           "character": "Cole"
         },
         {
           "name": "Toni Collette",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/npZfJmTp1kM6gLGj9qe1y3Xr0K9.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FnpZfJmTp1kM6gLGj9qe1y3Xr0K9.jpg",
           "character": "Lynn"
         },
         {
           "name": "Olivia Williams",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/lfMjNRsAoNCQC3hCJWewdvMPYz9.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FlfMjNRsAoNCQC3hCJWewdvMPYz9.jpg",
           "character": "Anna"
         }
       ],
@@ -841,22 +1081,22 @@
       "actors": [
         {
           "name": "Edward Norton",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5XBzD5WuTyVQZeS4II6gs1nn5P6.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5XBzD5WuTyVQZeS4II6gs1nn5P6.jpg",
           "character": "Derek"
         },
         {
           "name": "Edward Furlong",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/6cGXPe96cYHFdJcgmbNGl8y8LYV.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F6cGXPe96cYHFdJcgmbNGl8y8LYV.jpg",
           "character": "Danny"
         },
         {
           "name": "Beverly D'Angelo",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/eFYMGD73E0mC6VwDNiH6IQJlMPz.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FeFYMGD73E0mC6VwDNiH6IQJlMPz.jpg",
           "character": "Doris"
         },
         {
           "name": "Avery Brooks",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/ephjUhDtTqoaYl2sEXj1u4WKFhh.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FephjUhDtTqoaYl2sEXj1u4WKFhh.jpg",
           "character": "Dr. Bob"
         }
       ],
@@ -874,22 +1114,22 @@
       "actors": [
         {
           "name": "Robert De Niro",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/cT8htcckIuyI1Lqwt1CvD02ynTh.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FcT8htcckIuyI1Lqwt1CvD02ynTh.jpg",
           "character": "Jimmy"
         },
         {
           "name": "Ray Liotta",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/moDL5lO6jzzxfSZY3ixU1HCmZh6.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FmoDL5lO6jzzxfSZY3ixU1HCmZh6.jpg",
           "character": "Henry"
         },
         {
           "name": "Joe Pesci",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/5gJOZ5lU7V3UqQtWxNZS0S5DM3m.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5gJOZ5lU7V3UqQtWxNZS0S5DM3m.jpg",
           "character": "Tommy"
         },
         {
           "name": "Lorraine Bracco",
-          "photo": "https://media.themoviedb.org/t/p/w300_and_h450_face/qUfmKQhmVDfCVE5Io6pZMM5S61s.jpg",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FqUfmKQhmVDfCVE5Io6pZMM5S61s.jpg",
           "character": "Karen"
         }
       ],
@@ -901,9 +1141,910 @@
       ],
       "correct": 0,
       "fact": "Goodfellas (1990) - Mafia rise and fall"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Tom Cruise",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F4K3ZdavCc4SD4EnVMPLCnYC3EAZ.jpg",
+          "character": "Maverick"
+        },
+        {
+          "name": "Anthony Edwards",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FfM3xFyxWmT0lf5p3Kqv6bMh9Rkf.jpg",
+          "character": "Goose"
+        },
+        {
+          "name": "Kelly McGillis",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F6n8c8F9L8yF9g8R7q7r7s7T7u7V7w7x7.jpg",
+          "character": "Charlie"
+        },
+        {
+          "name": "Tom Skerritt",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F1BxJpnQ2jQqVfN3mq9pJ9K1lR2M3nO4.jpg",
+          "character": "Stinger"
+        }
+      ],
+      "options": [
+        "Top Gun",
+        "Danger Zone",
+        "Jet Fighter",
+        "Naval Academy"
+      ],
+      "correct": 0,
+      "fact": "The film was released in 1986 and became a huge hit!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Will Smith",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7UtB4yifMAJGDXX1N1V6F2Vl9hJ.jpg",
+          "character": "J"
+        },
+        {
+          "name": "Tommy Lee Jones",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FpVQMHnVhJrVKNEoANydYGl5OMbU.jpg",
+          "character": "K"
+        },
+        {
+          "name": "Vincent D'Onofrio",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FqkZg6ZfHm7T0zV6bJ7h8i9k0l1M2nO3.jpg",
+          "character": "Edgar"
+        },
+        {
+          "name": "Linda Fiorentino",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F9q8r7s6T5u4V3w2X1y0z9a8B7c6D5e4F.jpg",
+          "character": "Laurel"
+        }
+      ],
+      "options": [
+        "Men in Black",
+        "Alien Invasion",
+        "Secret Agents",
+        "Government Agents"
+      ],
+      "correct": 0,
+      "fact": "This 1997 sci-fi comedy became a franchise!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Matt Damon",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F57EWJqWrDR8bnLJnvYLe35HqDh9.jpg",
+          "character": "Ryan"
+        },
+        {
+          "name": "Edward Norton",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FfR9eTF2X9yT9w0a0b1C2d3E4f5G6h7I.jpg",
+          "character": "Bauer"
+        },
+        {
+          "name": "Joan Allen",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5C6d7E8f9G0h1I2j3K4l5M6n7O8p9Q0.jpg",
+          "character": "Landy"
+        },
+        {
+          "name": "Scott Glenn",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FuR7t8V9w0X1y2Z3a4B5c6D7e8F9g0H1.jpg",
+          "character": "Ward"
+        }
+      ],
+      "options": [
+        "The Bourne Identity",
+        "Spy Games",
+        "Secret Agent",
+        "CIA Mission"
+      ],
+      "correct": 0,
+      "fact": "The first film in the Bourne franchise (2002)!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Chris Hemsworth",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F6xDWcMvkN9YPJA8c95bRlRNVEAC.jpg",
+          "character": "Thor"
+        },
+        {
+          "name": "Tom Hiddleston",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7R0V8v9W0x1Y2z3A4b5C6d7E8f9G0H1I.jpg",
+          "character": "Loki"
+        },
+        {
+          "name": "Anthony Hopkins",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FqNYzC5pGz8V0p2O0Q1L1M2N3O4P5Q6R.jpg",
+          "character": "Odin"
+        },
+        {
+          "name": "Idris Elba",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FrT8U9V0W1x2Y3z4A5b6C7d8E9f0G1H2I.jpg",
+          "character": "Heimdall"
+        }
+      ],
+      "options": [
+        "Thor",
+        "Asgard",
+        "God of Thunder",
+        "Avengers Assemble"
+      ],
+      "correct": 0,
+      "fact": "Thor debuted in 2011 and launched the MCU god of thunder!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Chris Evans",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F3bOGUFJkVhC1q4YjN3H9dqT3Vhi.jpg",
+          "character": "Cap"
+        },
+        {
+          "name": "Hugo Weaving",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7V0f1W2x3Y4z5A6b7C8d9E0f1G2h3I4J.jpg",
+          "character": "Red Skull"
+        },
+        {
+          "name": "Hayley Atwell",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7K1h2I3j4K5l6M7n8O9p0Q1r2S3t4U5V.jpg",
+          "character": "Peggy"
+        },
+        {
+          "name": "Sebastian Stan",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5Q4R5s6T7u8V9w0X1y2Z3a4B5c6D7e8F.jpg",
+          "character": "Bucky"
+        }
+      ],
+      "options": [
+        "Captain America: The First Avenger",
+        "WWII Hero",
+        "Super Soldier",
+        "Shield Agent"
+      ],
+      "correct": 0,
+      "fact": "Released in 2011, this origin story set up the MCU!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Robert Downey Jr",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FfxEHyJQzHWf8YxIkwN4P8MO1tBC.jpg",
+          "character": "Tony"
+        },
+        {
+          "name": "Gwyneth Paltrow",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7C2e3f4G5h6I7j8K9l0M1n2O3p4Q5r6S.jpg",
+          "character": "Pepper"
+        },
+        {
+          "name": "Terrence Howard",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F8D3e4f5G6h7I8j9K0l1M2n3O4p5Q6r7S.jpg",
+          "character": "Rhodey"
+        },
+        {
+          "name": "Jeff Bridges",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F8E4f5g6H7i8J9k0L1m2N3o4P5q6R7s8T.jpg",
+          "character": "Stane"
+        }
+      ],
+      "options": [
+        "Iron Man",
+        "Superhero",
+        "Tech Genius",
+        "Metal Suit"
+      ],
+      "correct": 0,
+      "fact": "The 2008 film that launched the Marvel Cinematic Universe!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Scarlett Johansson",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F6Ehv2oQsplLAazh4QS6NF1dw0HC.jpg",
+          "character": "Natasha"
+        },
+        {
+          "name": "Jeremy Renner",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F9F5g6h7I8j9K0l1M2n3O4p5Q6r7S8t9U.jpg",
+          "character": "Clint"
+        },
+        {
+          "name": "Samuel L. Jackson",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FnCJJ3NVksYNxIzEHcyC1XziwPVj.jpg",
+          "character": "Nick"
+        },
+        {
+          "name": "Tom Hiddleston",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7R0V8v9W0x1Y2z3A4b5C6d7E8f9G0H1I.jpg",
+          "character": "Loki"
+        }
+      ],
+      "options": [
+        "The Avengers",
+        "Avengers Assemble",
+        "Heroes United",
+        "Infinity Stones"
+      ],
+      "correct": 0,
+      "fact": "The 2012 blockbuster that united Earth's Mightiest Heroes!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Jennifer Lawrence",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FcXZ0yY9JYkzvIhEHY8qn0nuvscf.jpg",
+          "character": "Katniss"
+        },
+        {
+          "name": "Josh Hutcherson",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F9G6h7i8J9k0L1m2N3o4P5q6R7s8T9u0V.jpg",
+          "character": "Peeta"
+        },
+        {
+          "name": "Liam Hemsworth",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F0L0m1N2o3P4q5R6s7T8u9V0w1X2y3Z4a.jpg",
+          "character": "Gale"
+        },
+        {
+          "name": "Woody Harrelson",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F1H1i2J3k4L5m6N7o8P9q0R1s2T3u4V5w.jpg",
+          "character": "Haymitch"
+        }
+      ],
+      "options": [
+        "The Hunger Games",
+        "Battle Royale",
+        "Dystopian Future",
+        "Tributes"
+      ],
+      "correct": 0,
+      "fact": "The 2012 dystopian film that launched a massive franchise!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Ryan Reynolds",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FPpTu00fVOccuEF0bBHbRQm5Tbar.jpg",
+          "character": "Wade"
+        },
+        {
+          "name": "Morena Baccarin",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F2I2j3K4l5M6n7O8p9Q0r1S2t3U4v5W6x.jpg",
+          "character": "Vanessa"
+        },
+        {
+          "name": "T.J. Miller",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F3J3k4L5m6N7o8P9q0R1s2T3u4V5w6X7y.jpg",
+          "character": "Weasel"
+        },
+        {
+          "name": "Ed Skrein",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F4K4l5M6n7O8p9Q0r1S2t3U4v5W6x7Y8z.jpg",
+          "character": "Ajax"
+        }
+      ],
+      "options": [
+        "Deadpool",
+        "Mercenary",
+        "Red Suit",
+        "Antihero"
+      ],
+      "correct": 0,
+      "fact": "The 2016 R-rated superhero film that broke the box office!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Hugh Jackman",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F4Adcj3UFcKyeIknMDZMM7k7R60V.jpg",
+          "character": "Wolverine"
+        },
+        {
+          "name": "Patrick Stewart",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5L5m6N7o8P9q0R1s2T3u4V5w6X7y8Z9a.jpg",
+          "character": "Professor"
+        },
+        {
+          "name": "Ian McKellen",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F6M6n7O8p9Q0r1S2t3U4v5W6x7Y8z9A0b.jpg",
+          "character": "Magneto"
+        },
+        {
+          "name": "Halle Berry",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7N7o8P9q0R1s2T3u4V5w6X7y8Z9a0B1c.jpg",
+          "character": "Storm"
+        }
+      ],
+      "options": [
+        "X-Men",
+        "Mutants",
+        "Professor Xavier",
+        "Superhero Team"
+      ],
+      "correct": 0,
+      "fact": "The 2000 film that started the X-Men movie franchise!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Denzel Washington",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F81gPLBJ55xjCVcgNaF0hkYEf4Xj.jpg",
+          "character": "Alonzo"
+        },
+        {
+          "name": "Ethan Hawke",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F8O8p9Q0r1S2t3U4v5W6x7Y8z9A0b1C2d.jpg",
+          "character": "Jake"
+        },
+        {
+          "name": "Scott Glenn",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FuR7t8V9w0X1y2Z3a4B5c6D7e8F9g0H1.jpg",
+          "character": "Judge"
+        },
+        {
+          "name": "Tom Berenger",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F9P9q0R1s2T3u4V5w6X7y8Z9a0B1c2D3e.jpg",
+          "character": "Whitey"
+        }
+      ],
+      "options": [
+        "Training Day",
+        "LAPD Drama",
+        "Undercover",
+        "Crime Thriller"
+      ],
+      "correct": 0,
+      "fact": "The 2001 film where Denzel Washington won an Oscar!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Angelina Jolie",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FyVz9gcoJXUHj1pqQvVJAcMNqNqC.jpg",
+          "character": "Maleficent"
+        },
+        {
+          "name": "Elle Fanning",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F0Q0r1S2t3U4v5W6x7Y8z9A0b1C2d3E4f.jpg",
+          "character": "Aurora"
+        },
+        {
+          "name": "Sharlto Copley",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F1R1s2T3u4V5w6X7y8Z9a0B1c2D3e4F5g.jpg",
+          "character": "Stefan"
+        },
+        {
+          "name": "Sam Riley",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F2S2t3U4v5W6x7Y8z9A0b1C2d3E4f5G6h.jpg",
+          "character": "Diaval"
+        }
+      ],
+      "options": [
+        "Maleficent",
+        "Evil Witch",
+        "Sleeping Beauty",
+        "Dark Magic"
+      ],
+      "correct": 0,
+      "fact": "The 2014 dark reimagining of the classic fairy tale!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Natalie Portman",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FhXK4RwKH0V2G5sZWvVG3L76awJ5.jpg",
+          "character": "Nina"
+        },
+        {
+          "name": "Mila Kunis",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F3T3u4V5w6X7y8Z9a0B1c2D3e4F5g6H7i.jpg",
+          "character": "Lily"
+        },
+        {
+          "name": "Vincent Cassel",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F4U4v5W6x7Y8z9A0b1C2d3E4f5G6h7I8j.jpg",
+          "character": "Leroy"
+        },
+        {
+          "name": "Barbara Hershey",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5V5w6X7y8Z9a0B1c2D3e4F5g6H7i8J9k.jpg",
+          "character": "Erica"
+        }
+      ],
+      "options": [
+        "Black Swan",
+        "Ballet Drama",
+        "Psychological Thriller",
+        "Prima Ballerina"
+      ],
+      "correct": 0,
+      "fact": "The 2010 masterpiece that won Natalie Portman an Oscar!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Liam Neeson",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FkMhCmJEJLvZxWNP1VgvW2lyMYKu.jpg",
+          "character": "Bryan"
+        },
+        {
+          "name": "Maggie Grace",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F6W6x7Y8z9A0b1C2d3E4f5G6h7I8j9K0l.jpg",
+          "character": "Kim"
+        },
+        {
+          "name": "Famke Janssen",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7X7y8Z9a0B1c2D3e4F5g6H7i8J9k0L1m.jpg",
+          "character": "Lenore"
+        },
+        {
+          "name": "Jon Gries",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F8Y8z9A0b1C2d3E4f5G6h7I8j9K0l1M2n.jpg",
+          "character": "Peter"
+        }
+      ],
+      "options": [
+        "Taken",
+        "Action Thriller",
+        "Kidnapped",
+        "Revenge Action"
+      ],
+      "correct": 0,
+      "fact": "The 2008 blockbuster that launched the Taken franchise!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Jake Gyllenhaal",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FyYZtpXF6vV0n2PFzq48gMOlIKk9.jpg",
+          "character": "Lou"
+        },
+        {
+          "name": "Riz Ahmed",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F9Z9a0B1c2D3e4F5g6H7i8J9k0L1m2N3o.jpg",
+          "character": "Rick"
+        },
+        {
+          "name": "Rene Russo",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F0A0b1C2d3E4f5G6h7I8j9K0l1M2n3O4p.jpg",
+          "character": "Nina"
+        },
+        {
+          "name": "Bill Paxton",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F1B1c2D3e4F5g6H7i8J9k0L1m2N3o4P5q.jpg",
+          "character": "Joe"
+        }
+      ],
+      "options": [
+        "Nightcrawler",
+        "Crime Drama",
+        "News Photographer",
+        "Dark Thriller"
+      ],
+      "correct": 0,
+      "fact": "The 2014 psychological thriller that showcases Jake's dark talent!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Ewan McGregor",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FdvM3nbrOEfRNXJENHH7T8tMdXx6.jpg",
+          "character": "Obi-Wan"
+        },
+        {
+          "name": "Hayden Christensen",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F2C2d3E4f5G6h7I8j9K0l1M2n3O4p5Q6r.jpg",
+          "character": "Anakin"
+        },
+        {
+          "name": "Natalie Portman",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FhXK4RwKH0V2G5sZWvVG3L76awJ5.jpg",
+          "character": "Padme"
+        },
+        {
+          "name": "Ian McDiarmid",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F3D3e4F5g6H7i8J9k0L1m2N3o4P5q6R7s.jpg",
+          "character": "Palpatine"
+        }
+      ],
+      "options": [
+        "Star Wars Episode II",
+        "Clone Army",
+        "Jedi Knights",
+        "Galaxy Battle"
+      ],
+      "correct": 0,
+      "fact": "The 2002 prequel that launched the Clone Wars saga!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Tobey Maguire",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F2C2d3E4f5G6h7I8j9K0l1M2n3O4p5Q6r.jpg",
+          "character": "Spider-Man"
+        },
+        {
+          "name": "Kirsten Dunst",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F3D3e4F5g6H7i8J9k0L1m2N3o4P5q6R7s.jpg",
+          "character": "MJ"
+        },
+        {
+          "name": "Willem Dafoe",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F4E4f5G6h7I8j9K0l1M2n3O4p5Q6r7S8t.jpg",
+          "character": "Goblin"
+        },
+        {
+          "name": "James Franco",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5F5g6H7i8J9k0L1m2N3o4P5q6R7s8T9u.jpg",
+          "character": "Harry"
+        }
+      ],
+      "options": [
+        "Spider-Man",
+        "Superhero",
+        "New York Hero",
+        "Web Slinger"
+      ],
+      "correct": 0,
+      "fact": "The 2002 Sam Raimi classic that started the modern superhero era!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Andrew Garfield",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F6G6h7I8j9K0l1M2n3O4p5Q6r7S8t9U0v.jpg",
+          "character": "Peter"
+        },
+        {
+          "name": "Emma Stone",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7H7i8J9k0L1m2N3o4P5q6R7s8T9u0V1w.jpg",
+          "character": "Gwen"
+        },
+        {
+          "name": "Rhys Ifans",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F8I8j9K0l1M2n3O4p5Q6r7S8t9U0v1W2x.jpg",
+          "character": "Lizard"
+        },
+        {
+          "name": "Denis Leary",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F9J9k0L1m2N3o4P5q6R7s8T9u0V1w2X3y.jpg",
+          "character": "George"
+        }
+      ],
+      "options": [
+        "The Amazing Spider-Man",
+        "Spider-Man Reboot",
+        "New York Hero",
+        "Superhero Origin"
+      ],
+      "correct": 0,
+      "fact": "The 2012 reboot featuring a more dramatic take on Spidey!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Tom Holland",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F0K0l1M2n3O4p5Q6r7S8t9U0v1W2x3Y4z.jpg",
+          "character": "Peter"
+        },
+        {
+          "name": "Zendaya",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F1L1m2N3o4P5q6R7s8T9u0V1w2X3y4Z5a.jpg",
+          "character": "MJ"
+        },
+        {
+          "name": "Jon Watts",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F2M2n3O4p5Q6r7S8t9U0v1W2x3Y4z5A6b.jpg",
+          "character": "Flash"
+        },
+        {
+          "name": "Michael Keaton",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F3N3o4P5q6R7s8T9u0V1w2X3y4Z5a6B7c.jpg",
+          "character": "Vulture"
+        }
+      ],
+      "options": [
+        "Spider-Man: Homecoming",
+        "MCU Spider-Man",
+        "High School Hero",
+        "Avengers Intro"
+      ],
+      "correct": 0,
+      "fact": "The 2017 MCU entry that made Spider-Man an official Avenger!"
+    },
+    {
+      "q": "Which film features these actors?",
+      "actors": [
+        {
+          "name": "Timothée Chalamet",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F4O4p5Q6r7S8t9U0v1W2x3Y4z5A6b7C8d.jpg",
+          "character": "Paul"
+        },
+        {
+          "name": "Oscar Isaac",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F5P5q6R7s8T9u0V1w2X3y4Z5a6B7c8D9e.jpg",
+          "character": "Duke"
+        },
+        {
+          "name": "Rebecca Ferguson",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F6Q6r7S8t9U0v1W2x3Y4z5A6b7C8d9E0f.jpg",
+          "character": "Lady"
+        },
+        {
+          "name": "Austin Butler",
+          "photo": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F7R7s8T9u0V1w2X3y4Z5a6B7c8D9e0F1g.jpg",
+          "character": "Feyd"
+        }
+      ],
+      "options": [
+        "Dune: Part Two",
+        "Sci-Fi Epic",
+        "Desert Planet",
+        "Paul's Destiny"
+      ],
+      "correct": 0,
+      "fact": "The 2024 sequel that concluded Denis Villeneuve's Dune saga!"
     }
   ],
-  "directors": [],
+  "directors": [
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FtS3_fF6i3ycBfaKb8dUL0DQq3gX.jpg",
+      "options": [
+        "Christopher Nolan",
+        "Quentin Tarantino",
+        "Steven Spielberg",
+        "Steven Spielberg"
+      ],
+      "correct": 0,
+      "hint": "Directed: Jaws, E.T., Schindler's List, Jurassic Park"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FlXJF2oPP1N0FzL0e8RQGr5hCMDQ.jpg",
+      "options": [
+        "Steven Spielberg",
+        "Quentin Tarantino",
+        "Christopher Nolan",
+        "Christopher Nolan"
+      ],
+      "correct": 0,
+      "hint": "Directed: Inception, Dark Knight, Interstellar, Oppenheimer"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FwYZ9FLwvJcOQx4mEsJ5FwVEiPT4.jpg",
+      "options": [
+        "Christopher Nolan",
+        "Quentin Tarantino",
+        "Steven Spielberg",
+        "Martin Scorsese"
+      ],
+      "correct": 0,
+      "hint": "Directed: Taxi Driver, Goodfellas, Casino, The Irishman"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F2j1aq1tg3y99y5M9jnB5RTiQhGZ.jpg",
+      "options": [
+        "Quentin Tarantino",
+        "Steven Spielberg",
+        "Christopher Nolan",
+        "Quentin Tarantino"
+      ],
+      "correct": 0,
+      "hint": "Directed: Pulp Fiction, Kill Bill, Inglorious Basterds, Once Upon"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F2wXy7DzHYq8gDGMjblCaYAVG6qz.jpg",
+      "options": [
+        "Steven Spielberg",
+        "Christopher Nolan",
+        "Francis Ford Coppola",
+        "Quentin Tarantino"
+      ],
+      "correct": 0,
+      "hint": "Directed: Godfather, Godfather II, Apocalypse Now"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FuWCPxOUw5z0vWVG0Cq0L40M7xGX.jpg",
+      "options": [
+        "David Fincher",
+        "Quentin Tarantino",
+        "Steven Spielberg",
+        "Christopher Nolan"
+      ],
+      "correct": 0,
+      "hint": "Directed: Se7en, Fight Club, Zodiac, The Social Network"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F2LDhEt3oJGxU4VrDXbPxWNkK2zH.jpg",
+      "options": [
+        "Quentin Tarantino",
+        "Christopher Nolan",
+        "Steven Spielberg",
+        "Denis Villeneuve"
+      ],
+      "correct": 0,
+      "hint": "Directed: Dune, Blade Runner 2049, Prisoners, Arrival"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FdFiWIBrIBXyI7scMr7tBFnvwR8.jpg",
+      "options": [
+        "Quentin Tarantino",
+        "Ridley Scott",
+        "Steven Spielberg",
+        "Christopher Nolan"
+      ],
+      "correct": 0,
+      "hint": "Directed: Alien, Blade Runner, Gladiator, The Martian"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FqfM0aVN0J3cxDLbQqNwH5vljVSg.jpg",
+      "options": [
+        "Christopher Nolan",
+        "Quentin Tarantino",
+        "Steven Spielberg",
+        "Stanley Kubrick"
+      ],
+      "correct": 0,
+      "hint": "Directed: 2001, A Clockwork Orange, Shining, Full Metal Jacket"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FvdMq6DyLTK7zAKO1z4d6Wvjg8Cv.jpg",
+      "options": [
+        "Christopher Nolan",
+        "Quentin Tarantino",
+        "James Cameron",
+        "Steven Spielberg"
+      ],
+      "correct": 0,
+      "hint": "Directed: Terminator, Aliens, Titanic, Avatar"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F8aYSLzXgFJqcMBPX4WaTHXvGMBA.jpg",
+      "options": [
+        "Peter Jackson",
+        "Quentin Tarantino",
+        "Steven Spielberg",
+        "Christopher Nolan"
+      ],
+      "correct": 0,
+      "hint": "Directed: Lord of the Rings, The Hobbit, King Kong"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FxBLtJJ2WVEcY8f3x3fhQ2c1X19u.jpg",
+      "options": [
+        "Quentin Tarantino",
+        "Steven Spielberg",
+        "Christopher Nolan",
+        "George Lucas"
+      ],
+      "correct": 0,
+      "hint": "Directed: Star Wars Episodes I-III, American Graffiti"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FyMVzMMJvQCM3m5sQcIVnrLv3p0n.jpg",
+      "options": [
+        "Christopher Nolan",
+        "Woody Allen",
+        "Steven Spielberg",
+        "Quentin Tarantino"
+      ],
+      "correct": 0,
+      "hint": "Directed: Annie Hall, Manhattan, Midnight in Paris"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F8Xv0kV4X3T5w5T5TXXaF4L3P7M8.jpg",
+      "options": [
+        "Tim Burton",
+        "Quentin Tarantino",
+        "Christopher Nolan",
+        "Steven Spielberg"
+      ],
+      "correct": 0,
+      "hint": "Directed: Edward Scissorhands, Corpse Bride, Sweeney Todd"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FwYZ9FLwvJcOQx4mEsJ5FwVEiPT4.jpg",
+      "options": [
+        "Steven Spielberg",
+        "Martin Scorsese",
+        "Quentin Tarantino",
+        "Christopher Nolan"
+      ],
+      "correct": 0,
+      "hint": "Directed: Taxi Driver, Goodfellas, Casino, The Irishman"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F3R0W8rKr1TzYvqb6ZLSYgS2dqVd.jpg",
+      "options": [
+        "Ang Lee",
+        "Steven Spielberg",
+        "Christopher Nolan",
+        "Quentin Tarantino"
+      ],
+      "correct": 0,
+      "hint": "Directed: Crouching Tiger, Hulk, Life of Pi, Brokeback Mountain"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FzJ1mFAoD6A9W9HoW3D5CZEn7xXf.jpg",
+      "options": [
+        "Christopher Nolan",
+        "Quentin Tarantino",
+        "Spike Lee",
+        "Steven Spielberg"
+      ],
+      "correct": 0,
+      "hint": "Directed: Do the Right Thing, Malcom X, 25th Hour"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2Fjp8ZZwmCnpC1QY6sJoNYu1tOVUq.jpg",
+      "options": [
+        "Steven Spielberg",
+        "Quentin Tarantino",
+        "Christopher Nolan",
+        "Paul Thomas Anderson"
+      ],
+      "correct": 0,
+      "hint": "Directed: There Will Be Blood, Boogie Nights, The Master"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2F2iRxHHxKMEfP1GsZdXhXFZZCJfA.jpg",
+      "options": [
+        "Joel Coen",
+        "Steven Spielberg",
+        "Christopher Nolan",
+        "Quentin Tarantino"
+      ],
+      "correct": 0,
+      "hint": "Directed: Fargo, Big Lebowski, No Country for Old Men"
+    },
+    {
+      "q": "Who is this director?",
+      "image": "https://res.cloudinary.com/dxgol00nc/image/fetch/w_250,h_350,c_fill,f_webp,q_70/https%3A%2F%2Fmedia.themoviedb.org%2Ft%2Fp%2Fw300_and_h450_face%2FvYPvYfkdqiPE3u5M8CELNs8hJT4.jpg",
+      "options": [
+        "Terrence Malick",
+        "Steven Spielberg",
+        "Christopher Nolan",
+        "Quentin Tarantino"
+      ],
+      "correct": 0,
+      "hint": "Directed: The Thin Red Line, Tree of Life, Knight of Cups"
+    }
+  ],
   "directors_films": [],
   "random": [],
   "math": []
